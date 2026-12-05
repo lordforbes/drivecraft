@@ -87,6 +87,15 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.21.0" date="2026-12-05">
+      <description>
+        <ul>
+          <li>New: Synology NAS and QNAP NAS, over SMB. Type the address of the NAS, the port if it is not 445, the shared folder, a user, and its password. The Recycle Bin, the snapshots, and the thumbnail folders of the NAS never sync.</li>
+          <li>SFTP: the sign-in form has a Port field, and IPv6 addresses work. Sign in again can change the port when the server moves.</li>
+          <li>This build of lordforbes/drivecraft checks its own releases for updates.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.20.0" date="2026-12-05">
       <description>
         <ul>

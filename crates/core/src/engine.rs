@@ -1985,6 +1985,7 @@ impl Engine {
             drives: Vec::new(),
             remote_path,
             old_keys,
+            remote_user: String::new(),
         };
         self.emit.send(Event::SignIn(SignInStep::Working {
             account: run.account(),
@@ -2818,7 +2819,10 @@ impl Engine {
             // of a new account that never connected. An account keeps them.
             if matches!(
                 p.sign_in,
-                SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. } | SignIn::Share { .. }
+                SignIn::Keys
+                    | SignIn::ApiKey { .. }
+                    | SignIn::OwnClient { .. }
+                    | SignIn::Share { .. }
             ) {
                 if self.settings.account(name).is_none()
                     && let Err(e) = self.rc.call("config/delete", json!({ "name": name }))

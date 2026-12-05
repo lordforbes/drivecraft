@@ -1604,7 +1604,7 @@ mod preview {
             let mut update = demo_synced(Page::Overview);
             update.update = Some(drivecraft_core::update::Update {
                 version: "1.0.0".into(),
-                url: "https://github.com/fballiano/drivecraft/releases/latest".into(),
+                url: "https://github.com/lordforbes/drivecraft/releases/latest".into(),
             });
             shoot("overview-update", update, dark);
             shoot("account-sign-in", expired(personal()), dark);
