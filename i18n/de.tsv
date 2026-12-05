@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket und optional ein Ordner darin
 	Cancel	Abbrechen
 	Cannot change the start at login: {error}	„Bei Anmeldung starten“ lässt sich nicht ändern: {error}
+	Cannot connect the account. Check the server address and the port.	Das Konto lässt sich nicht verbinden. Prüfen Sie die Serveradresse und den Port.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Das Konto lässt sich nicht verbinden. Prüfen Sie die Serveradresse, den Port und den freigegebenen Ordner.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Das Konto lässt sich nicht verbinden. Prüfen Sie die Serveradresse, die Region und den Bucket.
 	Cannot connect the account. The folder on the server is not valid.	Das Konto lässt sich nicht verbinden. Der Ordner auf dem Server ist ungültig.
 	Cannot connect the account. The server address is not valid.	Das Konto lässt sich nicht verbinden. Die Serveradresse ist ungültig.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	„{file}“ lässt sich nicht kopieren: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Der Zugriff auf die rclone-Datei {file} lässt sich nicht einschränken: {error}
 	Cannot restore the old keys: {error}	Die alten Schlüssel lassen sich nicht wiederherstellen: {error}
+	Cannot restore the old port: {error}	Der alte Port lässt sich nicht wiederherstellen: {error}
 	Client ID	Client-ID
 	Client secret	Clientschlüssel
 	DriveCraft keeps the client secret on this computer	DriveCraft speichert den Clientschlüssel auf diesem Computer
 	DriveCraft keeps the key on this computer	DriveCraft speichert den Schlüssel auf diesem Computer
 	DriveCraft keeps the keys on this computer	DriveCraft speichert die Schlüssel auf diesem Computer
+	DriveCraft keeps the password on this computer	DriveCraft speichert das Passwort auf diesem Computer
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft meldet sich mit Ihrer eigenen Google-App an. Erstellen Sie die App einmal in Google Cloud, mit diesen Schritten. Nur Sie nutzen die App, daher prüft Google sie nicht.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synchronisiert nur diesen Ordner. Wenn der Ordner nicht existiert, erstellt DriveCraft ihn. Geben Sie einen Ordner in Ihrem Home-Ordner ein, zum Beispiel Documents, oder einen vollständigen Pfad, der mit / beginnt.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchronisiert nur diesen freigegebenen Ordner oder einen Ordner darin, zum Beispiel {example}. Wenn der Ordner darin nicht existiert, erstellt DriveCraft ihn.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synchronisiert das Dateisystem von pixeldrain. Es braucht den Prepaid-Tarif oder ein Pro-Abo. Erstellen Sie einen API-Schlüssel auf der Website von pixeldrain und fügen Sie ihn hier ein.
 	Folder on the server	Ordner auf dem Server
 	How to make a Google app	So erstellen Sie eine Google-App
 	Make a new project in Google Cloud, for example "DriveCraft".	Erstellen Sie ein neues Projekt in Google Cloud, zum Beispiel „DriveCraft“.
 	Make an API key	API-Schlüssel erstellen
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Erstellen Sie einen OAuth-Client vom Typ „Desktop-App“. Kopieren Sie seine Client-ID und seinen Clientschlüssel.
+	New port (only if the server moved)	Neuer Port (nur wenn der Server umgezogen ist)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	keine Verbindung zum NAS. Prüfen Sie die Adresse und den Port, und ob SMB in den Einstellungen des NAS eingeschaltet ist
 	Open the page	Seite öffnen
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Fügen Sie beide unten ein, und klicken Sie auf Anmelden. Google zeigt, dass es die App nicht bestätigt hat: Das ist richtig, denn Sie haben sie erstellt. Klicken Sie auf „Erweitert“ und dann auf den Namen Ihrer App.
+	Port (only if it is not the default)	Port (nur wenn er nicht der Standard ist)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Veröffentlichen Sie die App. Wenn Sie sie nicht veröffentlichen, beendet Google die Anmeldung nach 7 Tagen.
 	Region (only if your provider needs it)	Region (nur wenn Ihr Anbieter sie verlangt)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 hat keine Anmeldesitzung, daher braucht rclone die Schlüssel bei jeder Synchronisierung. Sie bleiben in der rclone-Datei von DriveCraft, und nur Ihr Benutzerkonto kann sie lesen. DriveCraft hat keinen Server, daher geht nichts an DriveCraft.
 	Secret access key	Geheimer Zugriffsschlüssel
 	Select the new project at the top of the page. Then enable the Google Drive API.	Wählen Sie oben auf der Seite das neue Projekt aus. Aktivieren Sie dann die Google Drive API.
+	Shared folder	Freigegebener Ordner
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB hat keine Anmeldesitzung, daher braucht rclone das Passwort bei jeder Synchronisierung. Es bleibt in der rclone-Datei von DriveCraft, und nur Ihr Benutzerkonto kann sie lesen. DriveCraft hat keinen Server, daher geht nichts an DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Starten Sie die Google Auth Platform. Geben Sie einen App-Namen und Ihre E-Mail-Adresse ein, und wählen Sie „Extern“ als Zielgruppe.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Die Adresse Ihres SFTP-Servers, zum Beispiel sftp.example.com oder 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Der API-Schlüssel funktioniert nicht. Die Synchronisierung dieses Kontos wartet, bis Sie sich mit einem neuen Schlüssel erneut anmelden.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Der API-Schlüssel von „{name}“ funktioniert nicht. Melden Sie sich mit einem neuen Schlüssel erneut an, um die Synchronisierung fortzusetzen.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Der Zugriffsschlüssel funktioniert nicht. Die Synchronisierung dieses Kontos wartet, bis Sie sich mit einem neuen Schlüssel erneut anmelden.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Der Zugriffsschlüssel von „{name}“ funktioniert nicht. Melden Sie sich mit einem neuen Schlüssel erneut an, um die Synchronisierung fortzusetzen.
 	The client ID or the client secret is not valid.	Die Client-ID oder der Clientschlüssel ist nicht gültig.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Der Name oder die IP-Adresse Ihres NAS, zum Beispiel nas.local oder 192.168.1.20.
+	the NAS did not accept the user name or the password	das NAS hat den Benutzernamen oder das Passwort nicht akzeptiert
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	Das NAS akzeptiert das Passwort nicht. Die Synchronisierung dieses Kontos wartet, bis Sie sich erneut anmelden.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	Das NAS von „{name}“ akzeptiert das Passwort nicht. Melden Sie sich erneut an, um die Synchronisierung fortzusetzen.
+	the NAS was not found. Check the server address	das NAS wurde nicht gefunden. Prüfen Sie die Serveradresse
+	The port is not valid.	Der Port ist nicht gültig.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Der Server akzeptiert den Schlüssel dieses Computers nicht. Die Synchronisierung dieses Kontos wartet, bis Sie sich erneut anmelden.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Der Server von „{name}“ akzeptiert den Schlüssel dieses Computers nicht. Melden Sie sich erneut an, um die Synchronisierung fortzusetzen.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	der freigegebene Ordner existiert nicht auf dem NAS. Geben Sie den Namen eines freigegebenen Ordners ein, zum Beispiel home oder photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Dieser API-Schlüssel gehört dem pixeldrain-Benutzer „{user}“, nicht „{old}“. Melden Sie sich mit einem Schlüssel von „{old}“ erneut an. Um die Dateien von „{user}“ zu synchronisieren, fügen Sie ein neues Konto hinzu.
+	this user has no permission to read the shared folder	dieser Benutzer darf den freigegebenen Ordner nicht lesen
 	This value is not valid.	Dieser Wert ist nicht gültig.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Für eine andere Google-App geben Sie deren Client-ID und Clientschlüssel ein. Um Ihre Google-App zu behalten, lassen Sie beide Felder leer.
 	Type a new API key.	Geben Sie einen neuen API-Schlüssel ein.
 	Type a new access key. The server and the bucket stay the same.	Geben Sie einen neuen Zugriffsschlüssel ein. Server und Bucket bleiben gleich.
+	Type a port from 1 to 65535.	Geben Sie einen Port von 1 bis 65535 ein.
 	Type the API key.	Geben Sie den API-Schlüssel ein.
 	Type the access key ID and the secret access key.	Geben Sie die Zugriffsschlüssel-ID und den geheimen Zugriffsschlüssel ein.
+	Type the user name and the password.	Geben Sie den Benutzernamen und das Passwort ein.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Verwenden Sie einen Benutzer des NAS mit Zugriff auf den freigegebenen Ordner. SMB muss eingeschaltet sein: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Verwenden Sie einen Benutzer des NAS mit Zugriff auf den freigegebenen Ordner. SMB muss eingeschaltet sein: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Verwenden Sie Speicher, der mit dem S3-Protokoll funktioniert, zum Beispiel Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner oder MinIO. Der Bucket muss existieren: DriveCraft legt keine Buckets an.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	ein anderes Programm ändert gerade .ssh/authorized_keys auf dem Server. Versuchen Sie es später erneut.
 	bucket/folder	bucket/ordner
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft erstellt einen Schlüssel für diesen Computer und verwendet Ihr Passwort einmal, um den Schlüssel auf dem Server hinzuzufügen. Danach löscht DriveCraft das Passwort. Um den Zugriff dieses Computers zu beenden, entfernen Sie seinen Schlüssel vom Server.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft hat den Schlüssel dieses Computers vom Server von „{name}“ entfernt.
 	DriveCraft signs in with a key	DriveCraft meldet sich mit einem Schlüssel an
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	Die Adresse Ihres SFTP-Servers, zum Beispiel sftp.example.com. Geben Sie den Port an, wenn er nicht 22 ist, zum Beispiel sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	Der Schlüssel des Servers {server} ist {fingerprint}. DriveCraft lehnt später einen anderen Schlüssel ab.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	Der Server {server} gibt nicht die korrekten Hashes seiner Dateien. DriveCraft vergleicht nur Größen und Änderungszeiten.
 	The server must accept a sign-in with a password and with an SSH key.	Der Server muss eine Anmeldung mit Passwort und mit SSH-Schlüssel erlauben.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} lässt DriveCraft „{folder}“ nicht lesen, daher stoppt die Synchronisierung. Der Ordner auf diesem Computer enthält Dateien. Um die Synchronisierung dieses Ordners zu beenden, verschieben Sie die Dateien in einen anderen Ordner.
 	{provider} does not report the storage use.	{provider} meldet die Speichernutzung nicht.
 	{provider} does not use a password.	{provider} verwendet kein Passwort.
+	{provider} does not use a shared folder.	{provider} verwendet keinen freigegebenen Ordner.
 	{provider} does not use an API key.	{provider} verwendet keinen API-Schlüssel.
 	{provider} does not use an access key.	{provider} verwendet keinen Zugriffsschlüssel.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} hat die Anmeldung von „{name}“ beendet. Melden Sie sich erneut an, um die Synchronisierung fortzusetzen.

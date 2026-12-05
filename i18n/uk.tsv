@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket і, за бажанням, папка в ньому
 	Cancel	Скасувати
 	Cannot change the start at login: {error}	Не вдалося змінити запуск під час входу: {error}
+	Cannot connect the account. Check the server address and the port.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера й порт.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера, порт і спільну папку.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Не вдалося під’єднати обліковий запис. Перевірте адресу сервера, регіон і bucket.
 	Cannot connect the account. The folder on the server is not valid.	Не вдалося під’єднати обліковий запис. Тека на сервері недійсна.
 	Cannot connect the account. The server address is not valid.	Не вдалося під’єднати обліковий запис. Адреса сервера недійсна.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	Не вдалося скопіювати «{file}»: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Не вдалося обмежити доступ до файлу rclone {file}: {error}
 	Cannot restore the old keys: {error}	Не вдалося відновити старі ключі: {error}
+	Cannot restore the old port: {error}	Не вдається відновити старий порт: {error}
 	Client ID	Ідентифікатор клієнта
 	Client secret	Секрет клієнта
 	DriveCraft keeps the client secret on this computer	DriveCraft зберігає секрет клієнта на цьому комп’ютері
 	DriveCraft keeps the key on this computer	DriveCraft зберігає ключ на цьому комп’ютері
 	DriveCraft keeps the keys on this computer	DriveCraft зберігає ключі на цьому комп’ютері
+	DriveCraft keeps the password on this computer	DriveCraft зберігає пароль на цьому комп’ютері
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft входить через ваш власний застосунок Google. Створіть застосунок один раз у Google Cloud за цими кроками. Застосунком користуєтеся лише ви, тому Google його не перевіряє.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft синхронізує лише цю теку. Якщо теки немає, DriveCraft створить її. Введіть теку у своїй домашній теці, наприклад Documents, або повний шлях, що починається з /.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft синхронізує лише цю спільну папку або папку в ній, наприклад {example}. Якщо папки в ній немає, DriveCraft її створює.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft синхронізує файлову систему pixeldrain. Для неї потрібен тариф Prepaid або підписка Pro. Створіть ключ API на вебсайті pixeldrain і вставте його сюди.
 	Folder on the server	Тека на сервері
 	How to make a Google app	Як створити застосунок Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Створіть новий проєкт у Google Cloud, наприклад «DriveCraft».
 	Make an API key	Створити ключ API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Створіть клієнт OAuth типу «Комп’ютерний додаток». Скопіюйте його ідентифікатор клієнта й секрет клієнта.
+	New port (only if the server moved)	Новий порт (лише якщо сервер переїхав)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	немає з’єднання з NAS. Перевірте адресу й порт, а також чи ввімкнено SMB у налаштуваннях NAS
 	Open the page	Відкрити сторінку
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Вставте їх нижче й натисніть Увійти. Google покаже, що не перевірив застосунок: це правильно, бо ви створили його самі. Натисніть «Додатково», а потім назву свого застосунку.
+	Port (only if it is not the default)	Порт (лише якщо він не типовий)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Опублікуйте застосунок. Якщо ви його не опублікуєте, Google завершить вхід через 7 днів.
 	Region (only if your provider needs it)	Регіон (лише якщо його потребує постачальник)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 не має сеансу входу, тому rclone потребує ключів під час кожної синхронізації. Вони залишаються у файлі rclone програми DriveCraft, і прочитати його може лише ваш обліковий запис користувача. DriveCraft не має сервера, тому нічого не надходить до DriveCraft.
 	Secret access key	Секретний ключ доступу
 	Select the new project at the top of the page. Then enable the Google Drive API.	Виберіть новий проєкт угорі сторінки. Потім увімкніть Google Drive API.
+	Shared folder	Спільна папка
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB не має сеансу входу, тому rclone потрібен пароль для кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і читати його може лише ваш обліковий запис користувача. DriveCraft не має сервера, тому нічого не надходить до DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Запустіть Google Auth Platform. Введіть назву застосунку й свою електронну пошту, і виберіть «Зовнішній» як аудиторію.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Адреса вашого SFTP-сервера, наприклад sftp.example.com або 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Ключ API не працює. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете з новим ключем.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Ключ API «{name}» не працює. Увійдіть знову з новим ключем, щоб продовжити синхронізацію.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Ключ доступу не працює. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете з новим ключем.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Ключ доступу «{name}» не працює. Увійдіть знову з новим ключем, щоб продовжити синхронізацію.
 	The client ID or the client secret is not valid.	Ідентифікатор клієнта або секрет клієнта недійсний.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Ім’я або IP-адреса вашого NAS, наприклад nas.local або 192.168.1.20.
+	the NAS did not accept the user name or the password	NAS не прийняв ім’я користувача або пароль
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS не приймає пароль. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS «{name}» не приймає пароль. Увійдіть знову, щоб продовжити синхронізацію.
+	the NAS was not found. Check the server address	NAS не знайдено. Перевірте адресу сервера
+	The port is not valid.	Порт недійсний.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Сервер не приймає ключ цього комп’ютера. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Сервер «{name}» не приймає ключ цього комп’ютера. Увійдіть знову, щоб продовжити синхронізацію.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	спільної папки немає на NAS. Введіть назву спільної папки, наприклад home або photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Цей ключ API належить користувачу pixeldrain «{user}», а не «{old}». Увійдіть знову з ключем користувача «{old}». Щоб синхронізувати файли «{user}», додайте новий обліковий запис.
+	this user has no permission to read the shared folder	цей користувач не має дозволу читати спільну папку
 	This value is not valid.	Це значення недійсне.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Щоб використати інший застосунок Google, введіть його ідентифікатор клієнта й секрет клієнта. Щоб залишити свій застосунок Google, залиште обидва поля порожніми.
 	Type a new API key.	Введіть новий ключ API.
 	Type a new access key. The server and the bucket stay the same.	Введіть новий ключ доступу. Сервер і bucket залишаються тими самими.
+	Type a port from 1 to 65535.	Введіть порт від 1 до 65535.
 	Type the API key.	Введіть ключ API.
 	Type the access key ID and the secret access key.	Введіть ID ключа доступу та секретний ключ доступу.
+	Type the user name and the password.	Введіть ім’я користувача й пароль.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Використовуйте користувача NAS із доступом до спільної папки. SMB має бути ввімкнено: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Використовуйте користувача NAS із доступом до спільної папки. SMB має бути ввімкнено: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Використовуйте сховище, сумісне з протоколом S3, наприклад Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner або MinIO. Bucket має існувати: DriveCraft не створює bucket.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	інша програма зараз змінює .ssh/authorized_keys на сервері. Спробуйте пізніше.
 	bucket/folder	bucket/папка
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft створює ключ для цього комп’ютера й один раз використовує ваш пароль, щоб додати ключ на сервер. Потім DriveCraft видаляє пароль. Щоб припинити доступ цього комп’ютера, видаліть його ключ із сервера.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft видалив ключ цього комп’ютера з сервера «{name}».
 	DriveCraft signs in with a key	DriveCraft входить за допомогою ключа
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	Адреса вашого сервера SFTP, наприклад sftp.example.com. Додайте порт, якщо він не 22, наприклад sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	Ключ сервера {server}: {fingerprint}. Надалі DriveCraft відхиляє інший ключ.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	Сервер {server} не дає правильних хешів своїх файлів. DriveCraft порівнює лише розміри та час зміни.
 	The server must accept a sign-in with a password and with an SSH key.	Сервер має приймати вхід за паролем і за ключем SSH.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} не дозволяє DriveCraft читати «{folder}», тому синхронізація зупиняється. Папка на цьому комп’ютері містить файли. Щоб припинити синхронізацію цієї папки, перемістіть файли до іншої папки.
 	{provider} does not report the storage use.	{provider} не повідомляє дані про використання сховища.
 	{provider} does not use a password.	{provider} не використовує пароль.
+	{provider} does not use a shared folder.	{provider} не використовує спільну папку.
 	{provider} does not use an API key.	{provider} не використовує ключ API.
 	{provider} does not use an access key.	{provider} не використовує ключ доступу.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	Сервіс {provider} завершив сеанс входу «{name}». Увійдіть знову, щоб продовжити синхронізацію.

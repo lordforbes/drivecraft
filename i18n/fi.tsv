@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket ja halutessasi sen kansio
 	Cancel	Peruuta
 	Cannot change the start at login: {error}	Käynnistystä kirjautuessa ei voi muuttaa: {error}
+	Cannot connect the account. Check the server address and the port.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite ja portti.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite, portti ja jaettu kansio.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite, alue ja bucket.
 	Cannot connect the account. The folder on the server is not valid.	Tiliä ei voi yhdistää. Palvelimen kansio ei kelpaa.
 	Cannot connect the account. The server address is not valid.	Tiliä ei voi yhdistää. Palvelimen osoite ei kelpaa.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	Kohdetta "{file}" ei voi kopioida: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	rclone-tiedoston {file} käyttöä ei voi rajoittaa: {error}
 	Cannot restore the old keys: {error}	Vanhoja avaimia ei voi palauttaa: {error}
+	Cannot restore the old port: {error}	Vanhaa porttia ei voi palauttaa: {error}
 	Client ID	Asiakastunnus
 	Client secret	Asiakassalaisuus
 	DriveCraft keeps the client secret on this computer	DriveCraft säilyttää asiakassalaisuuden tällä tietokoneella
 	DriveCraft keeps the key on this computer	DriveCraft säilyttää avaimen tällä tietokoneella
 	DriveCraft keeps the keys on this computer	DriveCraft säilyttää avaimet tällä tietokoneella
+	DriveCraft keeps the password on this computer	DriveCraft säilyttää salasanan tällä tietokoneella
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft kirjautuu omalla Google-sovelluksellasi. Luo sovellus kerran Google Cloudissa näillä vaiheilla. Vain sinä käytät sovellusta, joten Google ei tarkista sitä.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synkronoi vain tämän kansion. Jos kansiota ei ole, DriveCraft luo sen. Kirjoita kansio kotikansiossasi, esimerkiksi Documents, tai koko polku, joka alkaa merkillä /.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synkronoi vain tämän jaetun kansion tai sen sisällä olevan kansion, esimerkiksi {example}. Jos sen sisällä olevaa kansiota ei ole, DriveCraft luo sen.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synkronoi pixeldrainin tiedostojärjestelmän. Se vaatii Prepaid-paketin tai Pro-tilauksen. Luo API-avain pixeldrainin verkkosivustolla ja liitä se tähän.
 	Folder on the server	Kansio palvelimella
 	How to make a Google app	Näin luot Google-sovelluksen
 	Make a new project in Google Cloud, for example "DriveCraft".	Luo uusi projekti Google Cloudissa, esimerkiksi ”DriveCraft”.
 	Make an API key	Luo API-avain
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Luo OAuth-asiakas, jonka tyyppi on ”Työpöytäsovellus”. Kopioi sen asiakastunnus ja asiakassalaisuus.
+	New port (only if the server moved)	Uusi portti (vain jos palvelin on siirtynyt)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	ei yhteyttä NAS-laitteeseen. Tarkista osoite ja portti sekä se, että SMB on päällä NAS-laitteen asetuksissa
 	Open the page	Avaa sivu
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Liitä ne alle ja napsauta Kirjaudu. Google näyttää, ettei se ole vahvistanut sovellusta: tämä on oikein, koska loit sen itse. Napsauta ”Lisäasetukset” ja sitten sovelluksesi nimeä.
+	Port (only if it is not the default)	Portti (vain jos se ei ole oletus)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Julkaise sovellus. Jos et julkaise sitä, Google lopettaa kirjautumisen 7 päivän kuluttua.
 	Region (only if your provider needs it)	Alue (vain jos palveluntarjoaja vaatii sen)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3:ssa ei ole kirjautumisistuntoa, joten rclone tarvitsee avaimet jokaisessa synkronoinnissa. Ne pysyvät DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sen. DriveCraftilla ei ole palvelinta, joten mitään ei lähetetä DriveCraftille.
 	Secret access key	Salainen käyttöavain
 	Select the new project at the top of the page. Then enable the Google Drive API.	Valitse uusi projekti sivun yläreunasta. Ota sitten Google Drive API käyttöön.
+	Shared folder	Jaettu kansio
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB:ssä ei ole kirjautumisistuntoa, joten rclone tarvitsee salasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sitä. DriveCraftilla ei ole palvelinta, joten mitään ei lähetetä DriveCraftille.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Käynnistä Google Auth Platform. Kirjoita sovelluksen nimi ja sähköpostiosoitteesi, ja valitse yleisöksi ”Ulkoinen”.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	SFTP-palvelimesi osoite, esimerkiksi sftp.example.com tai 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	API-avain ei toimi. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen uudella avaimella.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Tilin "{name}" API-avain ei toimi. Jatka synkronointia kirjautumalla uudelleen uudella avaimella.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Käyttöavain ei toimi. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen uudella avaimella.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Tilin "{name}" käyttöavain ei toimi. Jatka synkronointia kirjautumalla uudelleen uudella avaimella.
 	The client ID or the client secret is not valid.	Asiakastunnus tai asiakassalaisuus ei kelpaa.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	NAS-laitteesi nimi tai IP-osoite, esimerkiksi nas.local tai 192.168.1.20.
+	the NAS did not accept the user name or the password	NAS ei hyväksynyt käyttäjätunnusta tai salasanaa
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS ei hyväksy salasanaa. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	Tilin "{name}" NAS ei hyväksy salasanaa. Jatka synkronointia kirjautumalla uudelleen.
+	the NAS was not found. Check the server address	NAS-laitetta ei löytynyt. Tarkista palvelimen osoite
+	The port is not valid.	Portti ei kelpaa.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Palvelin ei hyväksy tämän tietokoneen avainta. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Tilin "{name}" palvelin ei hyväksy tämän tietokoneen avainta. Jatka synkronointia kirjautumalla uudelleen.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	jaettua kansiota ei ole NAS-laitteessa. Kirjoita jaetun kansion nimi, esimerkiksi home tai photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Tämä API-avain kuuluu pixeldrain-käyttäjälle "{user}", ei käyttäjälle "{old}". Kirjaudu uudelleen käyttäjän "{old}" avaimella. Jos haluat synkronoida käyttäjän "{user}" tiedostot, lisää uusi tili.
+	this user has no permission to read the shared folder	tällä käyttäjällä ei ole oikeutta lukea jaettua kansiota
 	This value is not valid.	Tämä arvo ei kelpaa.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Jos haluat käyttää toista Google-sovellusta, kirjoita sen asiakastunnus ja asiakassalaisuus. Jos haluat pitää Google-sovelluksesi, jätä molemmat kentät tyhjiksi.
 	Type a new API key.	Kirjoita uusi API-avain.
 	Type a new access key. The server and the bucket stay the same.	Kirjoita uusi käyttöavain. Palvelin ja bucket pysyvät samoina.
+	Type a port from 1 to 65535.	Kirjoita portti väliltä 1–65535.
 	Type the API key.	Kirjoita API-avain.
 	Type the access key ID and the secret access key.	Kirjoita käyttöavaimen tunnus ja salainen käyttöavain.
+	Type the user name and the password.	Kirjoita käyttäjätunnus ja salasana.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Käytä NAS-laitteen käyttäjää, jolla on pääsy jaettuun kansioon. SMB:n on oltava päällä: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Käytä NAS-laitteen käyttäjää, jolla on pääsy jaettuun kansioon. SMB:n on oltava päällä: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Käytä tallennustilaa, joka toimii S3-protokollalla, esimerkiksi Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner tai MinIO. Bucketin täytyy olla olemassa: DriveCraft ei luo bucketeja.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	toinen ohjelma muuttaa palvelimen .ssh/authorized_keys-tiedostoa juuri nyt. Yritä myöhemmin uudelleen.
 	bucket/folder	bucket/kansio
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft luo avaimen tälle tietokoneelle ja käyttää salasanaasi kerran lisätäkseen avaimen palvelimelle. Sen jälkeen DriveCraft poistaa salasanan. Voit estää tämän tietokoneen pääsyn poistamalla sen avaimen palvelimelta.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft poisti tämän tietokoneen avaimen tilin "{name}" palvelimelta.
 	DriveCraft signs in with a key	DriveCraft kirjautuu avaimella
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	SFTP-palvelimesi osoite, esimerkiksi sftp.example.com. Lisää portti, jos se ei ole 22, esimerkiksi sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	Palvelimen {server} avain on {fingerprint}. Myöhemmin DriveCraft hylkää eri avaimen.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	Palvelin {server} ei anna tiedostojensa oikeita tiivisteitä. DriveCraft vertaa vain kokoja ja muokkausaikoja.
 	The server must accept a sign-in with a password and with an SSH key.	Palvelimen täytyy sallia kirjautuminen salasanalla ja SSH-avaimella.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} ei anna DriveCraftin lukea kansiota "{folder}", joten synkronointi pysähtyy. Tämän tietokoneen kansiossa on tiedostoja. Jos haluat lopettaa tämän kansion synkronoinnin, siirrä tiedostot toiseen kansioon.
 	{provider} does not report the storage use.	{provider} ei ilmoita tallennustilan käyttöä.
 	{provider} does not use a password.	{provider} ei käytä salasanaa.
+	{provider} does not use a shared folder.	{provider} ei käytä jaettua kansiota.
 	{provider} does not use an API key.	{provider} ei käytä API-avainta.
 	{provider} does not use an access key.	{provider} ei käytä käyttöavainta.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} päätti tilin "{name}" kirjautumisen. Jatka synkronointia kirjautumalla uudelleen.

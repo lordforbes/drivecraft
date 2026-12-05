@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket, en eventueel een map daarin
 	Cancel	Annuleren
 	Cannot change the start at login: {error}	Kan "Starten bij aanmelden" niet wijzigen: {error}
+	Cannot connect the account. Check the server address and the port.	Kan het account niet verbinden. Controleer het serveradres en de poort.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Kan het account niet verbinden. Controleer het serveradres, de poort en de gedeelde map.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Kan het account niet verbinden. Controleer het serveradres, de regio en de bucket.
 	Cannot connect the account. The folder on the server is not valid.	Kan het account niet verbinden. De map op de server is niet geldig.
 	Cannot connect the account. The server address is not valid.	Kan het account niet verbinden. Het serveradres is niet geldig.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	Kan "{file}" niet kopiëren: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Kan de toegang tot het rclone-bestand {file} niet beperken: {error}
 	Cannot restore the old keys: {error}	Kan de oude sleutels niet herstellen: {error}
+	Cannot restore the old port: {error}	Kan de oude poort niet herstellen: {error}
 	Client ID	Client-ID
 	Client secret	Clientgeheim
 	DriveCraft keeps the client secret on this computer	DriveCraft bewaart het clientgeheim op deze computer
 	DriveCraft keeps the key on this computer	DriveCraft bewaart de sleutel op deze computer
 	DriveCraft keeps the keys on this computer	DriveCraft bewaart de sleutels op deze computer
+	DriveCraft keeps the password on this computer	DriveCraft bewaart het wachtwoord op deze computer
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft meldt zich aan met een eigen Google-app. Maak de app één keer in Google Cloud, met deze stappen. Alleen u gebruikt de app, dus Google controleert hem niet.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synchroniseert alleen deze map. Als de map niet bestaat, maakt DriveCraft hem aan. Typ een map in je thuismap, bijvoorbeeld Documents, of een volledig pad dat begint met /.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchroniseert alleen deze gedeelde map, of een map daarin, bijvoorbeeld {example}. Als de map daarin niet bestaat, maakt DriveCraft hem aan.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synchroniseert het bestandssysteem van pixeldrain. Dat vereist het Prepaid-abonnement of een Pro-abonnement. Maak een API-sleutel op de website van pixeldrain en plak die hier.
 	Folder on the server	Map op de server
 	How to make a Google app	Zo maakt u een Google-app
 	Make a new project in Google Cloud, for example "DriveCraft".	Maak een nieuw project in Google Cloud, bijvoorbeeld "DriveCraft".
 	Make an API key	Een API-sleutel maken
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Maak een OAuth-client van het type "Desktop-app". Kopieer de client-ID en het clientgeheim.
+	New port (only if the server moved)	Nieuwe poort (alleen als de server is verhuisd)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	geen verbinding met de NAS. Controleer het adres en de poort, en of SMB aan staat in de instellingen van de NAS
 	Open the page	De pagina openen
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Plak ze hieronder, en klik op Aanmelden. Google toont dat het de app niet heeft geverifieerd: dat klopt, want u hebt hem gemaakt. Klik op "Geavanceerd" en daarna op de naam van uw app.
+	Port (only if it is not the default)	Poort (alleen als het niet de standaardpoort is)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Publiceer de app. Als u hem niet publiceert, beëindigt Google de aanmelding na 7 dagen.
 	Region (only if your provider needs it)	Regio (alleen als uw provider die nodig heeft)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 heeft geen aanmeldsessie, dus rclone heeft de sleutels bij elke synchronisatie nodig. Ze blijven in het rclone-bestand van DriveCraft, en alleen uw gebruikersaccount kan het lezen. DriveCraft heeft geen server, dus er gaat niets naar DriveCraft.
 	Secret access key	Geheime toegangssleutel
 	Select the new project at the top of the page. Then enable the Google Drive API.	Selecteer het nieuwe project boven aan de pagina. Schakel daarna de Google Drive API in.
+	Shared folder	Gedeelde map
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB heeft geen aanmeldsessie, dus rclone heeft het wachtwoord bij elke synchronisatie nodig. Het blijft in het rclone-bestand van DriveCraft, en alleen je gebruikersaccount kan het lezen. DriveCraft heeft geen server, dus er gaat niets naar DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Start Google Auth Platform. Typ een app-naam en uw e-mailadres, en selecteer "Extern" als doelgroep.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Het adres van je SFTP-server, bijvoorbeeld sftp.example.com of 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	De API-sleutel werkt niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt met een nieuwe sleutel.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	De API-sleutel van "{name}" werkt niet. Meld je opnieuw aan met een nieuwe sleutel om de synchronisatie voort te zetten.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	De toegangssleutel werkt niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt met een nieuwe sleutel.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	De toegangssleutel van "{name}" werkt niet. Meld je opnieuw aan met een nieuwe sleutel om de synchronisatie voort te zetten.
 	The client ID or the client secret is not valid.	De client-ID of het clientgeheim is niet geldig.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	De naam of het IP-adres van je NAS, bijvoorbeeld nas.local of 192.168.1.20.
+	the NAS did not accept the user name or the password	de NAS accepteerde de gebruikersnaam of het wachtwoord niet
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	De NAS accepteert het wachtwoord niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	De NAS van "{name}" accepteert het wachtwoord niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
+	the NAS was not found. Check the server address	de NAS is niet gevonden. Controleer het serveradres
+	The port is not valid.	De poort is niet geldig.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	De server accepteert de sleutel van deze computer niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	De server van "{name}" accepteert de sleutel van deze computer niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	de gedeelde map bestaat niet op de NAS. Typ de naam van een gedeelde map, bijvoorbeeld home of photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Deze API-sleutel is van de pixeldrain-gebruiker "{user}", niet van "{old}". Meld je opnieuw aan met een sleutel van "{old}". Voeg een nieuw account toe om de bestanden van "{user}" te synchroniseren.
+	this user has no permission to read the shared folder	deze gebruiker mag de gedeelde map niet lezen
 	This value is not valid.	Deze waarde is niet geldig.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Typ de client-ID en het clientgeheim van een andere Google-app om die te gebruiken. Laat beide velden leeg om uw Google-app te houden.
 	Type a new API key.	Typ een nieuwe API-sleutel.
 	Type a new access key. The server and the bucket stay the same.	Typ een nieuwe toegangssleutel. De server en de bucket blijven hetzelfde.
+	Type a port from 1 to 65535.	Typ een poort van 1 tot 65535.
 	Type the API key.	Typ de API-sleutel.
 	Type the access key ID and the secret access key.	Typ de toegangssleutel-ID en de geheime toegangssleutel.
+	Type the user name and the password.	Typ de gebruikersnaam en het wachtwoord.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Gebruik een gebruiker van de NAS met toegang tot de gedeelde map. SMB moet aan staan: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Gebruik een gebruiker van de NAS met toegang tot de gedeelde map. SMB moet aan staan: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Gebruik opslag die met het S3-protocol werkt, bijvoorbeeld Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner of MinIO. De bucket moet bestaan: DriveCraft maakt geen buckets.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	een ander programma wijzigt nu .ssh/authorized_keys op de server. Probeer het later opnieuw.
 	bucket/folder	bucket/map
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft maakt een sleutel voor deze computer en gebruikt je wachtwoord één keer om de sleutel aan de server toe te voegen. Daarna verwijdert DriveCraft het wachtwoord. Verwijder de sleutel van deze computer van de server om de toegang te stoppen.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft heeft de sleutel van deze computer verwijderd van de server van "{name}".
 	DriveCraft signs in with a key	DriveCraft meldt zich aan met een sleutel
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	Het adres van je SFTP-server, bijvoorbeeld sftp.example.com. Voeg de poort toe als die niet 22 is, bijvoorbeeld sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	De sleutel van de server {server} is {fingerprint}. DriveCraft weigert later een andere sleutel.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	De server {server} geeft niet de juiste hashes van zijn bestanden. DriveCraft vergelijkt alleen groottes en wijzigingstijden.
 	The server must accept a sign-in with a password and with an SSH key.	De server moet aanmelden met een wachtwoord en met een SSH-sleutel toestaan.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} laat DriveCraft "{folder}" niet lezen, dus de synchronisatie stopt. De map op deze computer bevat bestanden. Verplaats de bestanden naar een andere map om de synchronisatie van deze map te stoppen.
 	{provider} does not report the storage use.	{provider} meldt het opslaggebruik niet.
 	{provider} does not use a password.	{provider} gebruikt geen wachtwoord.
+	{provider} does not use a shared folder.	{provider} gebruikt geen gedeelde map.
 	{provider} does not use an API key.	{provider} gebruikt geen API-sleutel.
 	{provider} does not use an access key.	{provider} gebruikt geen toegangssleutel.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} heeft de aanmelding van "{name}" beëindigd. Meld je opnieuw aan om de synchronisatie voort te zetten.

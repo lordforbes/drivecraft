@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket a případně složka v něm
 	Cancel	Zrušit
 	Cannot change the start at login: {error}	Nelze změnit spouštění po přihlášení: {error}
+	Cannot connect the account. Check the server address and the port.	Účet nelze připojit. Zkontrolujte adresu serveru a port.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Účet nelze připojit. Zkontrolujte adresu serveru, port a sdílenou složku.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Účet nelze připojit. Zkontrolujte adresu serveru, region a bucket.
 	Cannot connect the account. The folder on the server is not valid.	Účet nelze připojit. Složka na serveru není platná.
 	Cannot connect the account. The server address is not valid.	Účet nelze připojit. Adresa serveru není platná.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	Nelze zkopírovat „{file}“: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Nelze omezit přístup k souboru rclone {file}: {error}
 	Cannot restore the old keys: {error}	Nelze obnovit staré klíče: {error}
+	Cannot restore the old port: {error}	Starý port nelze obnovit: {error}
 	Client ID	ID klienta
 	Client secret	Tajný klíč klienta
 	DriveCraft keeps the client secret on this computer	DriveCraft uchovává tajný klíč klienta v tomto počítači
 	DriveCraft keeps the key on this computer	DriveCraft uchovává klíč v tomto počítači
 	DriveCraft keeps the keys on this computer	DriveCraft uchovává klíče v tomto počítači
+	DriveCraft keeps the password on this computer	DriveCraft uchovává heslo v tomto počítači
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft se přihlašuje pomocí vaší vlastní aplikace Google. Vytvořte aplikaci jednou v Google Cloud podle těchto kroků. Aplikaci používáte jen vy, proto ji Google nekontroluje.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synchronizuje jen tuto složku. Pokud složka neexistuje, DriveCraft ji vytvoří. Zadejte složku ve své domovské složce, například Documents, nebo úplnou cestu, která začíná znakem /.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchronizuje jen tuto sdílenou složku nebo složku v ní, například {example}. Pokud složka v ní neexistuje, DriveCraft ji vytvoří.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synchronizuje souborový systém pixeldrain. Ten potřebuje tarif Prepaid nebo předplatné Pro. Vytvořte klíč API na webu pixeldrain a vložte ho sem.
 	Folder on the server	Složka na serveru
 	How to make a Google app	Jak vytvořit aplikaci Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Vytvořte v Google Cloud nový projekt, například „DriveCraft“.
 	Make an API key	Vytvořit klíč API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Vytvořte klienta OAuth typu „Aplikace pro počítač“. Zkopírujte jeho ID klienta a tajný klíč klienta.
+	New port (only if the server moved)	Nový port (jen pokud se server přesunul)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	žádné spojení s NAS. Zkontrolujte adresu a port a zda je SMB zapnuté v nastavení NAS
 	Open the page	Otevřít stránku
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Vložte je níže a klikněte na Přihlásit se. Google ukáže, že aplikaci neověřil: to je správně, protože jste ji vytvořili vy. Klikněte na „Rozšířená nastavení“ a pak na název své aplikace.
+	Port (only if it is not the default)	Port (jen pokud není výchozí)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Publikujte aplikaci. Pokud ji nepublikujete, Google ukončí přihlášení po 7 dnech.
 	Region (only if your provider needs it)	Region (jen pokud ho poskytovatel vyžaduje)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 nemá relaci přihlášení, proto rclone potřebuje klíče při každé synchronizaci. Zůstávají v souboru rclone aplikace DriveCraft, který může číst jen váš uživatelský účet. DriveCraft nemá žádný server, takže nic neodchází do DriveCraft.
 	Secret access key	Tajný přístupový klíč
 	Select the new project at the top of the page. Then enable the Google Drive API.	Nahoře na stránce vyberte nový projekt. Pak povolte Google Drive API.
+	Shared folder	Sdílená složka
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB nemá relaci přihlášení, proto rclone potřebuje heslo při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft a číst jej může jen váš uživatelský účet. DriveCraft nemá žádný server, takže nic neodchází do DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Spusťte Google Auth Platform. Zadejte název aplikace a svůj e-mail a jako cílovou skupinu vyberte „Externí“.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Adresa vašeho serveru SFTP, například sftp.example.com nebo 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Klíč API nefunguje. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte s novým klíčem.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Klíč API účtu „{name}“ nefunguje. Chcete-li pokračovat v synchronizaci, přihlaste se znovu s novým klíčem.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Přístupový klíč nefunguje. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte s novým klíčem.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Přístupový klíč účtu „{name}“ nefunguje. Chcete-li pokračovat v synchronizaci, přihlaste se znovu s novým klíčem.
 	The client ID or the client secret is not valid.	ID klienta nebo tajný klíč klienta není platný.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Název nebo IP adresa vašeho NAS, například nas.local nebo 192.168.1.20.
+	the NAS did not accept the user name or the password	NAS nepřijal uživatelské jméno nebo heslo
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS nepřijímá heslo. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS účtu „{name}“ nepřijímá heslo. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
+	the NAS was not found. Check the server address	NAS nebyl nalezen. Zkontrolujte adresu serveru
+	The port is not valid.	Port není platný.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Server nepřijímá klíč tohoto počítače. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Server účtu „{name}“ nepřijímá klíč tohoto počítače. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	sdílená složka na NAS neexistuje. Zadejte název sdílené složky, například home nebo photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Tento klíč API patří uživateli pixeldrain „{user}“, ne „{old}“. Přihlaste se znovu s klíčem uživatele „{old}“. Chcete-li synchronizovat soubory uživatele „{user}“, přidejte nový účet.
+	this user has no permission to read the shared folder	tento uživatel nemá oprávnění číst sdílenou složku
 	This value is not valid.	Tato hodnota není platná.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Chcete-li použít jinou aplikaci Google, zadejte její ID klienta a tajný klíč klienta. Chcete-li ponechat svou aplikaci Google, nechte obě pole prázdná.
 	Type a new API key.	Zadejte nový klíč API.
 	Type a new access key. The server and the bucket stay the same.	Zadejte nový přístupový klíč. Server a bucket zůstanou stejné.
+	Type a port from 1 to 65535.	Zadejte port od 1 do 65535.
 	Type the API key.	Zadejte klíč API.
 	Type the access key ID and the secret access key.	Zadejte ID přístupového klíče a tajný přístupový klíč.
+	Type the user name and the password.	Zadejte uživatelské jméno a heslo.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Použijte uživatele NAS s přístupem ke sdílené složce. SMB musí být zapnuté: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Použijte uživatele NAS s přístupem ke sdílené složce. SMB musí být zapnuté: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Použijte úložiště, které podporuje protokol S3, například Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner nebo MinIO. Bucket musí existovat: DriveCraft buckety nevytváří.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	jiný program právě mění .ssh/authorized_keys na serveru. Zkuste to znovu později.
 	bucket/folder	bucket/složka
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft vytvoří klíč pro tento počítač a jednou použije vaše heslo, aby klíč přidal na server. Potom DriveCraft heslo smaže. Chcete-li zastavit přístup tohoto počítače, odeberte jeho klíč ze serveru.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft odebral klíč tohoto počítače ze serveru účtu „{name}“.
 	DriveCraft signs in with a key	DriveCraft se přihlašuje klíčem
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	Adresa vašeho serveru SFTP, například sftp.example.com. Pokud port není 22, přidejte ho, například sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	Klíč serveru {server} je {fingerprint}. DriveCraft později odmítne jiný klíč.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	Server {server} nedává správné hashe svých souborů. DriveCraft porovnává jen velikosti a časy změn.
 	The server must accept a sign-in with a password and with an SSH key.	Server musí přijímat přihlášení heslem a klíčem SSH.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	Služba {provider} nedovolí aplikaci DriveCraft číst „{folder}“, proto se synchronizace zastaví. Složka v tomto počítači obsahuje soubory. Chcete-li synchronizaci této složky zastavit, přesuňte soubory do jiné složky.
 	{provider} does not report the storage use.	Služba {provider} neposkytuje využití úložiště.
 	{provider} does not use a password.	Služba {provider} nepoužívá heslo.
+	{provider} does not use a shared folder.	{provider} nepoužívá sdílenou složku.
 	{provider} does not use an API key.	Služba {provider} nepoužívá klíč API.
 	{provider} does not use an access key.	Služba {provider} nepoužívá přístupový klíč.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	Služba {provider} ukončila přihlášení účtu „{name}“. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.

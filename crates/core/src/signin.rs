@@ -91,6 +91,8 @@ impl SignInStep {
 ///   (`invalid_client`), the token comes from a different app
 ///   (`unauthorized_client`), or the app is in the "Testing" state and its
 ///   token ended after 7 days (`invalid_grant`).
+/// - Synology and QNAP (SMB): the password changed, or the user was
+///   deleted ("The attempted logon is invalid", `nas::refused`).
 pub fn expired(error: &str) -> bool {
     let e = error.to_lowercase();
     if e.contains("api error accessdenied") && e.contains("listobjects") {
@@ -118,6 +120,7 @@ pub fn expired(error: &str) -> bool {
         "api error invalidaccesskeyid",
         "api error signaturedoesnotmatch",
         crate::pixeldrain::AUTH_FAILED,
+        "the attempted logon is invalid",
     ]
     .iter()
     .any(|p| e.contains(p))
@@ -198,6 +201,8 @@ mod tests {
             "oauth2: \"invalid_client\" \"The OAuth client was not found.\"",
             "couldn't fetch token: unauthorized_client: maybe token expired? - try refreshing \
              with \"rclone config reconnect drive:\"",
+            "couldn't connect SMB: response error: The attempted logon is invalid. This is \
+             either due to a bad username or authentication information.",
         ] {
             assert!(expired(e), "{e}");
         }
@@ -211,6 +216,7 @@ mod tests {
              AccessDenied: Access Denied.",
             "accessDenied: Access denied",
             "pd api: node already exists",
+            "couldn't connect SMB: dial tcp 192.168.1.20:445: connect: connection refused",
         ] {
             assert!(!expired(e), "{e}");
         }

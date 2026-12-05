@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket ve isterseniz içindeki bir klasör
 	Cancel	İptal
 	Cannot change the start at login: {error}	Oturum açılınca başlatma ayarı değiştirilemiyor: {error}
+	Cannot connect the account. Check the server address and the port.	Hesap bağlanamıyor. Sunucu adresini ve bağlantı noktasını denetleyin.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Hesap bağlanamıyor. Sunucu adresini, bağlantı noktasını ve paylaşılan klasörü denetleyin.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Hesap bağlanamıyor. Sunucu adresini, bölgeyi ve bucket'ı kontrol edin.
 	Cannot connect the account. The folder on the server is not valid.	Hesap bağlanamıyor. Sunucudaki klasör geçerli değil.
 	Cannot connect the account. The server address is not valid.	Hesap bağlanamıyor. Sunucu adresi geçerli değil.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	"{file}" kopyalanamıyor: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	{file} rclone dosyasına erişim sınırlanamıyor: {error}
 	Cannot restore the old keys: {error}	Eski anahtarlar geri yüklenemiyor: {error}
+	Cannot restore the old port: {error}	Eski bağlantı noktası geri yüklenemiyor: {error}
 	Client ID	İstemci kimliği
 	Client secret	İstemci gizli anahtarı
 	DriveCraft keeps the client secret on this computer	DriveCraft istemci gizli anahtarını bu bilgisayarda saklar
 	DriveCraft keeps the key on this computer	DriveCraft anahtarı bu bilgisayarda saklar
 	DriveCraft keeps the keys on this computer	DriveCraft anahtarları bu bilgisayarda saklar
+	DriveCraft keeps the password on this computer	DriveCraft parolayı bu bilgisayarda saklar
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft kendi Google uygulamanızla oturum açar. Uygulamayı bu adımlarla Google Cloud'da bir kez oluşturun. Uygulamayı yalnızca siz kullanırsınız, bu yüzden Google onu incelemez.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft yalnızca bu klasörü eşitler. Klasör yoksa DriveCraft onu oluşturur. Ana klasörünüzdeki bir klasörü, örneğin Documents, veya / ile başlayan tam bir yolu yazın.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft yalnızca bu paylaşılan klasörü ya da içindeki bir klasörü eşitler, örneğin {example}. İçindeki klasör yoksa DriveCraft onu oluşturur.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft, pixeldrain dosya sistemini eşitler. Bunun için Prepaid planı veya Pro aboneliği gerekir. pixeldrain web sitesinde bir API anahtarı oluşturun, sonra buraya yapıştırın.
 	Folder on the server	Sunucudaki klasör
 	How to make a Google app	Google uygulaması nasıl oluşturulur
 	Make a new project in Google Cloud, for example "DriveCraft".	Google Cloud'da yeni bir proje oluşturun, örneğin "DriveCraft".
 	Make an API key	API anahtarı oluştur
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	"Masaüstü uygulaması" türünde bir OAuth istemcisi oluşturun. İstemci kimliğini ve istemci gizli anahtarını kopyalayın.
+	New port (only if the server moved)	Yeni bağlantı noktası (yalnızca sunucu taşındıysa)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	NAS ile bağlantı yok. Adresi ve bağlantı noktasını, ayrıca NAS ayarlarında SMB'nin açık olduğunu denetleyin
 	Open the page	Sayfayı aç
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Bunları aşağıya yapıştırın ve Oturum aç'a tıklayın. Google uygulamayı doğrulamadığını gösterir: bu doğrudur, çünkü uygulamayı siz oluşturdunuz. "Gelişmiş"e, sonra uygulamanızın adına tıklayın.
+	Port (only if it is not the default)	Bağlantı noktası (yalnızca varsayılan değilse)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Uygulamayı yayınlayın. Yayınlamazsanız Google oturumu 7 gün sonra sonlandırır.
 	Region (only if your provider needs it)	Bölge (yalnızca sağlayıcınız gerektiriyorsa)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3'te oturum yoktur, bu yüzden rclone her eşitlemede anahtarlara ihtiyaç duyar. Anahtarlar DriveCraft'ın rclone dosyasında kalır ve bu dosyayı yalnızca kullanıcı hesabınız okuyabilir. DriveCraft'ın sunucusu yoktur, bu yüzden DriveCraft'a hiçbir şey gitmez.
 	Secret access key	Gizli erişim anahtarı
 	Select the new project at the top of the page. Then enable the Google Drive API.	Sayfanın üstünde yeni projeyi seçin. Sonra Google Drive API'yi etkinleştirin.
+	Shared folder	Paylaşılan klasör
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB'nin oturum açma oturumu yoktur, bu yüzden rclone her eşitlemede parolaya gerek duyar. Parola DriveCraft'ın rclone dosyasında kalır ve bu dosyayı yalnızca kullanıcı hesabınız okuyabilir. DriveCraft'ın sunucusu yoktur, bu yüzden DriveCraft'a hiçbir şey gitmez.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Google Auth Platform'u başlatın. Bir uygulama adı ve e-postanızı yazın, kitle olarak "Harici" seçin.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	SFTP sunucunuzun adresi, örneğin sftp.example.com veya 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	API anahtarı çalışmıyor. Bu hesabın eşitlemesi, yeni bir anahtarla yeniden oturum açana kadar bekler.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	"{name}" hesabının API anahtarı çalışmıyor. Eşitlemeye devam etmek için yeni bir anahtarla yeniden oturum açın.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Erişim anahtarı çalışmıyor. Bu hesabın eşitlemesi, yeni bir anahtarla yeniden oturum açana kadar bekler.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	"{name}" hesabının erişim anahtarı çalışmıyor. Eşitlemeye devam etmek için yeni bir anahtarla yeniden oturum açın.
 	The client ID or the client secret is not valid.	İstemci kimliği veya istemci gizli anahtarı geçerli değil.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	NAS'ınızın adı veya IP adresi, örneğin nas.local veya 192.168.1.20.
+	the NAS did not accept the user name or the password	NAS kullanıcı adını veya parolayı kabul etmedi
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS parolayı kabul etmiyor. Bu hesabın eşitlemesi siz yeniden oturum açana kadar bekler.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	"{name}" hesabının NAS'ı parolayı kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
+	the NAS was not found. Check the server address	NAS bulunamadı. Sunucu adresini denetleyin
+	The port is not valid.	Bağlantı noktası geçerli değil.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Sunucu bu bilgisayarın anahtarını kabul etmiyor. Bu hesabın eşitlemesi, yeniden oturum açana kadar bekler.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	"{name}" hesabının sunucusu bu bilgisayarın anahtarını kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	paylaşılan klasör NAS'ta yok. Paylaşılan bir klasörün adını yazın, örneğin home veya photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Bu API anahtarı "{old}" kullanıcısının değil, "{user}" pixeldrain kullanıcısının. "{old}" kullanıcısının bir anahtarıyla yeniden oturum açın. "{user}" kullanıcısının dosyalarını eşitlemek için yeni bir hesap ekleyin.
+	this user has no permission to read the shared folder	bu kullanıcının paylaşılan klasörü okuma izni yok
 	This value is not valid.	Bu değer geçerli değil.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Başka bir Google uygulaması kullanmak için onun istemci kimliğini ve istemci gizli anahtarını yazın. Google uygulamanızı korumak için iki alanı da boş bırakın.
 	Type a new API key.	Yeni bir API anahtarı yazın.
 	Type a new access key. The server and the bucket stay the same.	Yeni bir erişim anahtarı yazın. Sunucu ve bucket aynı kalır.
+	Type a port from 1 to 65535.	1 ile 65535 arasında bir bağlantı noktası yazın.
 	Type the API key.	API anahtarını yazın.
 	Type the access key ID and the secret access key.	Erişim anahtarı kimliğini ve gizli erişim anahtarını yazın.
+	Type the user name and the password.	Kullanıcı adını ve parolayı yazın.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	NAS'ta paylaşılan klasöre erişimi olan bir kullanıcı kullanın. SMB açık olmalıdır: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	NAS'ta paylaşılan klasöre erişimi olan bir kullanıcı kullanın. SMB açık olmalıdır: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	S3 protokolüyle çalışan bir depolama kullanın, örneğin Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner veya MinIO. Bucket mevcut olmalıdır: DriveCraft bucket oluşturmaz.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	başka bir program şu anda sunucudaki .ssh/authorized_keys dosyasını değiştiriyor. Daha sonra yeniden deneyin.
 	bucket/folder	bucket/klasör
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft bu bilgisayar için bir anahtar oluşturur ve anahtarı sunucuya eklemek için parolanızı bir kez kullanır. Ardından DriveCraft parolayı siler. Bu bilgisayarın erişimini durdurmak için anahtarını sunucudan kaldırın.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft bu bilgisayarın anahtarını "{name}" sunucusundan kaldırdı.
 	DriveCraft signs in with a key	DriveCraft bir anahtarla oturum açar
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	SFTP sunucunuzun adresi, örneğin sftp.example.com. Bağlantı noktası 22 değilse ekleyin, örneğin sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	{server} sunucusunun anahtarı {fingerprint}. DriveCraft daha sonra farklı bir anahtarı reddeder.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	{server} sunucusu dosyalarının doğru özetlerini vermiyor. DriveCraft yalnızca boyutları ve değiştirme zamanlarını karşılaştırır.
 	The server must accept a sign-in with a password and with an SSH key.	Sunucu, parola ve SSH anahtarı ile oturum açmayı kabul etmelidir.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider}, DriveCraft'ın "{folder}" klasörünü okumasına izin vermiyor, bu yüzden eşitleme duruyor. Bu bilgisayardaki klasörde dosyalar var. Bu klasörün eşitlenmesini durdurmak için dosyaları başka bir klasöre taşıyın.
 	{provider} does not report the storage use.	{provider} depolama kullanımını bildirmiyor.
 	{provider} does not use a password.	{provider} parola kullanmıyor.
+	{provider} does not use a shared folder.	{provider} paylaşılan klasör kullanmaz.
 	{provider} does not use an API key.	{provider} API anahtarı kullanmıyor.
 	{provider} does not use an access key.	{provider} erişim anahtarı kullanmıyor.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider}, "{name}" hesabının oturumunu sonlandırdı. Eşitlemeye devam etmek için yeniden oturum açın.

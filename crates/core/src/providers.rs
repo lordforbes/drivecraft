@@ -10,6 +10,8 @@
 //! pixeldrain signs in with an API key from its website (`SignIn::ApiKey`).
 //! Google Drive signs in in the browser with a Google app of the user
 //! (`SignIn::OwnClient`).
+//! The NAS drives of Synology and QNAP use SMB with a user name and a
+//! password (`SignIn::Share`).
 //! bisync needs modification times that rclone can set, or hashes (see
 //! https://rclone.org/overview/). A provider without them (Mega) has
 //! `computer_wins`: this computer is the master of the account.
@@ -115,6 +117,18 @@ pub enum SignIn {
         /// The steps to make the app.
         steps: &'static [Step],
     },
+    /// A shared folder of a NAS over SMB (`nas.rs`): the server address
+    /// (`Provider::field`), an optional port, the shared folder (with an
+    /// optional folder in it), the user name, and the password. SMB has no
+    /// session, so the password stays in the rclone file (obscured). A
+    /// sign-in again changes only the password, and the port if the user
+    /// types one: the server and the shared folder stay.
+    Share {
+        /// What the user must know before the sign-in.
+        hint: &'static str,
+        /// An example of a shared folder, for the form.
+        share_example: &'static str,
+    },
 }
 
 /// One step that the user does outside DriveCraft, with the page where the
@@ -151,6 +165,14 @@ fn nextcloud_server(value: &str) -> bool {
 fn sftp_server(value: &str) -> bool {
     crate::sftp::server(value).is_some()
 }
+
+fn nas_server(value: &str) -> bool {
+    crate::nas::server(value).is_some()
+}
+
+/// The rclone options that tell two providers with the same backend
+/// apart: `vendor` (WebDAV), or `description` (SMB has no `vendor`).
+const MARKER_KEYS: &[&str] = &["vendor", "description"];
 
 pub const PROVIDERS: &[Provider] = &[
     Provider {
@@ -324,8 +346,8 @@ pub const PROVIDERS: &[Provider] = &[
             key: "host",
             label: later("Server address"),
             hint: later(
-                "The address of your SFTP server, for example sftp.example.com. \
-                 Add the port if it is not 22, for example sftp.example.com:2222.",
+                "The address of your SFTP server, for example sftp.example.com or \
+                 192.168.1.20.",
             ),
             check: sftp_server,
         }),
@@ -371,6 +393,57 @@ pub const PROVIDERS: &[Provider] = &[
         },
         computer_wins: false,
     },
+    Provider {
+        id: "synology",
+        // SMB (`nas.rs`): rclone sets modification times (1 ms), no hashes.
+        // `description` marks the remote, because QNAP uses the same
+        // backend (`provider_of_remote`).
+        backend: "smb",
+        label: "Synology NAS",
+        options: &[("description", "DriveCraft: Synology NAS")],
+        available: true,
+        field: Some(Field {
+            key: "host",
+            label: later("Server address"),
+            hint: later(
+                "The name or the IP address of your NAS, for example nas.local or \
+                 192.168.1.20.",
+            ),
+            check: nas_server,
+        }),
+        sign_in: SignIn::Share {
+            hint: later(
+                "Use a user of the NAS with access to the shared folder. SMB must be on: \
+                 Control Panel > File Services > SMB.",
+            ),
+            share_example: "home/Documents",
+        },
+        computer_wins: false,
+    },
+    Provider {
+        id: "qnap",
+        backend: "smb",
+        label: "QNAP NAS",
+        options: &[("description", "DriveCraft: QNAP NAS")],
+        available: true,
+        field: Some(Field {
+            key: "host",
+            label: later("Server address"),
+            hint: later(
+                "The name or the IP address of your NAS, for example nas.local or \
+                 192.168.1.20.",
+            ),
+            check: nas_server,
+        }),
+        sign_in: SignIn::Share {
+            hint: later(
+                "Use a user of the NAS with access to the shared folder. SMB must be on: \
+                 Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.",
+            ),
+            share_example: "Public/Documents",
+        },
+        computer_wins: false,
+    },
 ];
 
 /// The providers that the user can add now.
@@ -382,16 +455,19 @@ pub fn provider(id: &str) -> Option<&'static Provider> {
     PROVIDERS.iter().find(|p| p.id == id)
 }
 
-/// The provider of an rclone remote, from its type and its `vendor`. A
-/// provider without a `vendor` option takes only remotes without it.
-pub fn provider_of_remote(backend: &str, vendor: Option<&str>) -> Option<&'static Provider> {
+/// The provider of an rclone remote, from its type and its marker option
+/// (`vendor` or `description`, `MARKER_KEYS`). A provider without a marker
+/// takes only remotes without one. `marker` gives the value of an option
+/// of the remote.
+pub fn provider_of_remote<'a>(
+    backend: &str,
+    marker: impl Fn(&str) -> Option<&'a str>,
+) -> Option<&'static Provider> {
     PROVIDERS.iter().find(|p| {
         p.backend == backend
-            && p.options
+            && MARKER_KEYS
                 .iter()
-                .find(|(k, _)| *k == "vendor")
-                .map(|(_, v)| *v)
-                == vendor
+                .all(|key| p.options.iter().find(|(k, _)| k == key).map(|(_, v)| *v) == marker(key))
     })
 }
 
@@ -428,7 +504,20 @@ mod tests {
 
     #[test]
     fn remotes_map_to_providers() {
-        let id = |backend, vendor| provider_of_remote(backend, vendor).map(|p| p.id);
+        let id = |backend, vendor: Option<&'static str>| {
+            provider_of_remote(backend, |k| (k == "vendor").then_some(vendor).flatten())
+                .map(|p| p.id)
+        };
+        let nas = |description: Option<&'static str>| {
+            provider_of_remote("smb", |k| {
+                (k == "description").then_some(description).flatten()
+            })
+            .map(|p| p.id)
+        };
+        assert_eq!(nas(Some("DriveCraft: Synology NAS")), Some("synology"));
+        assert_eq!(nas(Some("DriveCraft: QNAP NAS")), Some("qnap"));
+        assert_eq!(nas(Some("my share")), None);
+        assert_eq!(nas(None), None);
         assert_eq!(id("onedrive", None), Some("onedrive"));
         assert_eq!(id("webdav", Some("nextcloud")), Some("nextcloud"));
         assert_eq!(id("webdav", Some("owncloud")), None);
@@ -445,6 +534,17 @@ mod tests {
         assert!(field.accept(" sftp.example.com:2222 ").is_some());
         assert_eq!(field.accept("--config=/etc/x"), None);
         assert_eq!(field.accept("user@sftp.example.com"), None);
+    }
+
+    #[test]
+    fn the_nas_fields_are_server_addresses() {
+        for id in ["synology", "qnap"] {
+            let field = provider(id).and_then(|p| p.field.as_ref()).unwrap();
+            assert!(field.accept(" 192.168.1.20:4450 ").is_some());
+            assert!(field.accept("\\\\ds920").is_some());
+            assert_eq!(field.accept("--config=/etc/x"), None);
+            assert_eq!(field.accept("\\\\ds920\\home"), None);
+        }
     }
 
     #[test]

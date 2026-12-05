@@ -215,20 +215,48 @@ enum Status {
     UpToDate,
 }
 
-/// The form of a sign-in with a password (`SignIn::Password`, and
-/// `SignIn::SshKey`).
+/// The form of a sign-in with a password (`SignIn::Password`,
+/// `SignIn::SshKey`, and `SignIn::Share`).
 struct PasswordForm {
     provider: String,
     /// None for a new account, else the account that signs in again.
     account: Option<String>,
-    /// The server address (`Provider::field` of an SFTP server), or empty.
+    /// The server address (`Provider::field` of an SFTP server or a NAS),
+    /// or empty.
     server: String,
-    /// The folder on the server that a new SFTP account syncs, or empty.
+    /// The port of an SFTP server or a NAS, or empty for the port in the
+    /// server address or the default port.
+    port: String,
+    /// The folder on the server that a new SFTP account syncs, or the
+    /// shared folder of a new NAS account, or empty.
     folder: String,
     user: String,
     password: String,
     /// The optional code (`SignIn::Password::code`).
     code: String,
+}
+
+impl PasswordForm {
+    /// An empty form. A new SFTP account starts with the default folder.
+    fn new(provider: &str, account: Option<String>) -> PasswordForm {
+        let ssh = drivecraft_core::providers::provider(provider).is_some_and(|p| {
+            matches!(p.sign_in, drivecraft_core::providers::SignIn::SshKey { .. })
+        });
+        PasswordForm {
+            provider: provider.to_string(),
+            folder: if ssh && account.is_none() {
+                drivecraft_core::sftp::DEFAULT_FOLDER.into()
+            } else {
+                String::new()
+            },
+            account,
+            server: String::new(),
+            port: String::new(),
+            user: String::new(),
+            password: String::new(),
+            code: String::new(),
+        }
+    }
 }
 
 /// The form of a sign-in with an access key (`SignIn::Keys`, S3), or with
@@ -1366,15 +1394,7 @@ mod preview {
         if let Some(s) = &mut app.settings {
             s.accounts.clear();
         }
-        app.password_form = Some(PasswordForm {
-            provider: "mega".into(),
-            account: None,
-            user: String::new(),
-            password: String::new(),
-            server: String::new(),
-            folder: String::new(),
-            code: String::new(),
-        });
+        app.password_form = Some(PasswordForm::new("mega", None));
         // The default window size.
         let size = egui::vec2(980.0, 660.0);
         let mut harness = Harness::builder().with_size(size).build_ui_state(
@@ -1612,6 +1632,7 @@ mod preview {
                 user: "someone@example.com".into(),
                 password: "password".into(),
                 server: String::new(),
+                port: String::new(),
                 folder: String::new(),
                 code: String::new(),
             });
@@ -1632,6 +1653,7 @@ mod preview {
                 user: String::new(),
                 password: String::new(),
                 server: String::new(),
+                port: String::new(),
                 folder: String::new(),
                 code: String::new(),
             });
@@ -1643,6 +1665,7 @@ mod preview {
                 user: "someone@example.com".into(),
                 password: "password".into(),
                 server: String::new(),
+                port: String::new(),
                 folder: String::new(),
                 code: String::new(),
             });
@@ -1658,18 +1681,20 @@ mod preview {
                 user: String::new(),
                 password: String::new(),
                 server: String::new(),
+                port: String::new(),
                 folder: String::new(),
                 code: String::new(),
             });
             shoot("welcome-mega", welcome_mega, dark);
             // SFTP: the server address, the user name, and the password.
-            for (name, provider, server, user) in sftp_demos() {
+            for [name, provider, server, port, folder, user] in sftp_demos() {
                 let mut sftp = demo_app(Page::AddAccount);
                 sftp.password_form = Some(PasswordForm {
                     provider: provider.into(),
                     account: None,
                     server: server.into(),
-                    folder: drivecraft_core::sftp::DEFAULT_FOLDER.into(),
+                    port: port.into(),
+                    folder: folder.into(),
                     user: user.into(),
                     password: "password".into(),
                     code: String::new(),
@@ -1694,13 +1719,35 @@ mod preview {
     }
 
     /// The sign-in form of SFTP: (screenshot, provider, server, user name).
-    fn sftp_demos() -> [(&'static str, &'static str, &'static str, &'static str); 1] {
-        [(
-            "add-account-sftp",
-            "sftp",
-            "sftp.example.com:2222",
-            "someone",
-        )]
+    /// The forms of the providers with a server: (screenshot, provider,
+    /// server, port, folder, user).
+    fn sftp_demos() -> [[&'static str; 6]; 3] {
+        [
+            [
+                "add-account-sftp",
+                "sftp",
+                "sftp.example.com",
+                "2222",
+                drivecraft_core::sftp::DEFAULT_FOLDER,
+                "someone",
+            ],
+            [
+                "add-account-synology",
+                "synology",
+                "nas.local",
+                "",
+                "home/Documents",
+                "chris",
+            ],
+            [
+                "add-account-qnap",
+                "qnap",
+                "192.168.1.20",
+                "4450",
+                "Public",
+                "chris",
+            ],
+        ]
     }
 
     /// The pages with the longest text, in each language, at the default
@@ -1751,6 +1798,7 @@ mod preview {
                     user: String::new(),
                     password: String::new(),
                     server: String::new(),
+                    port: String::new(),
                     folder: String::new(),
                     code: String::new(),
                 });
@@ -1758,13 +1806,14 @@ mod preview {
                 for (name, app) in choose_drive_demos() {
                     shoot(name, app, width);
                 }
-                for (name, provider, server, user) in sftp_demos() {
+                for [name, provider, server, port, folder, user] in sftp_demos() {
                     let mut sftp = demo_app(Page::AddAccount);
                     sftp.password_form = Some(PasswordForm {
                         provider: provider.into(),
                         account: None,
                         server: server.into(),
-                        folder: drivecraft_core::sftp::DEFAULT_FOLDER.into(),
+                        port: port.into(),
+                        folder: folder.into(),
                         user: user.into(),
                         password: String::new(),
                         code: String::new(),
