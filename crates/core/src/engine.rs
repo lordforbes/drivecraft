@@ -107,12 +107,15 @@ pub enum Command {
     /// Signs in to an SFTP server with a password one time, and adds a key
     /// of this computer to the server (`SignIn::SshKey`). `account` is None
     /// for a new account, else the account that signs in again: then only
-    /// `password` is used. `server` is the value of `Provider::field`, or
-    /// empty.
+    /// `password` and `port` are used. `server` is the value of
+    /// `Provider::field`, or empty. `port` is the separate port field: empty
+    /// for the port in `server` or the default (22). For an account that
+    /// signs in again, an empty `port` keeps the port of the account.
     SignInWithKey {
         provider: String,
         account: Option<String>,
         server: String,
+        port: String,
         user: String,
         password: String,
         /// The folder on the server that the account syncs (`sftp::folder`).
@@ -149,6 +152,22 @@ pub enum Command {
         account: Option<String>,
         client_id: String,
         client_secret: String,
+    },
+    /// Signs in to a shared folder of a NAS over SMB (`SignIn::Share`,
+    /// Synology and QNAP). `account` is None for a new account, else the
+    /// account that signs in again: then only `password` and `port` are
+    /// used (the server, the shared folder, and the user stay). `port` is
+    /// the separate port field: empty for the port in `server` or the
+    /// default (445); for an account that signs in again, empty keeps its
+    /// port. `share` is "share" or "share/folder" (`nas::share_path`).
+    SignInToShare {
+        provider: String,
+        account: Option<String>,
+        server: String,
+        port: String,
+        share: String,
+        user: String,
+        password: String,
     },
     /// The answer to `SignInStep::Question`, for example the code.
     SignInAnswer(String),
@@ -664,10 +683,20 @@ impl Engine {
                 provider,
                 account,
                 server,
+                port,
                 user,
                 password,
                 folder,
-            } => self.sign_in_with_key(provider, account, [server, folder], user, password),
+            } => self.sign_in_with_key(provider, account, [server, port, folder], user, password),
+            Command::SignInToShare {
+                provider,
+                account,
+                server,
+                port,
+                share,
+                user,
+                password,
+            } => self.sign_in_to_share(provider, account, [server, port, share], user, password),
             Command::SignInWithKeys {
                 provider,
                 account,
@@ -1446,7 +1475,7 @@ impl Engine {
         &mut self,
         provider: String,
         account: Option<String>,
-        [server, folder]: [String; 2],
+        [server, port, folder]: [String; 3],
         user: String,
         password: String,
     ) {
@@ -1503,6 +1532,9 @@ impl Engine {
         }
         let mut parameters = serde_json::Map::new();
         let mut remote_path = String::new();
+        // The port before a sign-in again that changes it: it comes back
+        // when the sign-in fails.
+        let mut old_port: Option<Option<String>> = None;
         if account.is_none() {
             // Only one folder syncs, never the whole home folder.
             let Some(folder) = crate::sftp::folder(&folder) else {
@@ -1515,10 +1547,13 @@ impl Engine {
             remote_path = folder;
             // An account that signs in again keeps its server.
             let address = p.field.as_ref().and_then(|f| f.accept(&server));
-            let Some((host, port)) = address.as_deref().and_then(crate::sftp::server) else {
+            let Some((host, port)) = address
+                .as_deref()
+                .and_then(|a| crate::sftp::server_with_port(a, &port))
+            else {
                 self.error(
                     None,
-                    t("Cannot connect the account. The server address is not valid.").into(),
+                    t("Cannot connect the account. Check the server address and the port.").into(),
                 );
                 return;
             };
@@ -1527,10 +1562,7 @@ impl Engine {
             // reports checksum errors at its limit of 10 connections, and
             // bisync needs only sizes and modification times.
             let storage_box = crate::sftp::is_storage_box(&host);
-            let port = match port {
-                None | Some(22) if storage_box => Some(23),
-                port => port,
-            };
+            let port = crate::sftp::port_for(&host, port);
             if storage_box {
                 parameters.insert("disable_hashcheck".into(), json!("true"));
             }
@@ -1545,6 +1577,27 @@ impl Engine {
             // rclone keeps the host key of the first connection in
             // `host_keys`, and refuses a different key later.
             parameters.insert("pin_host_key".into(), json!("true"));
+        } else if !port.trim().is_empty() {
+            // The server moved to another port. The host and its key stay:
+            // rclone still refuses a different host key.
+            let id = account.as_deref().unwrap_or_default();
+            let remote = self.rc.call("config/get", json!({ "name": id })).ok();
+            let host = remote
+                .as_ref()
+                .and_then(|v| v["host"].as_str().map(String::from));
+            let new_port = crate::address::port(&port).flatten();
+            let (Some(host), Some(new_port)) = (host, new_port) else {
+                self.error(account.as_deref(), t("The port is not valid.").into());
+                return;
+            };
+            old_port = Some(
+                remote
+                    .as_ref()
+                    .and_then(|v| v["port"].as_str().map(String::from)),
+            );
+            if let Some(port) = crate::sftp::port_for(&host, Some(new_port)) {
+                parameters.insert("port".into(), json!(port.to_string()));
+            }
         }
         parameters.insert("pass".into(), json!(password));
         if self.sign_in_runs() {
@@ -1629,6 +1682,9 @@ impl Engine {
                 if again && key_file.exists() {
                     // The key of the account before this sign-in.
                     let _ = self.set_options(&id, &[("key_file", key_file.display().to_string())]);
+                }
+                if let Some(old) = old_port {
+                    self.restore_port(&id, old);
                 }
                 self.sign_in_failed(crate::sftp::sign_in_error(&format!("{e:#}")));
             }
@@ -1754,6 +1810,200 @@ impl Engine {
             });
         }
         Ok(added.then_some(public))
+    }
+
+    /// Writes back the port of an account after a sign-in again that
+    /// changed it and failed. None: the account had no port (the default).
+    fn restore_port(&mut self, id: &str, old: Option<String>) {
+        let result = match old {
+            Some(port) => self.set_options(id, &[("port", port)]),
+            None => self
+                .rc
+                .call("config/unset", json!({ "name": id, "keys": ["port"] }))
+                .map(|_| ()),
+        };
+        if let Err(e) = result {
+            self.error(
+                Some(id),
+                tf(
+                    "Cannot restore the old port: {error}",
+                    &[("error", &format!("{e:#}"))],
+                ),
+            );
+        }
+    }
+
+    /// Signs in to a shared folder of a NAS over SMB (`SignIn::Share`). The
+    /// password goes to rclone through its API (obscured), never on a
+    /// command line, and stays in the rclone file: SMB has no session. A
+    /// new account gets the server, the port, the user, and the shared
+    /// folder; an account that signs in again gets only a new password, and
+    /// a new port if the user typed one. `sign_in_complete` then lists the
+    /// folder (`check_remote`), and makes it for a new account.
+    fn sign_in_to_share(
+        &mut self,
+        provider: String,
+        account: Option<String>,
+        [server, port, share]: [String; 3],
+        user: String,
+        password: String,
+    ) {
+        let Some(p) =
+            crate::providers::provider(&provider).filter(|p| p.available || account.is_some())
+        else {
+            self.error(
+                None,
+                tf(
+                    "DriveCraft does not support \"{provider}\".",
+                    &[("provider", &provider)],
+                ),
+            );
+            return;
+        };
+        if !matches!(p.sign_in, SignIn::Share { .. }) {
+            self.error(
+                None,
+                tf(
+                    "{provider} does not use a shared folder.",
+                    &[("provider", p.label)],
+                ),
+            );
+            return;
+        }
+        if account
+            .as_deref()
+            .is_some_and(|id| self.settings.account(id).is_none())
+        {
+            return;
+        }
+        // A sync that runs uses the old sign-in. Its error would stop the
+        // account again after a new sign-in that works.
+        if account
+            .as_deref()
+            .is_some_and(|id| self.sync.as_ref().is_some_and(|s| s.account == id))
+        {
+            self.error(
+                account.as_deref(),
+                t("Wait until the sync is complete, then sign in again.").into(),
+            );
+            return;
+        }
+        if password.is_empty() || (account.is_none() && crate::nas::user(&user).is_none()) {
+            self.error(
+                account.as_deref(),
+                t("Type the user name and the password.").into(),
+            );
+            return;
+        }
+        let mut parameters = serde_json::Map::new();
+        let mut remote_path = String::new();
+        if account.is_none() {
+            let address = p.field.as_ref().and_then(|f| f.accept(&server));
+            let place = address
+                .as_deref()
+                .and_then(|a| crate::nas::server_with_port(a, &port))
+                .zip(crate::nas::share_path(&share));
+            let Some(((host, port), share)) = place else {
+                self.error(
+                    None,
+                    t(
+                        "Cannot connect the account. Check the server address, the port, and \
+                         the shared folder.",
+                    )
+                    .into(),
+                );
+                return;
+            };
+            let Some((user, domain)) = crate::nas::user(&user) else {
+                return;
+            };
+            for (k, v) in p.options {
+                parameters.insert(k.to_string(), json!(v));
+            }
+            parameters.insert("host".into(), json!(host));
+            if let Some(port) = port {
+                parameters.insert("port".into(), json!(port.to_string()));
+            }
+            parameters.insert("user".into(), json!(user));
+            if let Some(domain) = domain {
+                parameters.insert("domain".into(), json!(domain));
+            }
+            remote_path = share;
+        } else if !port.trim().is_empty() {
+            let Some(port) = crate::address::port(&port).flatten() else {
+                self.error(account.as_deref(), t("The port is not valid.").into());
+                return;
+            };
+            parameters.insert("port".into(), json!(port.to_string()));
+        }
+        if self.sign_in_runs() {
+            return;
+        }
+        let again = account.is_some();
+        let id = match account {
+            Some(id) => id,
+            None => self.unused_remote(&provider),
+        };
+        // The password and the port before a sign-in again: they come back
+        // if the new ones do not work (`restore_keys`). The password is
+        // obscured; rclone takes the obscured value back as it is.
+        let mut old_keys = Vec::new();
+        if again {
+            match self.rc.call("config/get", json!({ "name": id })) {
+                Ok(remote) => {
+                    if let Some(pass) = remote["pass"].as_str() {
+                        old_keys.push(("pass", pass.to_string()));
+                    }
+                    let port = remote["port"]
+                        .as_str()
+                        .map_or_else(|| crate::nas::DEFAULT_PORT.to_string(), String::from);
+                    old_keys.push(("port", port));
+                }
+                Err(e) => {
+                    self.error(
+                        Some(&id),
+                        tf(
+                            "Cannot sign in again: {error}",
+                            &[("error", &format!("{e:#}"))],
+                        ),
+                    );
+                    return;
+                }
+            }
+        }
+        parameters.insert("pass".into(), json!(password));
+        let run = SignInRun {
+            id: id.clone(),
+            provider: provider.clone(),
+            again,
+            forget: Vec::new(),
+            restart: false,
+            state: None,
+            stop: None,
+            webdav_url: None,
+            kept: Vec::new(),
+            drives: Vec::new(),
+            remote_path,
+            old_keys,
+        };
+        self.emit.send(Event::SignIn(SignInStep::Working {
+            account: run.account(),
+        }));
+        self.signing_in = Some(run);
+        // `obscure`: rclone stores the password only in its obscured form.
+        let opt = json!({ "nonInteractive": true, "obscure": true });
+        let out = if again {
+            self.rc.call(
+                "config/update",
+                json!({ "name": id, "parameters": parameters, "opt": opt }),
+            )
+        } else {
+            self.rc.call(
+                "config/create",
+                json!({ "name": id, "type": p.backend, "parameters": parameters, "opt": opt }),
+            )
+        };
+        self.config_answer(out);
     }
 
     /// Signs in to S3 storage with an access key (`SignIn::Keys`). The keys
@@ -2022,12 +2272,16 @@ impl Engine {
         self.config_answer(out);
     }
 
-    /// Lists the remote of a sign-in with keys, so that a wrong key stops the
-    /// sign-in with a clear reason. S3: the bucket (or the folder in it), so
-    /// that a wrong region or a missing bucket stops it too. A folder that
-    /// does not exist yet is accepted: S3 has no real folders, and the first
-    /// upload makes it. pixeldrain: the root of the filesystem.
+    /// Lists the remote of a sign-in with keys or a password, so that a
+    /// wrong key or password stops the sign-in with a clear reason. S3: the
+    /// bucket (or the folder in it), so that a wrong region or a missing
+    /// bucket stops it too; a folder that does not exist yet is accepted,
+    /// because S3 has no real folders, and the first upload makes it.
+    /// pixeldrain: the root of the filesystem. NAS: the shared folder must
+    /// exist, and a new account makes the folder in it.
     fn check_keys(&mut self, run: &SignInRun) -> Result<(), String> {
+        let nas = crate::providers::provider(&run.provider)
+            .is_some_and(|p| matches!(p.sign_in, SignIn::Share { .. }));
         let remote_path = if run.again {
             self.settings
                 .account(&run.id)
@@ -2038,15 +2292,39 @@ impl Engine {
         };
         // One try only, with short time limits: a wrong server address must
         // not keep the engine waiting for minutes.
-        let result = self.rc.call(
-            "operations/list",
-            json!({
-                "fs": crate::settings::remote_fs(&run.id, &remote_path),
-                "remote": "",
-                "opt": { "dirsOnly": true },
-                "_config": { "LowLevelRetries": 1, "ConnectTimeout": "15s", "Timeout": "30s" },
-            }),
-        );
+        let limits = json!({ "LowLevelRetries": 1, "ConnectTimeout": "15s", "Timeout": "30s" });
+        let list = |fs: String| {
+            self.rc.call(
+                "operations/list",
+                json!({
+                    "fs": fs,
+                    "remote": "",
+                    "opt": { "dirsOnly": true },
+                    "_config": limits,
+                }),
+            )
+        };
+        let result = if nas {
+            // The shared folder first: its error is clearer than "directory
+            // not found" for a folder in it. Then a new account makes its
+            // folder, and an account that signs in again lists it.
+            let share = remote_path.split('/').next().unwrap_or_default();
+            list(crate::settings::remote_fs(&run.id, share)).and_then(|_| {
+                if !run.again && share != remote_path {
+                    self.rc.call(
+                        "operations/mkdir",
+                        json!({
+                            "fs": crate::settings::remote_fs(&run.id, &remote_path),
+                            "remote": "",
+                            "_config": limits,
+                        }),
+                    )?;
+                }
+                list(crate::settings::remote_fs(&run.id, &remote_path))
+            })
+        } else {
+            list(crate::settings::remote_fs(&run.id, &remote_path))
+        };
         // The cached remote keeps these limits: the syncs need the normal ones.
         let _ = self.rc.call("fscache/clear", json!({}));
         let explain = match crate::providers::provider(&run.provider).map(|p| &p.sign_in) {
@@ -2055,15 +2333,21 @@ impl Engine {
         };
         result.map(|_| ()).map_err(|e| {
             let e = format!("{e:#}");
-            match explain(&e) {
+            let reason = if nas {
+                crate::nas::explain(&e)
+            } else {
+                explain(&e)
+            };
+            match reason {
                 Some(reason) => t(reason).to_string(),
                 None => e,
             }
         })
     }
 
-    /// Writes back the keys of an account that signed in again with keys
-    /// that do not work (`SignInRun::old_keys`).
+    /// Writes back the keys of an S3 or pixeldrain account, or the password
+    /// and the port of a NAS account, that signed in again with values that
+    /// do not work (`SignInRun::old_keys`).
     fn restore_keys(&mut self, run: &SignInRun) {
         if run.old_keys.is_empty() {
             return;
@@ -2215,9 +2499,13 @@ impl Engine {
         };
         // S3: the keys must read the bucket. DriveCraft never makes one.
         // pixeldrain: the API key must read the filesystem.
-        if crate::providers::provider(&run.provider)
-            .is_some_and(|p| matches!(p.sign_in, SignIn::Keys | SignIn::ApiKey { .. }))
-            && let Err(e) = self.check_keys(&run)
+        // NAS: the password must read the shared folder.
+        if crate::providers::provider(&run.provider).is_some_and(|p| {
+            matches!(
+                p.sign_in,
+                SignIn::Keys | SignIn::ApiKey { .. } | SignIn::Share { .. }
+            )
+        }) && let Err(e) = self.check_keys(&run)
         {
             self.signing_in = Some(run);
             return self.sign_in_failed(e);
@@ -2522,15 +2810,15 @@ impl Engine {
         for (name, values) in remotes {
             let Some(p) = values["type"]
                 .as_str()
-                .and_then(|t| provider_of_remote(t, values["vendor"].as_str()))
+                .and_then(|t| provider_of_remote(t, |k| values[k].as_str()))
             else {
                 continue;
             };
-            // The S3 or pixeldrain keys, or the Google app, of a new account
-            // that never connected.
+            // The S3 or pixeldrain keys, the Google app, or the NAS password
+            // of a new account that never connected. An account keeps them.
             if matches!(
                 p.sign_in,
-                SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. }
+                SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. } | SignIn::Share { .. }
             ) {
                 if self.settings.account(name).is_none()
                     && let Err(e) = self.rc.call("config/delete", json!({ "name": name }))
@@ -2607,6 +2895,11 @@ impl Engine {
             ),
             Some(SignIn::ApiKey { .. }) => tf(
                 "The API key of \"{name}\" does not work. Sign in again with a new key to \
+                 continue the sync.",
+                &[("name", &name)],
+            ),
+            Some(SignIn::Share { .. }) => tf(
+                "The NAS of \"{name}\" does not accept the password. Sign in again to \
                  continue the sync.",
                 &[("name", &name)],
             ),
@@ -2905,17 +3198,18 @@ impl Engine {
         Ok(())
     }
 
-    /// After a failed sync of an SFTP account: bisync reports only "bisync
-    /// aborted" when the server refuses the key on a new connection (the
-    /// rclone log has the reason). A folder list connects again and gives
+    /// After a failed sync of an SFTP or a NAS account: bisync reports only
+    /// "bisync aborted" when the server refuses the key or the password on a
+    /// new connection (the rclone log has the reason; tested with rclone
+    /// v1.76.0, OpenSSH, and Samba). A folder list connects again and gives
     /// the reason to `check_sign_in`.
-    fn check_sftp_sign_in(&mut self, id: &str, message: &str) {
-        let sftp = self
+    fn check_server_sign_in(&mut self, id: &str, message: &str) {
+        let server = self
             .settings
             .account(id)
             .and_then(|a| crate::providers::provider(&a.provider))
-            .is_some_and(|p| p.backend == "sftp");
-        if !sftp || expired(message) {
+            .is_some_and(|p| matches!(p.backend, "sftp" | "smb"));
+        if !server || expired(message) {
             return;
         }
         let _ = self.rc.call("fscache/clear", json!({}));
@@ -3262,12 +3556,16 @@ impl Engine {
             "operations/list",
             json!({ "fs": account.remote_fs(), "remote": path, "opt": { "dirsOnly": true } }),
         )?;
-        // The SSH keys of an SFTP server never sync (`sftp::private_folders`).
-        let private = match path {
-            "" => crate::providers::provider(&account.provider)
-                .map_or(&[][..], |p| crate::sftp::private_folders(p.backend)),
-            _ => &[],
-        };
+        // The SSH keys of an SFTP server never sync (`sftp::private_folders`),
+        // and the system folders of a NAS never sync, at any level
+        // (`nas::system_folders`).
+        let mut private: Vec<&str> = crate::nas::system_folders(&account.provider).to_vec();
+        if path.is_empty() {
+            private.extend(
+                crate::providers::provider(&account.provider)
+                    .map_or(&[][..], |p| crate::sftp::private_folders(p.backend)),
+            );
+        }
         let mut names: Vec<String> = v["list"]
             .as_array()
             .map(|a| {
@@ -4004,7 +4302,7 @@ impl Engine {
         }
         if !ok {
             self.check_sign_in(id, &message);
-            self.check_sftp_sign_in(id, &message);
+            self.check_server_sign_in(id, &message);
         }
         self.emit.send(Event::SyncFinished {
             account: id.to_string(),

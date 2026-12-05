@@ -777,6 +777,12 @@ impl Account {
         for folder in crate::sftp::private_folders(backend) {
             out.push_str(&format!("- /{folder}/**\n"));
         }
+        // The system folders of a NAS are in every shared folder, and some
+        // in every folder (thumbnails): no "/" at the start, so the rule
+        // matches them at any level.
+        for folder in crate::nas::system_folders(&self.provider) {
+            out.push_str(&format!("- {}/**\n", escape_glob(folder)));
+        }
         let blocked = self
             .blocked_files
             .iter()
@@ -1201,6 +1207,30 @@ mod tests {
         assert_eq!(removed, vec!["Music".to_string()]);
         assert_eq!(s.pinned.iter().collect::<Vec<_>>(), vec!["Docs"]);
         assert!(s.needs_resync);
+    }
+
+    #[test]
+    fn nas_system_folders_never_sync_at_any_level() {
+        let nas = |provider: &str| Account {
+            id: provider.into(),
+            provider: provider.into(),
+            pinned: ["Docs".to_string()].into(),
+            ..Account::default()
+        };
+        let rules = nas("synology").filter_rules(false);
+        for rule in ["- #recycle/**\n", "- #snapshot/**\n", "- @eaDir/**\n"] {
+            assert!(rules.contains(rule), "{rules}");
+        }
+        assert!(rules.find("- @eaDir/**").unwrap() < rules.find("+ /*").unwrap());
+        let rules = nas("qnap").filter_rules(false);
+        for rule in [
+            "- @Recycle/**\n",
+            "- @Recently-Snapshot/**\n",
+            "- .@__thumb/**\n",
+        ] {
+            assert!(rules.contains(rule), "{rules}");
+        }
+        assert!(!settings(&["Docs"]).filter_rules(false).contains("@eaDir"));
     }
 
     #[test]

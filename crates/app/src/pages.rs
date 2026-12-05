@@ -7,7 +7,7 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use drivecraft_core::i18n::{self, t, tc, tf, tn, tnf};
+use drivecraft_core::i18n::{self, later, t, tc, tf, tn, tnf};
 use drivecraft_core::{
     Account, ChangeKind, Command, KeepState, Prefs, SignIn, SignInStep, Step, Transfer,
     available_providers, provider, provider_label,
@@ -355,6 +355,11 @@ fn status_card(app: &mut App, ui: &mut Ui, status: &Status) {
                         Some(SignIn::ApiKey { .. }) => t(
                             "The API key does not work. The sync of this account waits until \
                              you sign in again with a new key.",
+                        )
+                        .into(),
+                        Some(SignIn::Share { .. }) => t(
+                            "The NAS does not accept the password. The sync of this account \
+                             waits until you sign in again.",
                         )
                         .into(),
                         _ => tf(
@@ -1834,19 +1839,11 @@ fn sign_in(app: &mut App, ui: &mut Ui) {
                     SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. }
                 ) {
                     app.keys_form = Some(KeysForm::new(p.id, None));
-                } else if matches!(p.sign_in, SignIn::Password { .. } | SignIn::SshKey { .. }) {
-                    app.password_form = Some(PasswordForm {
-                        provider: p.id.to_string(),
-                        account: None,
-                        user: String::new(),
-                        password: String::new(),
-                        server: String::new(),
-                        folder: match p.sign_in {
-                            SignIn::SshKey { .. } => drivecraft_core::sftp::DEFAULT_FOLDER.into(),
-                            _ => String::new(),
-                        },
-                        code: String::new(),
-                    });
+                } else if matches!(
+                    p.sign_in,
+                    SignIn::Password { .. } | SignIn::SshKey { .. } | SignIn::Share { .. }
+                ) {
+                    app.password_form = Some(PasswordForm::new(p.id, None));
                 } else if p.field.is_some() {
                     app.add_field = Some((p.id.to_string(), String::new()));
                 } else {
@@ -1901,16 +1898,11 @@ fn start_sign_in_again(app: &mut App, account: &Account) {
         Some(SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. }) => {
             app.keys_form = Some(KeysForm::new(&account.provider, Some(account.id.clone())));
         }
-        Some(SignIn::Password { .. } | SignIn::SshKey { .. }) => {
-            app.password_form = Some(PasswordForm {
-                provider: account.provider.clone(),
-                account: Some(account.id.clone()),
-                user: String::new(),
-                password: String::new(),
-                server: String::new(),
-                folder: String::new(),
-                code: String::new(),
-            });
+        Some(SignIn::Password { .. } | SignIn::SshKey { .. } | SignIn::Share { .. }) => {
+            app.password_form = Some(PasswordForm::new(
+                &account.provider,
+                Some(account.id.clone()),
+            ));
         }
         _ => app.engine.send(Command::SignInAgain(account.id.clone())),
     }
@@ -2054,6 +2046,33 @@ fn labelled_field(ui: &mut Ui, label: &str, text: &mut String, password: bool) -
     .labelled_by(id)
 }
 
+/// The port field of a server, with the default port in it as an example,
+/// and a note under it when the value is not a port. Returns true when the
+/// user pressed Enter in it.
+fn port_field(ui: &mut Ui, label: &str, text: &mut String, default: u16) -> bool {
+    let tk = Tokens::of(ui);
+    let id = ui
+        .label(RichText::new(label).font(medium(13.0)).color(tk.text))
+        .id;
+    let field = ui
+        .add_sized(
+            vec2(96.0, 32.0),
+            egui::TextEdit::singleline(text)
+                .hint_text(default.to_string())
+                .char_limit(5)
+                .align(Align2::LEFT_CENTER),
+        )
+        .labelled_by(id);
+    if drivecraft_core::address::port(text).is_none() {
+        ui.label(
+            RichText::new(t("Type a port from 1 to 65535."))
+                .font(regular(12.5))
+                .color(tk.danger),
+        );
+    }
+    field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter))
+}
+
 /// A short note with an icon in a sign-in form.
 fn form_note(ui: &mut Ui, icon: &str, title: &str, text: &str) {
     let tk = Tokens::of(ui);
@@ -2071,7 +2090,8 @@ fn form_note(ui: &mut Ui, icon: &str, title: &str, text: &str) {
 }
 
 /// The user name and the password of a provider with `SignIn::Password`,
-/// or of an SFTP server (`SignIn::SshKey`), with its server address.
+/// of an SFTP server (`SignIn::SshKey`), or of a NAS (`SignIn::Share`),
+/// with the server address and the port.
 fn password_form(app: &mut App, ui: &mut Ui) {
     let Some(form) = app.password_form.as_ref() else {
         return;
@@ -2079,18 +2099,31 @@ fn password_form(app: &mut App, ui: &mut Ui) {
     let Some(p) = provider(&form.provider) else {
         return;
     };
-    let (user_label, hint, code_option, ssh) = match &p.sign_in {
+    let mut share_example = "";
+    let (user_label, hint, code_option, ssh, nas) = match &p.sign_in {
         SignIn::Password {
             user_label,
             hint,
             code,
             ..
-        } => (*user_label, *hint, *code, false),
-        SignIn::SshKey { user_label, hint } => (*user_label, *hint, None, true),
+        } => (*user_label, *hint, *code, false, false),
+        SignIn::SshKey { user_label, hint } => (*user_label, *hint, None, true, false),
+        SignIn::Share {
+            hint,
+            share_example: example,
+        } => {
+            share_example = example;
+            (later("User name"), *hint, None, false, true)
+        }
         _ => return,
     };
-    // The server of an SFTP account.
-    let server_field = p.field.as_ref().filter(|_| ssh);
+    // The server of an SFTP account or a NAS, with its port.
+    let server_field = p.field.as_ref().filter(|_| ssh || nas);
+    let default_port = if nas {
+        drivecraft_core::nas::DEFAULT_PORT
+    } else {
+        22
+    };
     let label = provider_label(&form.provider).to_string();
     let computer_wins = provider(&form.provider).is_some_and(|p| p.computer_wins);
     let again = form.account.is_some();
@@ -2126,7 +2159,18 @@ fn password_form(app: &mut App, ui: &mut Ui) {
                 ),
             );
         }
-        if ssh {
+        if nas {
+            form_note(
+                ui,
+                icons::LOCK,
+                t("DriveCraft keeps the password on this computer"),
+                t(
+                    "SMB has no sign-in session, so rclone needs the password for each sync. It \
+                   stays in the rclone file of DriveCraft, and only your user account can read \
+                   it. DriveCraft has no server, so nothing goes to DriveCraft.",
+                ),
+            );
+        } else if ssh {
             form_note(
                 ui,
                 icons::KEY_ROUND,
@@ -2162,6 +2206,35 @@ fn password_form(app: &mut App, ui: &mut Ui) {
                 .wrap(),
             );
         }
+        // A server on a port that is not the default one, for example an
+        // SFTP server on 2222 or SMB behind a port forward. An account that
+        // signs in again keeps its port when the field is empty.
+        if server_field.is_some() {
+            let label = if again {
+                t("New port (only if the server moved)")
+            } else {
+                t("Port (only if it is not the default)")
+            };
+            enter |= port_field(ui, label, &mut form.port, default_port);
+        }
+        // The shared folder of a NAS: only one syncs.
+        if !again && nas {
+            let share = labelled_field(ui, t("Shared folder"), &mut form.folder, false);
+            enter |= share.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            ui.add(
+                egui::Label::new(
+                    RichText::new(tf(
+                        "DriveCraft syncs only this shared folder, or a folder in it, for \
+                         example {example}. If the folder in it does not exist, DriveCraft \
+                         makes it.",
+                        &[("example", share_example)],
+                    ))
+                    .font(regular(12.5))
+                    .color(tk.text_dim),
+                )
+                .wrap(),
+            );
+        }
         if !again {
             let user = labelled_field(ui, t(user_label), &mut form.user, false);
             enter |= user.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -2189,10 +2262,22 @@ fn password_form(app: &mut App, ui: &mut Ui) {
             let code = labelled_field(ui, t(code_label), &mut form.code, false);
             enter |= code.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
         }
-        let server_ok = server_field.is_none_or(|f| f.accept(&form.server).is_some())
-            && (!ssh || drivecraft_core::sftp::folder(&form.folder).is_some());
-        let ready =
-            (again || (!form.user.trim().is_empty() && server_ok)) && !form.password.is_empty();
+        let port_ok = drivecraft_core::address::port(&form.port).is_some();
+        let server_ok = server_field.is_none_or(|f| {
+            f.accept(&form.server).is_some_and(|server| {
+                if nas {
+                    drivecraft_core::nas::server_with_port(&server, &form.port).is_some()
+                } else {
+                    drivecraft_core::sftp::server_with_port(&server, &form.port).is_some()
+                }
+            })
+        }) && (!ssh || drivecraft_core::sftp::folder(&form.folder).is_some())
+            && (!nas
+                || (drivecraft_core::nas::share_path(&form.folder).is_some()
+                    && drivecraft_core::nas::user(&form.user).is_some()));
+        let ready = port_ok
+            && (again || (!form.user.trim().is_empty() && server_ok))
+            && !form.password.is_empty();
         ui.add_space(2.0);
         ui.horizontal(|ui| {
             send = primary(ui, ready, t("Sign in")).clicked() || (enter && ready);
@@ -2203,11 +2288,22 @@ fn password_form(app: &mut App, ui: &mut Ui) {
         if form.account.is_none() {
             start_adding(app);
         }
-        app.engine.send(if ssh {
+        app.engine.send(if nas {
+            Command::SignInToShare {
+                provider: form.provider,
+                account: form.account,
+                server: form.server,
+                port: form.port,
+                share: form.folder,
+                user: form.user,
+                password: form.password,
+            }
+        } else if ssh {
             Command::SignInWithKey {
                 provider: form.provider,
                 account: form.account,
                 server: form.server,
+                port: form.port,
                 user: form.user,
                 password: form.password,
                 folder: form.folder,

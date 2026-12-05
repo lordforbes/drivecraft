@@ -35,6 +35,8 @@
 	Bucket, and a folder in it if you want	Bucket, và một thư mục trong đó nếu bạn muốn
 	Cancel	Hủy
 	Cannot change the start at login: {error}	Không thể thay đổi việc khởi động khi đăng nhập: {error}
+	Cannot connect the account. Check the server address and the port.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ và cổng.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ, cổng và thư mục chia sẻ.
 	Cannot connect the account. Check the server address, the region, and the bucket.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ, vùng và bucket.
 	Cannot connect the account. The folder on the server is not valid.	Không thể kết nối tài khoản. Thư mục trên máy chủ không hợp lệ.
 	Cannot connect the account. The server address is not valid.	Không thể kết nối tài khoản. Địa chỉ máy chủ không hợp lệ.
@@ -44,41 +46,62 @@
 	Cannot copy "{file}": {reason}	Không thể sao chép "{file}": {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Không thể giới hạn quyền truy cập vào tệp rclone {file}: {error}
 	Cannot restore the old keys: {error}	Không thể khôi phục các khóa cũ: {error}
+	Cannot restore the old port: {error}	Không thể khôi phục cổng cũ: {error}
 	Client ID	ID ứng dụng khách
 	Client secret	Mã bí mật ứng dụng khách
 	DriveCraft keeps the client secret on this computer	DriveCraft giữ mã bí mật ứng dụng khách trên máy tính này
 	DriveCraft keeps the key on this computer	DriveCraft giữ khóa trên máy tính này
 	DriveCraft keeps the keys on this computer	DriveCraft giữ các khóa trên máy tính này
+	DriveCraft keeps the password on this computer	DriveCraft giữ mật khẩu trên máy tính này
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft đăng nhập bằng ứng dụng Google của riêng bạn. Hãy tạo ứng dụng một lần trong Google Cloud theo các bước này. Chỉ bạn dùng ứng dụng, nên Google không xem xét nó.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft chỉ đồng bộ thư mục này. Nếu thư mục chưa tồn tại, DriveCraft sẽ tạo nó. Nhập một thư mục trong thư mục chính của bạn, ví dụ Documents, hoặc một đường dẫn đầy đủ bắt đầu bằng /.
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft chỉ đồng bộ thư mục chia sẻ này, hoặc một thư mục bên trong nó, ví dụ {example}. Nếu thư mục bên trong chưa có, DriveCraft sẽ tạo nó.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft đồng bộ hệ thống tệp của pixeldrain. Hệ thống này cần gói Prepaid hoặc gói đăng ký Pro. Tạo một khóa API trên trang web của pixeldrain, rồi dán vào đây.
 	Folder on the server	Thư mục trên máy chủ
 	How to make a Google app	Cách tạo ứng dụng Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Tạo một dự án mới trong Google Cloud, ví dụ "DriveCraft".
 	Make an API key	Tạo khóa API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Tạo một ứng dụng khách OAuth thuộc loại "Ứng dụng dành cho máy tính". Sao chép ID ứng dụng khách và mã bí mật ứng dụng khách.
+	New port (only if the server moved)	Cổng mới (chỉ khi máy chủ đã chuyển)
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	không kết nối được với NAS. Hãy kiểm tra địa chỉ và cổng, và SMB đã được bật trong cài đặt của NAS
 	Open the page	Mở trang
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Dán chúng vào bên dưới, rồi nhấp vào Đăng nhập. Google cho thấy họ chưa xác minh ứng dụng: điều này đúng, vì bạn đã tạo ứng dụng. Nhấp vào "Nâng cao", rồi nhấp vào tên ứng dụng của bạn.
+	Port (only if it is not the default)	Cổng (chỉ khi không phải cổng mặc định)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Xuất bản ứng dụng. Nếu bạn không xuất bản, Google sẽ kết thúc phiên đăng nhập sau 7 ngày.
 	Region (only if your provider needs it)	Vùng (chỉ khi nhà cung cấp của bạn yêu cầu)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 không có phiên đăng nhập, nên rclone cần các khóa cho mỗi lần đồng bộ. Các khóa nằm trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn mới đọc được tệp đó. DriveCraft không có máy chủ, nên không có gì được gửi đến DriveCraft.
 	Secret access key	Khóa truy cập bí mật
 	Select the new project at the top of the page. Then enable the Google Drive API.	Chọn dự án mới ở đầu trang. Sau đó bật Google Drive API.
+	Shared folder	Thư mục chia sẻ
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB không có phiên đăng nhập, nên rclone cần mật khẩu cho mỗi lần đồng bộ. Mật khẩu nằm trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn đọc được tệp này. DriveCraft không có máy chủ, nên không có gì được gửi đến DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Bắt đầu Google Auth Platform. Nhập tên ứng dụng và email của bạn, rồi chọn "Bên ngoài" làm đối tượng.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Địa chỉ máy chủ SFTP của bạn, ví dụ sftp.example.com hoặc 192.168.1.20.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Khóa API không hoạt động. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại bằng một khóa mới.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Khóa API của "{name}" không hoạt động. Đăng nhập lại bằng một khóa mới để tiếp tục đồng bộ.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Khóa truy cập không hoạt động. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại bằng một khóa mới.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Khóa truy cập của "{name}" không hoạt động. Đăng nhập lại bằng một khóa mới để tiếp tục đồng bộ.
 	The client ID or the client secret is not valid.	ID ứng dụng khách hoặc mã bí mật ứng dụng khách không hợp lệ.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Tên hoặc địa chỉ IP của NAS, ví dụ nas.local hoặc 192.168.1.20.
+	the NAS did not accept the user name or the password	NAS không chấp nhận tên người dùng hoặc mật khẩu
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS không chấp nhận mật khẩu. Việc đồng bộ tài khoản này sẽ chờ đến khi bạn đăng nhập lại.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS của "{name}" không chấp nhận mật khẩu. Đăng nhập lại để tiếp tục đồng bộ.
+	the NAS was not found. Check the server address	không tìm thấy NAS. Hãy kiểm tra địa chỉ máy chủ
+	The port is not valid.	Cổng không hợp lệ.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Máy chủ không chấp nhận khóa của máy tính này. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Máy chủ của "{name}" không chấp nhận khóa của máy tính này. Đăng nhập lại để tiếp tục đồng bộ.
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	thư mục chia sẻ không có trên NAS. Hãy nhập tên một thư mục chia sẻ, ví dụ home hoặc photo
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Khóa API này thuộc người dùng pixeldrain "{user}", không phải "{old}". Đăng nhập lại bằng một khóa của "{old}". Để đồng bộ các tệp của "{user}", hãy thêm một tài khoản mới.
+	this user has no permission to read the shared folder	người dùng này không có quyền đọc thư mục chia sẻ
 	This value is not valid.	Giá trị này không hợp lệ.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Để dùng một ứng dụng Google khác, hãy nhập ID ứng dụng khách và mã bí mật ứng dụng khách của ứng dụng đó. Để giữ ứng dụng Google của bạn, hãy để trống cả hai trường.
 	Type a new API key.	Nhập một khóa API mới.
 	Type a new access key. The server and the bucket stay the same.	Nhập một khóa truy cập mới. Máy chủ và bucket giữ nguyên.
+	Type a port from 1 to 65535.	Nhập một cổng từ 1 đến 65535.
 	Type the API key.	Nhập khóa API.
 	Type the access key ID and the secret access key.	Nhập ID khóa truy cập và khóa truy cập bí mật.
+	Type the user name and the password.	Nhập tên người dùng và mật khẩu.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Dùng một người dùng của NAS có quyền truy cập thư mục chia sẻ. SMB phải được bật: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Dùng một người dùng của NAS có quyền truy cập thư mục chia sẻ. SMB phải được bật: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Dùng bộ nhớ hoạt động với giao thức S3, ví dụ Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner hoặc MinIO. Bucket phải tồn tại: DriveCraft không tạo bucket.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	một chương trình khác đang thay đổi .ssh/authorized_keys trên máy chủ. Hãy thử lại sau.
 	bucket/folder	bucket/thư mục
@@ -142,7 +165,6 @@
 	DriveCraft makes a key for this computer and uses your password one time to add the key to the server. Then DriveCraft deletes the password. To stop the access of this computer, remove its key from the server.	DriveCraft tạo khóa cho máy tính này và dùng mật khẩu của bạn một lần để thêm khóa vào máy chủ. Sau đó DriveCraft xóa mật khẩu. Để chặn quyền truy cập của máy tính này, hãy xóa khóa của nó khỏi máy chủ.
 	DriveCraft removed the key of this computer from the server of "{name}".	DriveCraft đã xóa khóa của máy tính này khỏi máy chủ của "{name}".
 	DriveCraft signs in with a key	DriveCraft đăng nhập bằng khóa
-	The address of your SFTP server, for example sftp.example.com. Add the port if it is not 22, for example sftp.example.com:2222.	Địa chỉ máy chủ SFTP của bạn, ví dụ sftp.example.com. Thêm cổng nếu cổng không phải 22, ví dụ sftp.example.com:2222.
 	The key of the server {server} is {fingerprint}. DriveCraft refuses a different key later.	Khóa của máy chủ {server} là {fingerprint}. Sau này DriveCraft từ chối khóa khác.
 	The server {server} does not give the correct hashes of its files. DriveCraft compares only sizes and modification times.	Máy chủ {server} không cung cấp mã băm đúng của các tệp. DriveCraft chỉ so sánh kích thước và thời gian sửa đổi.
 	The server must accept a sign-in with a password and with an SSH key.	Máy chủ phải chấp nhận đăng nhập bằng mật khẩu và bằng khóa SSH.
@@ -355,6 +377,7 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} không cho phép DriveCraft đọc "{folder}", nên quá trình đồng bộ dừng lại. Thư mục trên máy tính này có tệp. Để dừng đồng bộ thư mục này, hãy chuyển các tệp sang một thư mục khác.
 	{provider} does not report the storage use.	{provider} không báo cáo mức dùng dung lượng lưu trữ.
 	{provider} does not use a password.	{provider} không dùng mật khẩu.
+	{provider} does not use a shared folder.	{provider} không dùng thư mục chia sẻ.
 	{provider} does not use an API key.	{provider} không dùng khóa API.
 	{provider} does not use an access key.	{provider} không dùng khóa truy cập.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} đã kết thúc phiên đăng nhập của "{name}". Đăng nhập lại để tiếp tục đồng bộ.

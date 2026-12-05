@@ -29,7 +29,7 @@ DriveCraft keeps real copies of your cloud files in a folder on your computer,
 and syncs them in both directions. You select the folders that sync; the
 other folders stay only online. It works with OneDrive, Google Drive, Dropbox,
 Box, pCloud, kDrive, HiDrive, Yandex Disk, iCloud Drive, MEGA, Nextcloud, SFTP
-servers, S3 storage, and pixeldrain, and with more than one account at a time.
+servers, S3 storage, pixeldrain, and Synology and QNAP NAS drives, and with more than one account at a time.
 
 DriveCraft runs on macOS, Windows, and Linux. For the sync, it uses
 [rclone](https://rclone.org), a tool that people trust with their files for
@@ -287,6 +287,7 @@ DriveCraft has no server. Your files and your sign-in go only between your compu
 - S3 storage is also different: rclone signs each request with the keys. DriveCraft keeps the access key and the secret key in the rclone file. rclone keeps the secret key in plain text, not obscured.
 - pixeldrain is the same: rclone sends the API key with each request. DriveCraft keeps it in the rclone file, in plain text.
 - Google Drive: rclone needs the client ID and the client secret of your Google app each time it renews the sign-in. DriveCraft gives them to rclone through the rclone API, and keeps them in the rclone file, in plain text. Without your sign-in token, they give no access to your files.
+- A Synology or QNAP NAS (SMB) has no session either. DriveCraft keeps the password in the rclone file, obscured. Obscured is not encrypted: anybody who can read the rclone file can read the password.
 - The settings folder has mode 700. `rclone.conf` and `rclone-session.json` have mode 600. At each start, DriveCraft sets mode 600 on `rclone.conf` again, if other users can read it.
 - DriveCraft has its own `rclone.conf`. It does not read or change the accounts of your own rclone.
 - The build downloads one fixed rclone version from rclone.org and compares it with the SHA-256 list of that release. DriveCraft never uses a different rclone from your computer.
@@ -515,7 +516,7 @@ rclone cannot set the modification time of a file on MEGA, so the two-way sync c
 - DriveCraft ignores the "remote wipe" of Nextcloud, and never deletes your local files because of it. After a remote wipe, sign out of the account in DriveCraft.
 - DriveCraft syncs Nextcloud at the interval, like the other providers. It does not use the push notifications of Nextcloud (`notify_push`).
 
-**SFTP server:** you type the address of the server (add the port if it is not 22, for example `sftp.example.com:2222`), your user name, your password, and the folder to sync.
+**SFTP server:** you type the address of the server, the port if it is not 22 (for example `2222`), your user name, your password, and the folder to sync. You can also type the port in the address (`sftp.example.com:2222`), and an IPv6 address in brackets (`[2001:db8::1]:2222`). When the server moves to another port, use **Sign in again** and type the new port: the server key and the folder stay the same.
 
 A Hetzner Storage Box is an SFTP server. Type its address (for example `u123456.your-storagebox.de`) and its user name. First, turn on "SSH support" and "External reachability" for the Storage Box in the Hetzner Console (**Change settings**). DriveCraft finds the Storage Box from the address, and uses port 23.
 
@@ -546,6 +547,16 @@ A Hetzner Storage Box is an SFTP server. Type its address (for example `u123456.
 - rclone sets the modification times on pixeldrain, so the newer version wins, as for the other providers.
 - pixeldrain is new in DriveCraft, and nobody has tested it with a real account yet. Tell us in an [issue](https://github.com/fballiano/drivecraft/issues) if something does not work.
 
+**Synology and QNAP NAS:** DriveCraft connects with SMB, the file sharing of Windows that both NAS systems have. Turn it on first: on Synology DSM in **Control Panel > File Services > SMB**, on QNAP QTS in **Control Panel > Network & File Services > Win/Mac/NFS/WebDAV**.
+
+- You type the address of the NAS (for example `nas.local`, `192.168.1.20`, or `\\nas` as in Windows), the port if it is not 445, the shared folder, a user of the NAS, and its password. The account syncs the shared folder, or a folder in it (`home/Documents`, or `Public\Team`). If the folder in the shared folder does not exist, DriveCraft makes it. The shared folder must exist.
+- A user of a Windows domain types `DOMAIN\user`.
+- SMB has no sign-in session, so rclone needs the password for each sync. DriveCraft keeps it in the rclone file (obscured, readable only by your user account). Give DriveCraft a NAS user with access only to the folders it needs.
+- When the password stops working, DriveCraft shows "The NAS does not accept the password" and asks you to sign in again. Then you type the new password, and a new port if the NAS moved to another one. The server and the shared folder stay the same.
+- The Recycle Bin, the snapshots, and the thumbnail folders of the NAS never sync and do not show in the folder list: `#recycle`, `#snapshot`, and `@eaDir` on Synology; `@Recycle`, `@Recently-Snapshot`, and `.@__thumb` on QNAP. A file that you delete on this computer goes to the Recycle Bin of the NAS, if it is on.
+- rclone sets the modification times on the NAS, so the newer version wins. SMB has no hashes: DriveCraft compares sizes and modification times.
+- SMB is for your local network. To reach a NAS from outside, use a VPN, not a port forward of SMB to the internet.
+
 ## Google Drive
 
 DriveCraft signs in to Google Drive with a Google app of your own. You make the app one time, in approximately 10 minutes. Google does not review it, because only you use it. When you click **Add account > Google Drive**, DriveCraft shows these steps, each with a link to its page in Google Cloud.
@@ -566,7 +577,7 @@ The links open the project that is selected at the top of the Google Cloud page.
 
 ## Plan
 
-- Phase 1 (this version): one or more accounts of OneDrive, Google Drive, Dropbox, Box, pCloud, kDrive, HiDrive, Yandex Disk, iCloud Drive, MEGA, Nextcloud, SFTP, S3, and pixeldrain; one local folder for each account with selective sync; sync at an interval.
+- Phase 1 (this version): one or more accounts of OneDrive, Google Drive, Dropbox, Box, pCloud, kDrive, HiDrive, Yandex Disk, iCloud Drive, MEGA, Nextcloud, SFTP, S3, pixeldrain, Synology NAS, and QNAP NAS; one local folder for each account with selective sync; sync at an interval.
 - Phase 2: tray icon, immediate sync when a local file changes, notifications, a conflict window.
 - Phase 3: integration with Finder and Explorer (status icons, placeholder files).
 

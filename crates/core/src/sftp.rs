@@ -36,32 +36,29 @@ const AUTHORIZED_KEYS: &str = "authorized_keys";
 /// does not answer, because the engine waits during the sign-in.
 const CONNECT_TIMEOUT: &str = "20s";
 
-/// The host and the port of a server address: `host` or `host:port`.
-/// The host is a name or an IPv4 address. None for a value that is not
-/// a server address.
+/// The host and the port of a server address: `host`, `host:port`, or an
+/// IPv6 address (`[2001:db8::1]:2222`). None for a value that is not a
+/// server address (`address::host_port`).
 pub fn server(input: &str) -> Option<(String, Option<u16>)> {
-    let input = input.trim();
-    let input = input.strip_prefix("sftp://").unwrap_or(input);
-    let (host, port) = match input.split_once(':') {
-        Some((host, port)) => (host, Some(port)),
-        None => (input, None),
-    };
-    let host = host.to_ascii_lowercase();
-    let host_ok = !host.is_empty()
-        && host.len() <= 253
-        && !host.starts_with(['.', '-'])
-        && !host.ends_with(['.', '-'])
-        && host
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
-    let port = match port {
-        None => None,
-        Some(p) if !p.is_empty() && p.chars().all(|c| c.is_ascii_digit()) => {
-            Some(p.parse::<u16>().ok().filter(|p| *p > 0)?)
-        }
-        Some(_) => return None,
-    };
-    host_ok.then_some((host, port))
+    crate::address::host_port(input, &["sftp://"])
+}
+
+/// The server address and the separate port field of the sign-in form
+/// (`address::with_port`). An empty port field keeps the port of the
+/// address, or the default (22; 23 for a Storage Box, `port_for`).
+pub fn server_with_port(server: &str, port: &str) -> Option<(String, Option<u16>)> {
+    crate::address::with_port(server, port, &["sftp://"])
+}
+
+/// The port that rclone uses for `host`. A Hetzner Storage Box reads keys
+/// in the OpenSSH format only on port 23 (port 22 needs RFC 4716), so its
+/// default and port 22 become 23. Any other port stays as the user typed
+/// it.
+pub fn port_for(host: &str, port: Option<u16>) -> Option<u16> {
+    match port {
+        None | Some(22) if is_storage_box(host) => Some(23),
+        port => port,
+    }
 }
 
 /// True for the server of a Hetzner Storage Box, for example
@@ -563,6 +560,7 @@ mod tests {
             ("sftp://files.example.com:22", "files.example.com", Some(22)),
             ("192.168.1.10", "192.168.1.10", None),
             ("localhost:2222", "localhost", Some(2222)),
+            ("[fd00::2]:2222", "fd00::2", Some(2222)),
         ] {
             assert_eq!(server(input), Some((host.to_string(), port)), "{input}");
         }
@@ -581,6 +579,22 @@ mod tests {
         ] {
             assert_eq!(server(input), None, "{input}");
         }
+    }
+
+    #[test]
+    fn storage_boxes_use_port_23_unless_another_port_is_given() {
+        let sb = "u123456.your-storagebox.de";
+        assert_eq!(port_for(sb, None), Some(23));
+        assert_eq!(port_for(sb, Some(22)), Some(23));
+        assert_eq!(port_for(sb, Some(2222)), Some(2222));
+        assert_eq!(port_for("nas.local", None), None);
+        assert_eq!(port_for("nas.local", Some(22)), Some(22));
+        assert_eq!(port_for("nas.local", Some(2200)), Some(2200));
+        assert_eq!(
+            server_with_port("nas.local", "2200"),
+            Some(("nas.local".into(), Some(2200)))
+        );
+        assert_eq!(server_with_port("nas.local:2201", "2200"), None);
     }
 
     #[test]
