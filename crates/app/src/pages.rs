@@ -362,6 +362,11 @@ fn status_card(app: &mut App, ui: &mut Ui, status: &Status) {
                              waits until you sign in again.",
                         )
                         .into(),
+                        Some(SignIn::Deskwork { .. }) => t(
+                            "The Deskwork server does not accept the app password. The sync of \
+                             this account waits until you sign in again.",
+                        )
+                        .into(),
                         _ => tf(
                             "{provider} ended the sign-in. The sync of this account waits until \
                              you sign in again.",
@@ -1841,7 +1846,10 @@ fn sign_in(app: &mut App, ui: &mut Ui) {
                     app.keys_form = Some(KeysForm::new(p.id, None));
                 } else if matches!(
                     p.sign_in,
-                    SignIn::Password { .. } | SignIn::SshKey { .. } | SignIn::Share { .. }
+                    SignIn::Password { .. }
+                        | SignIn::SshKey { .. }
+                        | SignIn::Share { .. }
+                        | SignIn::Deskwork { .. }
                 ) {
                     app.password_form = Some(PasswordForm::new(p.id, None));
                 } else if p.field.is_some() {
@@ -1898,7 +1906,12 @@ fn start_sign_in_again(app: &mut App, account: &Account) {
         Some(SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. }) => {
             app.keys_form = Some(KeysForm::new(&account.provider, Some(account.id.clone())));
         }
-        Some(SignIn::Password { .. } | SignIn::SshKey { .. } | SignIn::Share { .. }) => {
+        Some(
+            SignIn::Password { .. }
+            | SignIn::SshKey { .. }
+            | SignIn::Share { .. }
+            | SignIn::Deskwork { .. },
+        ) => {
             app.password_form = Some(PasswordForm::new(
                 &account.provider,
                 Some(account.id.clone()),
@@ -2091,7 +2104,8 @@ fn form_note(ui: &mut Ui, icon: &str, title: &str, text: &str) {
 
 /// The user name and the password of a provider with `SignIn::Password`,
 /// of an SFTP server (`SignIn::SshKey`), or of a NAS (`SignIn::Share`),
-/// with the server address and the port.
+/// with the server address and the port; or the server address, the email
+/// address, and the app password of a Deskwork server (`SignIn::Deskwork`).
 fn password_form(app: &mut App, ui: &mut Ui) {
     let Some(form) = app.password_form.as_ref() else {
         return;
@@ -2100,6 +2114,7 @@ fn password_form(app: &mut App, ui: &mut Ui) {
         return;
     };
     let mut share_example = "";
+    let desk = matches!(p.sign_in, SignIn::Deskwork { .. });
     let (user_label, hint, code_option, ssh, nas) = match &p.sign_in {
         SignIn::Password {
             user_label,
@@ -2115,10 +2130,11 @@ fn password_form(app: &mut App, ui: &mut Ui) {
             share_example = example;
             (later("User name"), *hint, None, false, true)
         }
+        SignIn::Deskwork { hint } => (later("Email address"), *hint, None, false, false),
         _ => return,
     };
     // The server of an SFTP account or a NAS, with its port.
-    let server_field = p.field.as_ref().filter(|_| ssh || nas);
+    let server_field = p.field.as_ref().filter(|_| ssh || nas || desk);
     let default_port = if nas {
         drivecraft_core::nas::DEFAULT_PORT
     } else {
@@ -2159,7 +2175,19 @@ fn password_form(app: &mut App, ui: &mut Ui) {
                 ),
             );
         }
-        if nas {
+        if desk {
+            form_note(
+                ui,
+                icons::LOCK,
+                t("DriveCraft keeps the app password on this computer"),
+                t(
+                    "WebDAV has no sign-in session, so rclone needs the app password for each \
+                   sync. It stays in the rclone file of DriveCraft, and only your user account \
+                   can read it. To stop the access of this computer, delete the app password \
+                   on the Deskwork server.",
+                ),
+            );
+        } else if nas {
             form_note(
                 ui,
                 icons::LOCK,
@@ -2209,7 +2237,7 @@ fn password_form(app: &mut App, ui: &mut Ui) {
         // A server on a port that is not the default one, for example an
         // SFTP server on 2222 or SMB behind a port forward. An account that
         // signs in again keeps its port when the field is empty.
-        if server_field.is_some() {
+        if server_field.is_some() && !desk {
             let label = if again {
                 t("New port (only if the server moved)")
             } else {
@@ -2256,7 +2284,12 @@ fn password_form(app: &mut App, ui: &mut Ui) {
                 .wrap(),
             );
         }
-        let password = labelled_field(ui, t("Password"), &mut form.password, true);
+        let password_label = if desk {
+            t("App password")
+        } else {
+            t("Password")
+        };
+        let password = labelled_field(ui, password_label, &mut form.password, true);
         enter |= password.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
         if let Some((_, code_label)) = code_option {
             let code = labelled_field(ui, t(code_label), &mut form.code, false);
@@ -2265,7 +2298,10 @@ fn password_form(app: &mut App, ui: &mut Ui) {
         let port_ok = drivecraft_core::address::port(&form.port).is_some();
         let server_ok = server_field.is_none_or(|f| {
             f.accept(&form.server).is_some_and(|server| {
-                if nas {
+                if desk {
+                    drivecraft_core::deskwork::server(&server).is_some()
+                        && drivecraft_core::deskwork::user(&form.user).is_some()
+                } else if nas {
                     drivecraft_core::nas::server_with_port(&server, &form.port).is_some()
                 } else {
                     drivecraft_core::sftp::server_with_port(&server, &form.port).is_some()
@@ -2288,7 +2324,15 @@ fn password_form(app: &mut App, ui: &mut Ui) {
         if form.account.is_none() {
             start_adding(app);
         }
-        app.engine.send(if nas {
+        app.engine.send(if desk {
+            Command::SignInToDeskwork {
+                provider: form.provider,
+                account: form.account,
+                server: form.server,
+                user: form.user,
+                password: form.password,
+            }
+        } else if nas {
             Command::SignInToShare {
                 provider: form.provider,
                 account: form.account,

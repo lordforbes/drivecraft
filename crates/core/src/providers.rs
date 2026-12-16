@@ -12,6 +12,8 @@
 //! (`SignIn::OwnClient`).
 //! The NAS drives of Synology and QNAP use SMB with a user name and a
 //! password (`SignIn::Share`).
+//! Deskwork uses WebDAV with an email address and an app password
+//! (`SignIn::Deskwork`).
 //! bisync needs modification times that rclone can set, or hashes (see
 //! https://rclone.org/overview/). A provider without them (Mega) has
 //! `computer_wins`: this computer is the master of the account.
@@ -129,6 +131,15 @@ pub enum SignIn {
         /// An example of a shared folder, for the form.
         share_example: &'static str,
     },
+    /// The file storage of a Deskwork server (`deskwork.rs`): the server
+    /// address (`Provider::field`), the email address, and an app password
+    /// of the server. WebDAV has no session, so the app password stays in
+    /// the rclone file (obscured), like the password of a NAS. A sign-in
+    /// again changes only the app password: the server and the user stay.
+    Deskwork {
+        /// What the user must know before the sign-in.
+        hint: &'static str,
+    },
 }
 
 /// One step that the user does outside DriveCraft, with the page where the
@@ -168,6 +179,10 @@ fn sftp_server(value: &str) -> bool {
 
 fn nas_server(value: &str) -> bool {
     crate::nas::server(value).is_some()
+}
+
+fn deskwork_server(value: &str) -> bool {
+    crate::deskwork::server(value).is_some()
 }
 
 /// The rclone options that tell two providers with the same backend
@@ -444,6 +459,33 @@ pub const PROVIDERS: &[Provider] = &[
         },
         computer_wins: false,
     },
+    Provider {
+        id: "deskwork",
+        // WebDAV of Stalwart (`deskwork.rs`). `vendor = owncloud`: rclone
+        // then trusts the modification times of the server (precision 1 s).
+        // `description` marks the remote: a plain ownCloud server is not a
+        // Deskwork server (`provider_of_remote`).
+        backend: "webdav",
+        label: "Deskwork",
+        options: &[
+            ("vendor", "owncloud"),
+            ("description", "DriveCraft: Deskwork"),
+        ],
+        available: true,
+        field: Some(Field {
+            key: "url",
+            label: later("Server address"),
+            hint: later("The address of the Deskwork mail server, for example mail.firm.example."),
+            check: deskwork_server,
+        }),
+        sign_in: SignIn::Deskwork {
+            hint: later(
+                "Use your work email address and an app password of the Deskwork server. This \
+                 computer must reach the server, for example through the VPN of the firm.",
+            ),
+        },
+        computer_wins: false,
+    },
 ];
 
 /// The providers that the user can add now.
@@ -517,6 +559,23 @@ mod tests {
         assert_eq!(nas(Some("DriveCraft: Synology NAS")), Some("synology"));
         assert_eq!(nas(Some("DriveCraft: QNAP NAS")), Some("qnap"));
         assert_eq!(nas(Some("my share")), None);
+        let webdav = |vendor: Option<&'static str>, description: Option<&'static str>| {
+            provider_of_remote("webdav", |k| match k {
+                "vendor" => vendor,
+                "description" => description,
+                _ => None,
+            })
+            .map(|p| p.id)
+        };
+        assert_eq!(
+            webdav(Some("owncloud"), Some("DriveCraft: Deskwork")),
+            Some("deskwork")
+        );
+        assert_eq!(webdav(Some("owncloud"), None), None);
+        assert_eq!(
+            webdav(Some("nextcloud"), Some("DriveCraft: Deskwork")),
+            None
+        );
         assert_eq!(nas(None), None);
         assert_eq!(id("onedrive", None), Some("onedrive"));
         assert_eq!(id("webdav", Some("nextcloud")), Some("nextcloud"));
@@ -554,6 +613,20 @@ mod tests {
             .unwrap();
         assert!(field.accept(" cloud.example.com ").is_some());
         assert_eq!(field.accept("http://cloud.example.com"), None);
+        assert_eq!(field.accept("--config=/etc/x"), None);
+    }
+
+    #[test]
+    fn the_deskwork_field_is_a_server_address() {
+        let p = provider("deskwork").unwrap();
+        assert!(matches!(p.sign_in, SignIn::Deskwork { .. }));
+        assert!(!p.computer_wins);
+        let field = p.field.as_ref().unwrap();
+        assert_eq!(
+            field.accept(" mail.firm.example ").as_deref(),
+            Some("mail.firm.example")
+        );
+        assert_eq!(field.accept("http://mail.firm.example"), None);
         assert_eq!(field.accept("--config=/etc/x"), None);
     }
 }

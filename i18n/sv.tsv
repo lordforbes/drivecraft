@@ -404,3 +404,18 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} kB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
+	App password	Applösenord
+	Cannot connect the account. Check the server address.	Det går inte att ansluta kontot. Kontrollera serveradressen.
+	DriveCraft keeps the app password on this computer	DriveCraft sparar applösenordet på den här datorn
+	Email address	E-postadress
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork-servern godtar inte applösenordet. Synkroniseringen av det här kontot väntar tills du loggar in igen.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Deskwork-servern för "{name}" godtar inte applösenordet. Logga in igen för att fortsätta synkroniseringen.
+	The address of the Deskwork mail server, for example mail.firm.example.	Adressen till Deskworks e-postserver, till exempel mail.firm.example.
+	Type your email address and the app password.	Skriv din e-postadress och applösenordet.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Använd din e-postadress på jobbet och ett applösenord från Deskwork-servern. Den här datorn måste nå servern, till exempel via byråns VPN.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV har ingen inloggningssession, så rclone behöver applösenordet vid varje synkronisering. Det stannar i DriveCrafts rclone-fil, och bara ditt användarkonto kan läsa det. Ta bort applösenordet på Deskwork-servern för att stoppa den här datorns åtkomst.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	ingen anslutning till servern. Kontrollera serveradressen och att den här datorn kan nå den (till exempel via byråns VPN)
+	the server did not accept the email address or the app password	servern godtog inte e-postadressen eller applösenordet
+	the server was not found. Check the server address	servern hittades inte. Kontrollera serveradressen
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	den här adressen har inga Deskwork-filer. Skriv adressen till Deskworks e-postserver, till exempel mail.firm.example
+	{provider} does not use an app password.	{provider} använder inte applösenord.

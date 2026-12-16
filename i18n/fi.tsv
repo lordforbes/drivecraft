@@ -404,3 +404,18 @@ unit	{n} GB	{n} Gt
 unit	{n} KB	{n} kt
 unit	{n} MB	{n} Mt
 unit	{n} TB	{n} Tt
+	App password	Sovellussalasana
+	Cannot connect the account. Check the server address.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite.
+	DriveCraft keeps the app password on this computer	DriveCraft säilyttää sovellussalasanan tässä tietokoneessa
+	Email address	Sähköpostiosoite
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork-palvelin ei hyväksy sovellussalasanaa. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Tilin "{name}" Deskwork-palvelin ei hyväksy sovellussalasanaa. Jatka synkronointia kirjautumalla uudelleen.
+	The address of the Deskwork mail server, for example mail.firm.example.	Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example.
+	Type your email address and the app password.	Kirjoita sähköpostiosoitteesi ja sovellussalasana.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Käytä työsähköpostiosoitettasi ja Deskwork-palvelimen sovellussalasanaa. Tämän tietokoneen on yllettävä palvelimelle, esimerkiksi toimiston VPN:n kautta.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV:ssa ei ole kirjautumisistuntoa, joten rclone tarvitsee sovellussalasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sen. Lopeta tämän tietokoneen pääsy poistamalla sovellussalasana Deskwork-palvelimelta.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	ei yhteyttä palvelimeen. Tarkista palvelimen osoite ja että tämä tietokone ylettää siihen (esimerkiksi toimiston VPN:n kautta)
+	the server did not accept the email address or the app password	palvelin ei hyväksynyt sähköpostiosoitetta tai sovellussalasanaa
+	the server was not found. Check the server address	palvelinta ei löytynyt. Tarkista palvelimen osoite
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	tässä osoitteessa ei ole Deskwork-tiedostoja. Kirjoita Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example
+	{provider} does not use an app password.	{provider} ei käytä sovellussalasanaa.

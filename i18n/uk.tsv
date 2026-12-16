@@ -404,3 +404,18 @@ unit	{n} GB	{n} ГБ
 unit	{n} KB	{n} КБ
 unit	{n} MB	{n} МБ
 unit	{n} TB	{n} ТБ
+	App password	Пароль застосунку
+	Cannot connect the account. Check the server address.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера.
+	DriveCraft keeps the app password on this computer	DriveCraft зберігає пароль застосунку на цьому комп’ютері
+	Email address	Адреса електронної пошти
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Сервер Deskwork не приймає пароль застосунку. Синхронізація цього облікового запису чекає, доки ви не ввійдете знову.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Сервер Deskwork облікового запису «{name}» не приймає пароль застосунку. Увійдіть знову, щоб продовжити синхронізацію.
+	The address of the Deskwork mail server, for example mail.firm.example.	Адреса поштового сервера Deskwork, наприклад mail.firm.example.
+	Type your email address and the app password.	Введіть свою адресу електронної пошти та пароль застосунку.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Використовуйте робочу адресу електронної пошти та пароль застосунку із сервера Deskwork. Цей комп’ютер має досягати сервера, наприклад через VPN фірми.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV не має сеансу входу, тому rclone потрібен пароль застосунку для кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і прочитати його може лише ваш обліковий запис користувача. Щоб припинити доступ цього комп’ютера, видаліть пароль застосунку на сервері Deskwork.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	немає з’єднання із сервером. Перевірте адресу сервера, а також чи може цей комп’ютер його досягти (наприклад через VPN фірми)
+	the server did not accept the email address or the app password	сервер не прийняв адресу електронної пошти або пароль застосунку
+	the server was not found. Check the server address	сервер не знайдено. Перевірте адресу сервера
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	за цією адресою немає файлів Deskwork. Введіть адресу поштового сервера Deskwork, наприклад mail.firm.example
+	{provider} does not use an app password.	{provider} не використовує пароль застосунку.

@@ -216,7 +216,7 @@ enum Status {
 }
 
 /// The form of a sign-in with a password (`SignIn::Password`,
-/// `SignIn::SshKey`, and `SignIn::Share`).
+/// `SignIn::SshKey`, `SignIn::Share`, and `SignIn::Deskwork`).
 struct PasswordForm {
     provider: String,
     /// None for a new account, else the account that signs in again.

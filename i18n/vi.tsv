@@ -404,3 +404,18 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
+	App password	Mật khẩu ứng dụng
+	Cannot connect the account. Check the server address.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ.
+	DriveCraft keeps the app password on this computer	DriveCraft giữ mật khẩu ứng dụng trên máy tính này
+	Email address	Địa chỉ email
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Máy chủ Deskwork không chấp nhận mật khẩu ứng dụng. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Máy chủ Deskwork của "{name}" không chấp nhận mật khẩu ứng dụng. Đăng nhập lại để tiếp tục đồng bộ.
+	The address of the Deskwork mail server, for example mail.firm.example.	Địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example.
+	Type your email address and the app password.	Nhập địa chỉ email của bạn và mật khẩu ứng dụng.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Dùng địa chỉ email công việc của bạn và một mật khẩu ứng dụng của máy chủ Deskwork. Máy tính này phải kết nối được tới máy chủ, ví dụ qua VPN của văn phòng.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV không có phiên đăng nhập, vì vậy rclone cần mật khẩu ứng dụng cho mỗi lần đồng bộ. Mật khẩu ở trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn đọc được. Để dừng quyền truy cập của máy tính này, hãy xóa mật khẩu ứng dụng trên máy chủ Deskwork.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	không có kết nối tới máy chủ. Hãy kiểm tra địa chỉ máy chủ và máy tính này có kết nối được tới máy chủ không (ví dụ qua VPN của văn phòng)
+	the server did not accept the email address or the app password	máy chủ không chấp nhận địa chỉ email hoặc mật khẩu ứng dụng
+	the server was not found. Check the server address	không tìm thấy máy chủ. Hãy kiểm tra địa chỉ máy chủ
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	địa chỉ này không có tệp Deskwork. Hãy nhập địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example
+	{provider} does not use an app password.	{provider} không dùng mật khẩu ứng dụng.

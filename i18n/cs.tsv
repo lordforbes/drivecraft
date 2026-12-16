@@ -404,3 +404,18 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} kB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
+	App password	Heslo aplikace
+	Cannot connect the account. Check the server address.	Účet nelze připojit. Zkontrolujte adresu serveru.
+	DriveCraft keeps the app password on this computer	DriveCraft uchovává heslo aplikace v tomto počítači
+	Email address	E-mailová adresa
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Server Deskwork nepřijímá heslo aplikace. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Server Deskwork účtu „{name}“ nepřijímá heslo aplikace. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
+	The address of the Deskwork mail server, for example mail.firm.example.	Adresa poštovního serveru Deskwork, například mail.firm.example.
+	Type your email address and the app password.	Zadejte svou e-mailovou adresu a heslo aplikace.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Použijte svou pracovní e-mailovou adresu a heslo aplikace ze serveru Deskwork. Tento počítač musí server dosáhnout, například přes VPN firmy.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV nemá přihlašovací relaci, proto rclone potřebuje heslo aplikace při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft a číst ho může jen váš uživatelský účet. Chcete-li ukončit přístup tohoto počítače, odstraňte heslo aplikace na serveru Deskwork.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	žádné spojení se serverem. Zkontrolujte adresu serveru a to, že ho tento počítač může dosáhnout (například přes VPN firmy)
+	the server did not accept the email address or the app password	server nepřijal e-mailovou adresu nebo heslo aplikace
+	the server was not found. Check the server address	server nebyl nalezen. Zkontrolujte adresu serveru
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	na této adrese nejsou soubory Deskwork. Zadejte adresu poštovního serveru Deskwork, například mail.firm.example
+	{provider} does not use an app password.	{provider} nepoužívá heslo aplikace.

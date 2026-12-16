@@ -404,3 +404,18 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
+	App password	Uygulama parolası
+	Cannot connect the account. Check the server address.	Hesap bağlanamıyor. Sunucu adresini kontrol edin.
+	DriveCraft keeps the app password on this computer	DriveCraft uygulama parolasını bu bilgisayarda tutar
+	Email address	E-posta adresi
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork sunucusu uygulama parolasını kabul etmiyor. Bu hesabın eşitlemesi, yeniden oturum açana kadar bekler.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	"{name}" hesabının Deskwork sunucusu uygulama parolasını kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
+	The address of the Deskwork mail server, for example mail.firm.example.	Deskwork posta sunucusunun adresi, örneğin mail.firm.example.
+	Type your email address and the app password.	E-posta adresinizi ve uygulama parolasını yazın.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	İş e-posta adresinizi ve Deskwork sunucusundan bir uygulama parolasını kullanın. Bu bilgisayar sunucuya erişebilmelidir, örneğin büronun VPN'i üzerinden.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV'da oturum yoktur, bu yüzden rclone her eşitlemede uygulama parolasına ihtiyaç duyar. Parola DriveCraft'ın rclone dosyasında kalır ve yalnızca kullanıcı hesabınız onu okuyabilir. Bu bilgisayarın erişimini durdurmak için Deskwork sunucusunda uygulama parolasını silin.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	sunucuya bağlantı yok. Sunucu adresini ve bu bilgisayarın sunucuya erişebildiğini kontrol edin (örneğin büronun VPN'i üzerinden)
+	the server did not accept the email address or the app password	sunucu e-posta adresini veya uygulama parolasını kabul etmedi
+	the server was not found. Check the server address	sunucu bulunamadı. Sunucu adresini kontrol edin
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	bu adreste Deskwork dosyası yok. Deskwork posta sunucusunun adresini yazın, örneğin mail.firm.example
+	{provider} does not use an app password.	{provider} uygulama parolası kullanmıyor.

@@ -169,6 +169,18 @@ pub enum Command {
         user: String,
         password: String,
     },
+    /// Signs in to the file storage of a Deskwork server
+    /// (`SignIn::Deskwork`). `account` is None for a new account, else the
+    /// account that signs in again: then only `password` is used (the
+    /// server and the user stay). `user` is the email address, and
+    /// `password` an app password of the server.
+    SignInToDeskwork {
+        provider: String,
+        account: Option<String>,
+        server: String,
+        user: String,
+        password: String,
+    },
     /// The answer to `SignInStep::Question`, for example the code.
     SignInAnswer(String),
     /// The drive that the user selected in `SignInStep::Choose`: its `id`.
@@ -697,6 +709,13 @@ impl Engine {
                 user,
                 password,
             } => self.sign_in_to_share(provider, account, [server, port, share], user, password),
+            Command::SignInToDeskwork {
+                provider,
+                account,
+                server,
+                user,
+                password,
+            } => self.sign_in_to_deskwork(provider, account, server, user, password),
             Command::SignInWithKeys {
                 provider,
                 account,
@@ -2007,6 +2026,158 @@ impl Engine {
         self.config_answer(out);
     }
 
+    /// Signs in to the file storage of a Deskwork server
+    /// (`SignIn::Deskwork`, `deskwork.rs`). The app password goes to rclone
+    /// through its API (obscured), never on a command line, and stays in
+    /// the rclone file: WebDAV has no session. A new account gets the
+    /// server and the user; an account that signs in again gets only a new
+    /// app password. `sign_in_complete` then lists the drives
+    /// (`check_keys`).
+    fn sign_in_to_deskwork(
+        &mut self,
+        provider: String,
+        account: Option<String>,
+        server: String,
+        user: String,
+        password: String,
+    ) {
+        let Some(p) =
+            crate::providers::provider(&provider).filter(|p| p.available || account.is_some())
+        else {
+            self.error(
+                None,
+                tf(
+                    "DriveCraft does not support \"{provider}\".",
+                    &[("provider", &provider)],
+                ),
+            );
+            return;
+        };
+        if !matches!(p.sign_in, SignIn::Deskwork { .. }) {
+            self.error(
+                None,
+                tf(
+                    "{provider} does not use an app password.",
+                    &[("provider", p.label)],
+                ),
+            );
+            return;
+        }
+        if account
+            .as_deref()
+            .is_some_and(|id| self.settings.account(id).is_none())
+        {
+            return;
+        }
+        // A sync that runs uses the old sign-in. Its error would stop the
+        // account again after a new sign-in that works.
+        if account
+            .as_deref()
+            .is_some_and(|id| self.sync.as_ref().is_some_and(|s| s.account == id))
+        {
+            self.error(
+                account.as_deref(),
+                t("Wait until the sync is complete, then sign in again.").into(),
+            );
+            return;
+        }
+        if password.is_empty() || (account.is_none() && crate::deskwork::user(&user).is_none()) {
+            self.error(
+                account.as_deref(),
+                t("Type your email address and the app password.").into(),
+            );
+            return;
+        }
+        let mut parameters = serde_json::Map::new();
+        if account.is_none() {
+            let Some(server) = p
+                .field
+                .as_ref()
+                .and_then(|f| f.accept(&server))
+                .and_then(|a| crate::deskwork::server(&a))
+            else {
+                self.error(
+                    None,
+                    t("Cannot connect the account. Check the server address.").into(),
+                );
+                return;
+            };
+            let Some(user) = crate::deskwork::user(&user) else {
+                return;
+            };
+            for (k, v) in p.options {
+                parameters.insert(k.to_string(), json!(v));
+            }
+            parameters.insert("url".into(), json!(crate::deskwork::webdav_url(&server)));
+            parameters.insert("user".into(), json!(user));
+        }
+        if self.sign_in_runs() {
+            return;
+        }
+        let again = account.is_some();
+        let id = match account {
+            Some(id) => id,
+            None => self.unused_remote(&provider),
+        };
+        // The app password before a sign-in again: it comes back if the new
+        // one does not work (`restore_keys`). It is obscured; rclone takes
+        // the obscured value back as it is.
+        let mut old_keys = Vec::new();
+        if again {
+            match self.rc.call("config/get", json!({ "name": id })) {
+                Ok(remote) => {
+                    if let Some(pass) = remote["pass"].as_str() {
+                        old_keys.push(("pass", pass.to_string()));
+                    }
+                }
+                Err(e) => {
+                    self.error(
+                        Some(&id),
+                        tf(
+                            "Cannot sign in again: {error}",
+                            &[("error", &format!("{e:#}"))],
+                        ),
+                    );
+                    return;
+                }
+            }
+        }
+        parameters.insert("pass".into(), json!(password));
+        let run = SignInRun {
+            id: id.clone(),
+            provider: provider.clone(),
+            again,
+            forget: Vec::new(),
+            restart: false,
+            state: None,
+            stop: None,
+            webdav_url: None,
+            kept: Vec::new(),
+            drives: Vec::new(),
+            remote_path: String::new(),
+            old_keys,
+            remote_user: String::new(),
+        };
+        self.emit.send(Event::SignIn(SignInStep::Working {
+            account: run.account(),
+        }));
+        self.signing_in = Some(run);
+        // `obscure`: rclone stores the app password only in its obscured form.
+        let opt = json!({ "nonInteractive": true, "obscure": true });
+        let out = if again {
+            self.rc.call(
+                "config/update",
+                json!({ "name": id, "parameters": parameters, "opt": opt }),
+            )
+        } else {
+            self.rc.call(
+                "config/create",
+                json!({ "name": id, "type": p.backend, "parameters": parameters, "opt": opt }),
+            )
+        };
+        self.config_answer(out);
+    }
+
     /// Signs in to S3 storage with an access key (`SignIn::Keys`). The keys
     /// go to rclone through its API, never on a command line. A new account
     /// gets the server, the region, and the bucket; an account that signs in
@@ -2330,6 +2501,7 @@ impl Engine {
         let _ = self.rc.call("fscache/clear", json!({}));
         let explain = match crate::providers::provider(&run.provider).map(|p| &p.sign_in) {
             Some(SignIn::ApiKey { .. }) => crate::pixeldrain::explain,
+            Some(SignIn::Deskwork { .. }) => crate::deskwork::explain,
             _ => crate::s3::explain,
         };
         result.map(|_| ()).map_err(|e| {
@@ -2501,10 +2673,14 @@ impl Engine {
         // S3: the keys must read the bucket. DriveCraft never makes one.
         // pixeldrain: the API key must read the filesystem.
         // NAS: the password must read the shared folder.
+        // Deskwork: the app password must list the drives.
         if crate::providers::provider(&run.provider).is_some_and(|p| {
             matches!(
                 p.sign_in,
-                SignIn::Keys | SignIn::ApiKey { .. } | SignIn::Share { .. }
+                SignIn::Keys
+                    | SignIn::ApiKey { .. }
+                    | SignIn::Share { .. }
+                    | SignIn::Deskwork { .. }
             )
         }) && let Err(e) = self.check_keys(&run)
         {
@@ -2823,6 +2999,7 @@ impl Engine {
                     | SignIn::ApiKey { .. }
                     | SignIn::OwnClient { .. }
                     | SignIn::Share { .. }
+                    | SignIn::Deskwork { .. }
             ) {
                 if self.settings.account(name).is_none()
                     && let Err(e) = self.rc.call("config/delete", json!({ "name": name }))
@@ -2905,6 +3082,11 @@ impl Engine {
             Some(SignIn::Share { .. }) => tf(
                 "The NAS of \"{name}\" does not accept the password. Sign in again to \
                  continue the sync.",
+                &[("name", &name)],
+            ),
+            Some(SignIn::Deskwork { .. }) => tf(
+                "The Deskwork server of \"{name}\" does not accept the app password. Sign in \
+                 again to continue the sync.",
                 &[("name", &name)],
             ),
             _ => tf(
@@ -3212,7 +3394,9 @@ impl Engine {
             .settings
             .account(id)
             .and_then(|a| crate::providers::provider(&a.provider))
-            .is_some_and(|p| matches!(p.backend, "sftp" | "smb"));
+            .is_some_and(|p| {
+                matches!(p.backend, "sftp" | "smb") || matches!(p.sign_in, SignIn::Deskwork { .. })
+            });
         if !server || expired(message) {
             return;
         }

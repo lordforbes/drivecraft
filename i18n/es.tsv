@@ -404,3 +404,18 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
+	App password	Contraseña de aplicación
+	Cannot connect the account. Check the server address.	No se puede conectar la cuenta. Comprueba la dirección del servidor.
+	DriveCraft keeps the app password on this computer	DriveCraft guarda la contraseña de aplicación en este ordenador
+	Email address	Dirección de correo electrónico
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	El servidor de Deskwork no acepta la contraseña de aplicación. La sincronización de esta cuenta espera hasta que vuelvas a iniciar sesión.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	El servidor de Deskwork de "{name}" no acepta la contraseña de aplicación. Vuelve a iniciar sesión para continuar la sincronización.
+	The address of the Deskwork mail server, for example mail.firm.example.	La dirección del servidor de correo de Deskwork, por ejemplo mail.firm.example.
+	Type your email address and the app password.	Escribe tu dirección de correo electrónico y la contraseña de aplicación.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Usa tu dirección de correo electrónico del trabajo y una contraseña de aplicación del servidor de Deskwork. Este ordenador debe poder llegar al servidor, por ejemplo a través de la VPN del despacho.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV no tiene sesión de inicio, así que rclone necesita la contraseña de aplicación en cada sincronización. Se queda en el archivo de rclone de DriveCraft y solo tu cuenta de usuario puede leerla. Para quitar el acceso de este ordenador, elimina la contraseña de aplicación en el servidor de Deskwork.
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	no hay conexión con el servidor. Comprueba la dirección del servidor y que este ordenador puede llegar a él (por ejemplo a través de la VPN del despacho)
+	the server did not accept the email address or the app password	el servidor no aceptó la dirección de correo electrónico o la contraseña de aplicación
+	the server was not found. Check the server address	no se encontró el servidor. Comprueba la dirección del servidor
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	esta dirección no tiene archivos de Deskwork. Escribe la dirección del servidor de correo de Deskwork, por ejemplo mail.firm.example
+	{provider} does not use an app password.	{provider} no usa una contraseña de aplicación.

@@ -13,7 +13,8 @@
 
 > **This is a fork of [DriveCraft by Fabrizio Balliano](https://github.com/fballiano/drivecraft),
 > maintained by [lordforbes](https://github.com/lordforbes).** It adds
-> **Synology NAS** and **QNAP NAS** accounts (over SMB), and a **Port** field
+> **Synology NAS** and **QNAP NAS** accounts (over SMB), **Deskwork** accounts
+> (the file storage of a Deskwork server, over WebDAV), and a **Port** field
 > for SFTP servers on a non-standard port. Download this version from the
 > [releases of this fork](https://github.com/lordforbes/drivecraft/releases/latest):
 > the releases, Homebrew, Scoop, winget, Flathub, and AUR packages of the
@@ -279,7 +280,7 @@ DriveCraft has no server. Your files and your sign-in go only between your compu
 - S3 storage is also different: rclone signs each request with the keys. DriveCraft keeps the access key and the secret key in the rclone file. rclone keeps the secret key in plain text, not obscured.
 - pixeldrain is the same: rclone sends the API key with each request. DriveCraft keeps it in the rclone file, in plain text.
 - Google Drive: rclone needs the client ID and the client secret of your Google app each time it renews the sign-in. DriveCraft gives them to rclone through the rclone API, and keeps them in the rclone file, in plain text. Without your sign-in token, they give no access to your files.
-- A Synology or QNAP NAS (SMB) has no session either. DriveCraft keeps the password in the rclone file, obscured. Obscured is not encrypted: anybody who can read the rclone file can read the password.
+- A Synology or QNAP NAS (SMB) and a Deskwork server (WebDAV) have no session either. DriveCraft keeps the password (for Deskwork, an app password) in the rclone file, obscured. Obscured is not encrypted: anybody who can read the rclone file can read the password.
 - The settings folder has mode 700. `rclone.conf` and `rclone-session.json` have mode 600. At each start, DriveCraft sets mode 600 on `rclone.conf` again, if other users can read it.
 - DriveCraft has its own `rclone.conf`. It does not read or change the accounts of your own rclone.
 - The build downloads one fixed rclone version from rclone.org and compares it with the SHA-256 list of that release. DriveCraft never uses a different rclone from your computer.
@@ -548,6 +549,14 @@ A Hetzner Storage Box is an SFTP server. Type its address (for example `u123456.
 - The Recycle Bin, the snapshots, and the thumbnail folders of the NAS never sync and do not show in the folder list: `#recycle`, `#snapshot`, and `@eaDir` on Synology; `@Recycle`, `@Recently-Snapshot`, and `.@__thumb` on QNAP. A file that you delete on this computer goes to the Recycle Bin of the NAS, if it is on.
 - rclone sets the modification times on the NAS, so the newer version wins. SMB has no hashes: DriveCraft compares sizes and modification times.
 - SMB is for your local network. To reach a NAS from outside, use a VPN, not a port forward of SMB to the internet.
+
+**Deskwork:** the file storage of a Deskwork server (Stalwart). Each person has a drive, and the drives that the person can reach (for example the shared drive of the firm) are beside it.
+
+- You type the address of the Deskwork mail server (for example `mail.firm.example`), your work email address, and an app password of the server. The account shows each drive as one folder, named with its email address (for example `documents@firm.example` and your own address). Select the drives and folders to sync, as for other accounts.
+- WebDAV has no sign-in session, so rclone needs the app password for each sync. DriveCraft keeps it in the rclone file (obscured, readable only by your user account). To stop the access of this computer, delete the app password on the server.
+- When the app password stops working, DriveCraft shows "The Deskwork server does not accept the app password" and asks you to sign in again. Then you type a new app password. The server and the email address stay the same.
+- rclone reads the modification times of the server, so the newer version wins. The server keeps its own time of an upload, so a file that you change on this computer comes back one time on the next sync, with the same content.
+- Deskwork is for the network of the firm. From outside, use the VPN of the firm.
 
 ## Google Drive
 

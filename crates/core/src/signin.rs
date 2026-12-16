@@ -121,6 +121,7 @@ pub fn expired(error: &str) -> bool {
         "api error signaturedoesnotmatch",
         crate::pixeldrain::AUTH_FAILED,
         "the attempted logon is invalid",
+        crate::deskwork::REFUSED,
     ]
     .iter()
     .any(|p| e.contains(p))
