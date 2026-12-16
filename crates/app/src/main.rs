@@ -1721,7 +1721,7 @@ mod preview {
     /// The sign-in form of SFTP: (screenshot, provider, server, user name).
     /// The forms of the providers with a server: (screenshot, provider,
     /// server, port, folder, user).
-    fn sftp_demos() -> [[&'static str; 6]; 3] {
+    fn sftp_demos() -> [[&'static str; 6]; 4] {
         [
             [
                 "add-account-sftp",
@@ -1746,6 +1746,14 @@ mod preview {
                 "4450",
                 "Public",
                 "chris",
+            ],
+            [
+                "add-account-deskwork",
+                "deskwork",
+                "mail.firm.example",
+                "",
+                "",
+                "s.patel@firm.example",
             ],
         ]
     }
