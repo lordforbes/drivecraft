@@ -576,102 +576,106 @@ impl App {
 
     fn handle_events(&mut self) {
         while let Ok(ev) = self.engine.rx.try_recv() {
-            match ev {
-                Event::Started {
-                    rclone_version,
-                    rclone_path,
-                } => self.rclone = Some((rclone_version, rclone_path)),
-                Event::Fatal(e) => self.fatal = Some(e),
-                Event::Settings(s) => self.apply_settings(s),
-                Event::SignIn(step) => {
-                    if !matches!(step, SignInStep::Question { .. }) {
-                        self.sign_in_answer.clear();
-                    }
-                    // The login page of a Login Flow sign-in (Nextcloud). The
-                    // engine sends it once.
-                    if let SignInStep::Browser { url: Some(url), .. } = &step {
-                        open_url(url);
-                    }
-                    // A new try of a sign-in to a new account.
-                    if !step.is_idle() && step.account().is_none() {
-                        self.add_error = None;
-                    }
-                    self.sign_in = step;
+            self.apply_event(ev);
+        }
+    }
+
+    fn apply_event(&mut self, ev: Event) {
+        match ev {
+            Event::Started {
+                rclone_version,
+                rclone_path,
+            } => self.rclone = Some((rclone_version, rclone_path)),
+            Event::Fatal(e) => self.fatal = Some(e),
+            Event::Settings(s) => self.apply_settings(s),
+            Event::SignIn(step) => {
+                if !matches!(step, SignInStep::Question { .. }) {
+                    self.sign_in_answer.clear();
                 }
-                Event::Dir {
-                    account,
-                    path,
-                    result,
-                } => {
-                    let node = match result {
-                        Ok(children) => DirNode::Loaded(children),
-                        Err(e) => DirNode::Failed(e),
-                    };
-                    self.trees
-                        .entry(account)
-                        .or_default()
-                        .nodes
-                        .insert(path, node);
+                // The login page of a Login Flow sign-in (Nextcloud). The
+                // engine sends it once.
+                if let SignInStep::Browser { url: Some(url), .. } = &step {
+                    open_url(url);
                 }
-                Event::About {
-                    account,
-                    used,
-                    total,
-                } => match used.zip(total) {
-                    Some(u) => {
-                        self.no_storage.remove(&account);
-                        self.storage.insert(account, u);
-                    }
-                    None => {
-                        self.storage.remove(&account);
-                        self.no_storage.insert(account);
-                    }
-                },
-                Event::SyncProgress {
+                // A new try of a sign-in to a new account.
+                if !step.is_idle() && step.account().is_none() {
+                    self.add_error = None;
+                }
+                self.sign_in = step;
+            }
+            Event::Dir {
+                account,
+                path,
+                result,
+            } => {
+                let node = match result {
+                    Ok(children) => DirNode::Loaded(children),
+                    Err(e) => DirNode::Failed(e),
+                };
+                self.trees
+                    .entry(account)
+                    .or_default()
+                    .nodes
+                    .insert(path, node);
+            }
+            Event::About {
+                account,
+                used,
+                total,
+            } => match used.zip(total) {
+                Some(u) => {
+                    self.no_storage.remove(&account);
+                    self.storage.insert(account, u);
+                }
+                None => {
+                    self.storage.remove(&account);
+                    self.no_storage.insert(account);
+                }
+            },
+            Event::SyncProgress {
+                account,
+                text,
+                fraction,
+                current,
+            } => {
+                self.syncing = Some(Syncing {
                     account,
                     text,
                     fraction,
                     current,
-                } => {
-                    self.syncing = Some(Syncing {
-                        account,
-                        text,
-                        fraction,
-                        current,
-                    });
+                });
+            }
+            Event::SyncFinished {
+                account,
+                ok,
+                message,
+            } => {
+                if self.syncing.as_ref().is_some_and(|s| s.account == account) {
+                    self.syncing = None;
                 }
-                Event::SyncFinished {
-                    account,
-                    ok,
-                    message,
-                } => {
-                    if self.syncing.as_ref().is_some_and(|s| s.account == account) {
-                        self.syncing = None;
-                    }
-                    if ok {
-                        self.errors.remove(&account);
-                        self.last_sync.insert(account.clone(), now_hhmm());
-                        self.add_activity(EntryKind::Success, Some(account), message);
-                    } else {
-                        self.errors.insert(account.clone(), message.clone());
-                        self.add_activity(EntryKind::Error, Some(account), message);
-                    }
+                if ok {
+                    self.errors.remove(&account);
+                    self.last_sync.insert(account.clone(), now_hhmm());
+                    self.add_activity(EntryKind::Success, Some(account), message);
+                } else {
+                    self.errors.insert(account.clone(), message.clone());
+                    self.add_activity(EntryKind::Error, Some(account), message);
                 }
-                Event::FilesChanged { account, changes } => self.add_files(&account, changes),
-                Event::NewLocalFolders { account, names } => {
-                    self.new_folders.insert(account, names);
+            }
+            Event::FilesChanged { account, changes } => self.add_files(&account, changes),
+            Event::NewLocalFolders { account, names } => {
+                self.new_folders.insert(account, names);
+            }
+            Event::Log { account, text } => self.add_activity(EntryKind::Info, account, text),
+            Event::UpdateAvailable(update) => self.update = Some(update),
+            Event::Error { account, text } => {
+                // Only the first one: a later error without an account
+                // (for example, from Settings) is not about the sign-in.
+                if self.adding && account.is_none() {
+                    self.adding = false;
+                    self.add_error = Some(text.clone());
                 }
-                Event::Log { account, text } => self.add_activity(EntryKind::Info, account, text),
-                Event::UpdateAvailable(update) => self.update = Some(update),
-                Event::Error { account, text } => {
-                    // Only the first one: a later error without an account
-                    // (for example, from Settings) is not about the sign-in.
-                    if self.adding && account.is_none() {
-                        self.adding = false;
-                        self.add_error = Some(text.clone());
-                    }
-                    self.add_activity(EntryKind::Error, account, text);
-                }
+                self.add_activity(EntryKind::Error, account, text);
             }
         }
     }
