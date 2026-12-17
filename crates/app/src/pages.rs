@@ -1878,9 +1878,13 @@ fn start_adding(app: &mut App) {
 /// The error of the last sign-in to a new account, under the provider
 /// buttons. Without it, a failed sign-in only shows the buttons again.
 fn add_error(app: &App, ui: &mut Ui) {
-    let Some(e) = &app.add_error else {
-        return;
-    };
+    if let Some(e) = &app.add_error {
+        error_line(ui, e);
+    }
+}
+
+/// An error under a sign-in: an alert icon and the text, in red.
+fn error_line(ui: &mut Ui, e: &str) {
     let tk = Tokens::of(ui);
     ui.add_space(4.0);
     ui.horizontal_top(|ui| {
@@ -1899,6 +1903,7 @@ fn add_error(app: &App, ui: &mut Ui) {
 /// the progress.
 fn start_sign_in_again(app: &mut App, account: &Account) {
     app.page = Page::Account(account.id.clone());
+    app.again_error = None;
     app.add_field = None;
     app.password_form = None;
     app.keys_form = None;
@@ -1934,7 +1939,12 @@ fn sign_in_again_card(app: &mut App, ui: &mut Ui, account: &Account) {
         .as_ref()
         .is_some_and(|f| f.account.as_deref() == Some(id));
     let form = form || keys;
-    if !account.needs_sign_in && !running && !form {
+    let failed = app
+        .again_error
+        .as_ref()
+        .filter(|(a, _)| a == id)
+        .map(|(_, e)| e.clone());
+    if !account.needs_sign_in && !running && !form && failed.is_none() {
         return;
     }
     let label = provider_label(&account.provider);
@@ -1970,6 +1980,9 @@ fn sign_in_again_card(app: &mut App, ui: &mut Ui, account: &Account) {
         } else if form {
             ui.add_space(8.0);
             password_form(app, ui);
+        } else if let Some(e) = &failed {
+            ui.add_space(4.0);
+            error_line(ui, e);
         }
     });
     ui.add_space(14.0);

@@ -345,6 +345,13 @@ struct App {
     /// The last error of a sign-in to a new account. The welcome page has
     /// no Activity, so the provider buttons show it.
     add_error: Option<String>,
+    /// The account of a sign-in again that just ended (`SignInStep::Idle`),
+    /// until an event other than an error or new settings comes. An error
+    /// of that account in that time is about the sign-in.
+    again_ended: Option<String>,
+    /// The error of the last failed sign-in again: (account, text). The
+    /// Sign in again card of the account shows it.
+    again_error: Option<(String, String)>,
     /// A newer release, until the user selects "Not now".
     update: Option<drivecraft_core::update::Update>,
     /// Per account, by id.
@@ -468,6 +475,8 @@ impl App {
             sign_in_answer: String::new(),
             adding: false,
             add_error: None,
+            again_ended: None,
+            again_error: None,
             update: None,
             trees: HashMap::new(),
             storage: HashMap::new(),
@@ -581,6 +590,9 @@ impl App {
     }
 
     fn apply_event(&mut self, ev: Event) {
+        if !matches!(ev, Event::Error { .. } | Event::Settings(_)) {
+            self.again_ended = None;
+        }
         match ev {
             Event::Started {
                 rclone_version,
@@ -600,6 +612,12 @@ impl App {
                 // A new try of a sign-in to a new account.
                 if !step.is_idle() && step.account().is_none() {
                     self.add_error = None;
+                }
+                // A sign-in again ends: the errors that come next are about it.
+                if step.is_idle()
+                    && let Some(id) = self.sign_in.account()
+                {
+                    self.again_ended = Some(id.to_string());
                 }
                 self.sign_in = step;
             }
@@ -675,6 +693,13 @@ impl App {
                     self.adding = false;
                     self.add_error = Some(text.clone());
                 }
+                // The last one: the reason comes after a failed restore.
+                if let Some(id) = account
+                    .as_ref()
+                    .filter(|&a| self.again_ended.as_ref() == Some(a))
+                {
+                    self.again_error = Some((id.clone(), text.clone()));
+                }
                 self.add_activity(EntryKind::Error, account, text);
             }
         }
@@ -705,6 +730,13 @@ impl App {
         self.no_storage.retain(|k| ids.contains(k));
         self.new_folders.retain(|k, _| ids.contains(k));
         self.errors.retain(|k, _| ids.contains(k));
+        if self
+            .again_error
+            .as_ref()
+            .is_some_and(|(id, _)| !ids.contains(id))
+        {
+            self.again_error = None;
+        }
         // The sign-in form of a removed account: it would block the forms of
         // the other accounts, and nothing could close it.
         let removed = |account: Option<&String>| account.is_some_and(|id| !ids.contains(id));
@@ -1427,6 +1459,62 @@ mod preview {
         );
     }
 
+    /// Draws the Account tab of "Personal" after the events of a sign-in
+    /// again that ends (`SignInStep::Idle`), and says if `text` shows.
+    fn sign_in_again_shows(events: Vec<Event>, text: &str) -> bool {
+        english();
+        let mut app = demo_synced(Page::Account("onedrive".into()));
+        app.account_tab = AccountTab::Account;
+        app.sign_in = SignInStep::Working {
+            account: Some("onedrive".into()),
+        };
+        app.apply_event(Event::SignIn(SignInStep::Idle));
+        for ev in events {
+            app.apply_event(ev);
+        }
+        let mut harness = Harness::builder()
+            .with_size(egui::vec2(980.0, 2000.0))
+            .build_ui_state(
+                |ui, app: &mut App| {
+                    theme::install(ui.ctx());
+                    app.draw(ui);
+                },
+                app,
+            );
+        harness.run_steps(5);
+        harness.query_by_label_contains(text).is_some()
+    }
+
+    /// A failed sign-in again shows its reason on the account page, not
+    /// only in Activity: before, the form closed without a word.
+    #[test]
+    fn failed_sign_in_again_shows_the_reason() {
+        let reason = "Cannot sign in again: the server did not accept the app password";
+        let error = Event::Error {
+            account: Some("onedrive".into()),
+            text: reason.into(),
+        };
+        assert!(sign_in_again_shows(vec![error], reason));
+    }
+
+    /// After a sign-in again that worked, a later error of the account is
+    /// not shown as an error of the sign-in.
+    #[test]
+    fn later_error_is_not_a_sign_in_again_error() {
+        let done = Event::Log {
+            account: Some("onedrive".into()),
+            text: "You signed in to \"Personal\" again. The sync continues.".into(),
+        };
+        let later = Event::Error {
+            account: Some("onedrive".into()),
+            text: "Cannot read the folder list: timeout".into(),
+        };
+        assert!(!sign_in_again_shows(
+            vec![done, later],
+            "Cannot read the folder list"
+        ));
+    }
+
     /// The frames of `docs/demo.gif`: one more account, from the sign-in to the end of its first sync.
     /// Run it with `cargo test -p drivecraft demo_frames -- --ignored`, then `scripts/demo-gif.sh`.
     #[test]
@@ -1596,6 +1684,16 @@ mod preview {
             let mut narrow = demo_app(personal());
             narrow.account_tab = AccountTab::Account;
             shoot_sized("account-settings-narrow", narrow, dark, 780.0);
+            // A sign-in again failed: the reason shows in its card.
+            let mut again_failed = demo_synced(personal());
+            again_failed.account_tab = AccountTab::Account;
+            again_failed.again_error = Some((
+                "onedrive".into(),
+                "Cannot sign in again: the server did not accept the email address or the \
+                 app password"
+                    .into(),
+            ));
+            shoot("account-sign-in-again-error", again_failed, dark);
             // A provider ended the sign-in.
             let expired = |page: Page| {
                 let mut app = demo_synced(page);
