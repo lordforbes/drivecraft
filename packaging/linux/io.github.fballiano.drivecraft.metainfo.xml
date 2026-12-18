@@ -87,6 +87,14 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.22.0" date="2026-12-18">
+      <description>
+        <ul>
+          <li>New: Deskwork. Type the address of the Deskwork server, your email address, and an app password. Your own drive and the shared drives that you can open show as folders. Select the folders to sync.</li>
+          <li>Sign in again: when the sign-in fails, the Sign in again card on the account page shows the reason.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.21.0" date="2026-12-05">
       <description>
         <ul>
