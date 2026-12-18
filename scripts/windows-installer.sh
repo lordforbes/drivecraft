@@ -25,7 +25,8 @@ for zip in "${zips[@]}"; do
     work="$root/target/installer/$arch"
     rm -rf "$work"
     mkdir -p "$work"
-    unzip -q "$zip" -d "$work"
+    # Python is available on the Windows runners; Git Bash may not include unzip.
+    python -m zipfile -e "$zip" "$work"
     # Git Bash changes arguments that look like paths. /D is not a path.
     MSYS_NO_PATHCONV=1 iscc /Q \
         "/DVersion=$version" "/DArch=$arch" \

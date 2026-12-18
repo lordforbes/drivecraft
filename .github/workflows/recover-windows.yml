@@ -1,0 +1,63 @@
+# Reuse tested binaries when only Windows installer packaging failed.
+name: Recover Windows installers
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Build run containing the tested Windows archives
+        required: true
+        default: '50284080349'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installers:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the source build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > source-run.json
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" > source-jobs.json
+          python - <<'PY'
+          import json
+          run = json.load(open('source-run.json'))
+          jobs = json.load(open('source-jobs.json'))['jobs']
+          assert run['path'] == '.github/workflows/build.yml'
+          assert run['status'] == 'completed'
+          assert run['event'] == 'push' and run['head_branch'].startswith('v')
+          assert jobs and any(j['name'] == 'Windows installers' and j['conclusion'] == 'failure' for j in jobs)
+          assert all(j['conclusion'] == 'success' for j in jobs if j['name'] not in ('Windows installers', 'Release'))
+          print('Reusing tested binaries from', run['head_sha'])
+          PY
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+          pattern: drivecraft-windows-*
+          path: dist
+          merge-multiple: true
+      - name: Install Inno Setup
+        run: |
+          if ! command -v iscc >/dev/null; then
+            if [ ! -f "C:/Program Files (x86)/Inno Setup 6/ISCC.exe" ]; then
+              choco install innosetup -y --no-progress
+            fi
+            echo "C:/Program Files (x86)/Inno Setup 6" >> "$GITHUB_PATH"
+          fi
+      - name: Build the installers
+        run: scripts/windows-installer.sh dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: drivecraft-windows-installers
+          path: dist/*-setup.exe
+          if-no-files-found: error
