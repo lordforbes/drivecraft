@@ -419,3 +419,7 @@ unit	{n} TB	{n} ТБ
 	the server was not found. Check the server address	сервер не знайдено. Перевірте адресу сервера
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	за цією адресою немає файлів Deskwork. Введіть адресу поштового сервера Deskwork, наприклад mail.firm.example
 	{provider} does not use an app password.	{provider} не використовує пароль застосунку.
+	Share a file with a client	Поділитися файлом із клієнтом
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Виберіть файл у папці справи. Центр Deskwork відкриється в браузері, щоб створити посилання.
+	Share a file…	Поділитися файлом…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Із клієнтом можна поділитися лише файлом у папці справи в документах фірми.

@@ -419,3 +419,7 @@ unit	{n} TB	{n} TB
 	the server was not found. Check the server address	server nebyl nalezen. Zkontrolujte adresu serveru
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	na této adrese nejsou soubory Deskwork. Zadejte adresu poštovního serveru Deskwork, například mail.firm.example
 	{provider} does not use an app password.	{provider} nepoužívá heslo aplikace.
+	Share a file with a client	Sdílet soubor s klientem
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Vyberte soubor ve složce spisu. Centrum Deskwork se otevře v prohlížeči a vytvoří odkaz.
+	Share a file…	Sdílet soubor…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	S klientem lze sdílet jen soubor ve složce spisu v dokumentech firmy.

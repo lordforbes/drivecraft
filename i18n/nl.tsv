@@ -419,3 +419,7 @@ unit	{n} TB	{n} TB
 	the server was not found. Check the server address	de server is niet gevonden. Controleer het serveradres
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	dit adres heeft geen Deskwork-bestanden. Typ het adres van de Deskwork-mailserver, bijvoorbeeld mail.firm.example
 	{provider} does not use an app password.	{provider} gebruikt geen app-wachtwoord.
+	Share a file with a client	Een bestand delen met een cliënt
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Kies een bestand in een dossiermap. De Deskwork-hub opent in de browser om de link te maken.
+	Share a file…	Een bestand delen…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Alleen een bestand in een dossiermap van de documenten van het kantoor kan met een cliënt worden gedeeld.

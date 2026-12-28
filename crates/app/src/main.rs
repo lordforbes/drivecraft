@@ -686,6 +686,7 @@ impl App {
             }
             Event::Log { account, text } => self.add_activity(EntryKind::Info, account, text),
             Event::UpdateAvailable(update) => self.update = Some(update),
+            Event::OpenUrl(url) => open_url(&url),
             Event::Error { account, text } => {
                 // Only the first one: a later error without an account
                 // (for example, from Settings) is not about the sign-in.
@@ -1611,6 +1612,17 @@ mod preview {
             let mut account = demo_app(personal());
             account.account_tab = AccountTab::Account;
             shoot("account-settings", account, dark);
+            let mut firm = demo_app(personal());
+            firm.account_tab = AccountTab::Account;
+            if let Some(a) = firm
+                .settings
+                .as_mut()
+                .and_then(|s| s.accounts.iter_mut().find(|a| a.id == "onedrive"))
+            {
+                a.provider = "deskwork".into();
+                a.name = "Deskwork".into();
+            }
+            shoot("account-settings-deskwork", firm, dark);
             let mut confirm = demo_app(personal());
             confirm.account_tab = AccountTab::Account;
             confirm.sign_out = Some(SignOut {

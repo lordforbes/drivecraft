@@ -419,3 +419,7 @@ unit	{n} TB	{n} Tt
 	the server was not found. Check the server address	palvelinta ei löytynyt. Tarkista palvelimen osoite
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	tässä osoitteessa ei ole Deskwork-tiedostoja. Kirjoita Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example
 	{provider} does not use an app password.	{provider} ei käytä sovellussalasanaa.
+	Share a file with a client	Jaa tiedosto asiakkaalle
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Valitse tiedosto asiakansiosta. Deskwork-keskus avautuu selaimessa ja tekee linkin.
+	Share a file…	Jaa tiedosto…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Asiakkaalle voi jakaa vain tiedoston, joka on yrityksen asiakirjojen asiakansiossa.

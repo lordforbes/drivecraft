@@ -419,3 +419,7 @@ unit	{n} TB	{n} TB
 	the server was not found. Check the server address	fant ikke serveren. Kontroller serveradressen
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	denne adressen har ingen Deskwork-filer. Skriv inn adressen til Deskwork-e-postserveren, for eksempel mail.firm.example
 	{provider} does not use an app password.	{provider} bruker ikke apppassord.
+	Share a file with a client	Del en fil med en klient
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Velg en fil i en saksmappe. Deskwork-huben åpnes i nettleseren for å lage lenken.
+	Share a file…	Del en fil…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Bare en fil i en saksmappe i firmaets dokumenter kan deles med en klient.

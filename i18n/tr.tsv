@@ -419,3 +419,7 @@ unit	{n} TB	{n} TB
 	the server was not found. Check the server address	sunucu bulunamadı. Sunucu adresini kontrol edin
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	bu adreste Deskwork dosyası yok. Deskwork posta sunucusunun adresini yazın, örneğin mail.firm.example
 	{provider} does not use an app password.	{provider} uygulama parolası kullanmıyor.
+	Share a file with a client	Bir dosyayı müvekkille paylaş
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Bir dava klasöründe bir dosya seçin. Deskwork merkezi bağlantıyı oluşturmak için tarayıcıda açılır.
+	Share a file…	Bir dosya paylaş…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Müvekkille yalnızca firmanın belgelerindeki bir dava klasöründe bulunan dosya paylaşılabilir.

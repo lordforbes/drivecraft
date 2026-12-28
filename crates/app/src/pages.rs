@@ -1272,6 +1272,26 @@ fn account_settings(app: &mut App, ui: &mut Ui, account: &Account) {
                 widgets::progress(ui, Some(f));
                 ui.add_space(6.0);
             }
+            if account.provider == "deskwork" {
+                widgets::separator(ui);
+                setting_row(
+                    ui,
+                    t("Share a file with a client"),
+                    t("Select a file in a matter folder. The Deskwork hub opens in your browser to make the link."),
+                    |ui, _| {
+                        if secondary(ui, true, t("Share a file…")).clicked()
+                            && let Some(file) = rfd::FileDialog::new()
+                                .set_directory(&account.local_dir)
+                                .pick_file()
+                        {
+                            app.engine.send(Command::ShareFile {
+                                account: id.clone(),
+                                file,
+                            });
+                        }
+                    },
+                );
+            }
         });
         ui.add_space(14.0);
 

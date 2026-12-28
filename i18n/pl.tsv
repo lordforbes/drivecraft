@@ -419,3 +419,7 @@ unit	{n} TB	{n} TB
 	the server was not found. Check the server address	nie znaleziono serwera. Sprawdź adres serwera
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	pod tym adresem nie ma plików Deskwork. Wpisz adres serwera poczty Deskwork, na przykład mail.firm.example
 	{provider} does not use an app password.	{provider} nie używa hasła aplikacji.
+	Share a file with a client	Udostępnij plik klientowi
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Wybierz plik w folderze sprawy. Centrum Deskwork otworzy się w przeglądarce, aby utworzyć link.
+	Share a file…	Udostępnij plik…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Klientowi można udostępnić tylko plik z folderu sprawy w dokumentach firmy.

@@ -419,3 +419,7 @@ unit	{n} TB	{n} TB
 	the server was not found. Check the server address	không tìm thấy máy chủ. Hãy kiểm tra địa chỉ máy chủ
 	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	địa chỉ này không có tệp Deskwork. Hãy nhập địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example
 	{provider} does not use an app password.	{provider} không dùng mật khẩu ứng dụng.
+	Share a file with a client	Chia sẻ tệp với khách hàng
+	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Chọn một tệp trong thư mục hồ sơ. Trung tâm Deskwork sẽ mở trong trình duyệt để tạo liên kết.
+	Share a file…	Chia sẻ tệp…
+	Only a file in a matter folder of the firm's documents can be shared with a client.	Chỉ có thể chia sẻ với khách hàng tệp nằm trong thư mục hồ sơ thuộc tài liệu của công ty.

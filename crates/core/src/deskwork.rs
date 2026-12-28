@@ -55,6 +55,79 @@ pub fn user(input: &str) -> Option<String> {
     (ok(name) && ok(domain) && domain.contains('.') && user.len() <= 254).then_some(user)
 }
 
+/// The address of the Deskwork hub for a server: the override (a setting,
+/// `DRIVECRAFT_DESKWORK_HUB`) when one is given, else `deskwork.` and the
+/// domain of the server without its first name (`mail.lab.example` gives
+/// `deskwork.lab.example`). Only `https`. None for an address that does not
+/// fit.
+pub fn hub_for(server: &str, override_: Option<&str>) -> Option<String> {
+    if let Some(o) = override_.map(str::trim).filter(|o| !o.is_empty()) {
+        let o = o.trim_end_matches('/');
+        let host = o.strip_prefix("https://")?;
+        return (!host.is_empty() && !host.contains(['/', '?', '#', '@', ' ']))
+            .then(|| o.to_lowercase());
+    }
+    let host = server
+        .strip_prefix("https://")?
+        .split([':', '/'])
+        .next()?
+        .to_lowercase();
+    let labels: Vec<&str> = host.split('.').collect();
+    if labels.len() < 2 || labels.iter().any(|l| l.is_empty()) {
+        return None;
+    }
+    let domain = if labels.len() >= 3 {
+        labels[1..].join(".")
+    } else {
+        host.clone()
+    };
+    Some(format!("https://deskwork.{domain}"))
+}
+
+/// The hub's page that shares one file with a client: for a file in the
+/// account's folder, inside a matter folder of a drive
+/// (`<drive>/Matters/M-1042 …/…`), the address of the hub's Share form for
+/// it. The hub signs the person in through the browser: DriveCraft holds no
+/// credential of the hub. None for any other file.
+pub fn share_url(
+    hub: &str,
+    local_root: &std::path::Path,
+    file: &std::path::Path,
+) -> Option<String> {
+    use std::path::Component;
+    use unicode_normalization::UnicodeNormalization;
+    let rel = file.strip_prefix(local_root).ok()?;
+    let mut parts = Vec::new();
+    for c in rel.components() {
+        match c {
+            Component::Normal(p) => parts.push(p.to_str()?.nfc().collect::<String>()),
+            _ => return None,
+        }
+    }
+    let matter = parts.get(2)?;
+    let digits = matter.strip_prefix("M-")?;
+    let n = digits.chars().take_while(char::is_ascii_digit).count();
+    let rest = &digits[n..];
+    if parts.len() < 4
+        || !parts[0].contains('@')
+        || parts[1] != "Matters"
+        || !(3..=6).contains(&n)
+        || !(rest.is_empty() || rest.starts_with(' '))
+    {
+        return None;
+    }
+    let path = parts.join("/");
+    let mut enc = String::new();
+    for b in path.bytes() {
+        if b.is_ascii_alphanumeric() || b"-._~".contains(&b) {
+            enc.push(b as char);
+        } else {
+            enc.push_str(&format!("%{b:02X}"));
+        }
+    }
+    Some(format!("{hub}/#/share?path={enc}"))
+}
+
 /// A clear reason for an error of the check at the sign-in, in English
 /// (the caller translates it). None for an error that DriveCraft does not
 /// know: then the caller shows the error of rclone.
@@ -84,6 +157,83 @@ pub fn explain(error: &str) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::path::Path;
+
+    #[test]
+    fn share_url_for_a_matter_file() {
+        let root = Path::new("/Users/sam/DriveCraft/Deskwork");
+        let file = root.join("documents@firm.test/Matters/M-1042 Test Harper - will/Letter.docx");
+        assert_eq!(
+            share_url("https://deskwork.lab.example", root, &file),
+            Some(
+                "https://deskwork.lab.example/#/share?path=documents%40firm.test%2FMatters%2FM-1042%20Test%20Harper%20-%20will%2FLetter.docx"
+                    .into()
+            )
+        );
+        let deeper = root.join("documents@firm.test/Matters/M-1042/Drafts/v2.docx");
+        assert!(share_url("https://deskwork.lab.example", root, &deeper).is_some());
+    }
+
+    #[test]
+    fn share_url_refuses_outside_matters() {
+        let root = Path::new("/Users/sam/DriveCraft/Deskwork");
+        let hub = "https://deskwork.lab.example";
+        for p in [
+            "documents@firm.test/Team/rota.xlsx",
+            "documents@firm.test/Matters/loose.txt",
+            "documents@firm.test/Matters/Old cases/x.pdf",
+            "documents@firm.test/Matters/M-1042 Test Harper - will",
+            "Matters/M-1042/x.pdf",
+        ] {
+            assert_eq!(share_url(hub, root, &root.join(p)), None, "{p}");
+        }
+        let elsewhere = Path::new("/Users/sam/Desktop/documents@firm.test/Matters/M-1042/x.pdf");
+        assert_eq!(
+            share_url(hub, root, elsewhere),
+            None,
+            "outside the account folder"
+        );
+        let sneaky = root.join("documents@firm.test/Matters/M-1042/../../../etc/x.pdf");
+        assert_eq!(share_url(hub, root, &sneaky), None, "no parent parts");
+    }
+
+    #[test]
+    fn share_url_encodes_names() {
+        let root = Path::new("/r");
+        let file = root.join("documents@firm.test/Matters/M-1042 A&B/re\u{301}sume\u{301} #2?.pdf");
+        let url = share_url("https://hub.example", root, &file).unwrap_or_default();
+        assert!(url.ends_with("%2Fr%C3%A9sum%C3%A9%20%232%3F.pdf"), "{url}");
+        assert!(url.contains("M-1042%20A%26B"), "{url}");
+    }
+
+    #[test]
+    fn hub_for_follows_the_server_domain() {
+        assert_eq!(
+            hub_for("https://mail.lab.d1g1.co.uk", None),
+            Some("https://deskwork.lab.d1g1.co.uk".into())
+        );
+        assert_eq!(
+            hub_for("https://files.firm.example:8443", None),
+            Some("https://deskwork.firm.example".into())
+        );
+        assert_eq!(
+            hub_for(
+                "https://mail.lab.d1g1.co.uk",
+                Some(" https://hub.firm.example/ ")
+            ),
+            Some("https://hub.firm.example".into()),
+            "the setting wins"
+        );
+        assert_eq!(
+            hub_for(
+                "https://mail.lab.d1g1.co.uk",
+                Some("http://hub.firm.example")
+            ),
+            None,
+            "https only"
+        );
+        assert_eq!(hub_for("http://localhost:8080", None), None);
+    }
 
     #[test]
     fn server_addresses() {

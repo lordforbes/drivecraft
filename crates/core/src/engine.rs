@@ -34,6 +34,14 @@ use crate::snapshot::{ChangeKind, FileChange, Snapshot, added, diff, mark_confli
 
 #[derive(Debug)]
 pub enum Command {
+    /// Shares one file of a Deskwork account with a client: the engine finds
+    /// the hub of the account's server (`deskwork::hub_for`) and answers with
+    /// `Event::OpenUrl` for the hub's Share form (`deskwork::share_url`), or
+    /// with an error for a file outside a matter folder.
+    ShareFile {
+        account: String,
+        file: std::path::PathBuf,
+    },
     /// Signs in to a new account of `provider` (for example "onedrive").
     /// rclone (or, for `SignIn::LoginFlow`, the UI) opens the login page in
     /// the browser. `value` is the value of `Provider::field`, if the
@@ -276,6 +284,8 @@ pub enum Event {
     },
     /// A newer release of DriveCraft exists (`update::check`).
     UpdateAvailable(crate::update::Update),
+    /// A page to open in the browser (the hub's Share form).
+    OpenUrl(String),
 }
 
 pub type Notify = Arc<dyn Fn() + Send + Sync>;
@@ -805,6 +815,41 @@ impl Engine {
                 }
             }
             Command::RefreshAbout => self.refresh_about_all(),
+            Command::ShareFile { account, file } => {
+                let Some(a) = self
+                    .settings
+                    .account(&account)
+                    .filter(|a| a.provider == "deskwork")
+                else {
+                    return;
+                };
+                let local = a.local_dir.clone();
+                let url = self
+                    .rc
+                    .call("config/get", json!({ "name": account }))
+                    .ok()
+                    .and_then(|v| v["url"].as_str().map(String::from));
+                let server = url.as_deref().map(|u| {
+                    u.trim_end_matches('/')
+                        .trim_end_matches("/dav/file")
+                        .to_string()
+                });
+                let hub = server.as_deref().and_then(|s| {
+                    crate::deskwork::hub_for(
+                        s,
+                        std::env::var("DRIVECRAFT_DESKWORK_HUB").ok().as_deref(),
+                    )
+                });
+                match hub.and_then(|h| crate::deskwork::share_url(&h, &local, &file)) {
+                    Some(u) => {
+                        self.emit.send(Event::OpenUrl(u));
+                    }
+                    None => self.error(
+                        Some(&account),
+                        t("Only a file in a matter folder of the firm's documents can be shared with a client.").to_string(),
+                    ),
+                }
+            }
             Command::ForceResync(id) => {
                 if let Some(a) = self.settings.account_mut(&id) {
                     a.needs_resync = true;
