@@ -1503,6 +1503,28 @@ pub fn stamp(local_dir: &Path, path: &str) -> Option<Stamp> {
     })
 }
 
+/// Sets the modification time of the file at `path`, when it still has the
+/// stamp `expected`: an edit in the meantime stays visible for the next sync.
+pub fn set_time(
+    local_dir: &Path,
+    path: &str,
+    expected: Stamp,
+    time: std::time::SystemTime,
+) -> Result<()> {
+    let (dir, name) = open_parent(local_dir, path)?;
+    let name = existing_name(&dir, &name).ok_or(ErrorKind::NotFound)?;
+    if !dir.symlink_metadata(&name)?.is_file() {
+        return Err(ErrorKind::InvalidInput.into());
+    }
+    let mut options = cap_std::fs::OpenOptions::new();
+    let file = dir.open_with(&name, options.write(true))?.into_std();
+    let meta = file.metadata()?;
+    if (meta.len(), meta.modified().ok()) != (expected.len, expected.modified) {
+        return Err(ErrorKind::InvalidData.into());
+    }
+    file.set_modified(time)
+}
+
 /// The real files at `path`: the file itself, or each file in the folder
 /// and its subfolders. Placeholders, system files, links, and entries that
 /// DriveCraft cannot read are not listed. The paths have the local names.

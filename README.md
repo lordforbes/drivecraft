@@ -616,7 +616,7 @@ A Hetzner Storage Box is an SFTP server. Type its address (for example `u123456.
 - You type the address of the Deskwork mail server (for example `mail.firm.example`), your work email address, and an app password of the server. The account shows each drive as one folder, named with its email address (for example `documents@firm.example` and your own address). Select the drives and folders to sync, as for other accounts.
 - WebDAV has no sign-in session, so rclone needs the app password for each sync. DriveCraft keeps it in the rclone file (obscured, readable only by your user account). To stop the access of this computer, delete the app password on the server.
 - When the app password stops working, DriveCraft shows "The Deskwork server does not accept the app password" and asks you to sign in again. Then you type a new app password. The server and the email address stay the same.
-- rclone reads the modification times of the server, so the newer version wins. The server keeps its own time of an upload, so a file that you change on this computer comes back one time on the next sync, with the same content.
+- rclone reads the modification times of the server, so the newer version wins. The server keeps its own time of an upload, so after an upload DriveCraft gives that time to the file on this computer. The content does not change.
 - Deskwork is for the network of the firm. From outside, use the VPN of the firm.
 
 **Koofr:** you type the email of your Koofr account and an app password.

@@ -190,6 +190,8 @@ struct Case {
     emoji: bool,
     /// The provider gives each name the NFC form (`known_limits`).
     changes_form: bool,
+    /// The server gives an upload its own time (`deskwork::keeps_own_times`).
+    own_times: bool,
 }
 
 type Scenario = fn(Case);
@@ -206,6 +208,7 @@ fn local(kind: Online, scenario: Scenario) {
         two_names,
         emoji: true,
         changes_form: false,
+        own_times: false,
     });
 }
 
@@ -224,6 +227,7 @@ fn real(provider: &str, scenario: Scenario) {
         two_names: !matches!(provider, "onedrive" | "dropbox" | "koofr"),
         emoji: provider != "koofr",
         changes_form: matches!(provider, "dropbox" | "koofr" | "nextcloud"),
+        own_times: drivecraft_core::deskwork::keeps_own_times(provider),
     });
 }
 
@@ -270,6 +274,14 @@ macro_rules! scenarios {
                 super::real("nextcloud", super::$name);
             })+
         }
+        // A Deskwork server (Stalwart): `scripts/test-servers.sh` has none, so
+        // give the configuration of a test server in the variable.
+        mod real_deskwork {
+            $(#[test]
+            fn $name() {
+                super::real("deskwork", super::$name);
+            })+
+        }
         mod real_sftp {
             $(#[test]
             fn $name() {
@@ -292,6 +304,7 @@ scenarios!(
     many_changes_ask,
     special_names,
     a_full_resync,
+    an_edit_after_each_sync,
     two_names_online,
     an_old_version_goes,
     refused_names,
@@ -506,11 +519,39 @@ fn two_names_online(
     d.check_settled();
 }
 
+/// The user edits a file again after each sync, for example a letter that
+/// stays open: each edit replaces the last one, with no conflict copy.
+fn an_edit_after_each_sync(Case { mut d, times, .. }: Case) {
+    d.put_all_online(&[("Docs/a.txt", "first"), ("P/b.txt", "b")], 10_000);
+    d.first_sync();
+    for (n, text) in ["second", "third, longer", "fourth"].iter().enumerate() {
+        d.put_here("Docs/a.txt", text, -60 * (n as i64 + 1));
+        d.sync().ok();
+    }
+    d.check(&[("Docs/a.txt", "fourth")], &[("P/b.txt", "b")]);
+    d.check_settled();
+    if !times {
+        return; // An edit that keeps the size is not visible there.
+    }
+    // The last edit does not hide the edit of another person, also with the
+    // same size. The times have whole seconds.
+    std::thread::sleep(std::time::Duration::from_secs(2));
+    d.put_online("Docs/a.txt", "FOURTH", -240);
+    d.sync().ok();
+    d.check(&[("Docs/a.txt", "FOURTH")], &[("P/b.txt", "b")]);
+    d.check_settled();
+}
+
 /// A full resync keeps an edit of the same size (issue #48).
-fn a_full_resync(Case { mut d, .. }: Case) {
+fn a_full_resync(
+    Case {
+        mut d, own_times, ..
+    }: Case,
+) {
     d.put_all_online(&[("Docs/a.txt", "one"), ("Docs/b.txt", "bbb")], 10_000);
     d.first_sync();
-    d.put_here("Docs/a.txt", "two", 100);
+    // With the time of the server, the first version is from now.
+    d.put_here("Docs/a.txt", "two", if own_times { -60 } else { 100 });
     let id = d.id();
     d.sync_after(Cmd::Resync(id)).ok();
     d.check(&[("Docs/a.txt", "two"), ("Docs/b.txt", "bbb")], &[]);
@@ -580,6 +621,7 @@ fn known_limits(case: Case) {
         times,
         emoji,
         changes_form,
+        own_times,
         ..
     } = case;
     let Some(remote) = d.remote() else {
@@ -591,7 +633,8 @@ fn known_limits(case: Case) {
     let handle = fs::File::options().write(true).open(&file).unwrap();
     handle.set_modified(old).unwrap();
     let file = file.to_str().unwrap();
-    // MEGA (`Provider::computer_wins`): no modification times.
+    // MEGA (`Provider::computer_wins`): no modification times. Deskwork: the
+    // time of the upload.
     remote.rclone(&["copyto", file, &remote.path("time.txt")]);
     let listed = remote.rclone(&["lsjson", &remote.path("time.txt")]);
     let listed: serde_json::Value = serde_json::from_str(&listed).unwrap();
@@ -599,7 +642,11 @@ fn known_limits(case: Case) {
     let time: jiff::Timestamp = time.parse().unwrap();
     let old = jiff::Timestamp::try_from(old).unwrap();
     let keeps = time.as_second().abs_diff(old.as_second()) <= 2;
-    assert_eq!(keeps, times, "the provider keeps the modification times");
+    assert_eq!(
+        keeps,
+        times && !own_times,
+        "the provider keeps the modification times"
+    );
     // Koofr: error 400 for an emoji (December 2026).
     let refused = remote.refusal(&["copyto", file, &remote.path("\u{1f600}.txt")]);
     assert_eq!(refused.is_none(), emoji, "an emoji in a name: {refused:?}");

@@ -116,14 +116,16 @@ fn list_time(time: jiff::Timestamp) -> String {
     format!("{seconds}.{:09}+0000", time.subsec_nanosecond())
 }
 
-/// Sets the time of files in the path1 list, when they have the size of
-/// `versions`. The next sync then compares the file with that version.
+/// Sets the time of files in the list of a side ("path1" is this computer,
+/// "path2" is online), when they have the size of `versions`. The next sync
+/// then compares the file with that version.
 pub fn set_times(
     dir: &Path,
     session: &str,
+    side: &str,
     versions: &HashMap<String, (u64, jiff::Timestamp)>,
 ) -> std::io::Result<()> {
-    let file = dir.join(format!("{session}.path1.lst"));
+    let file = dir.join(format!("{session}.{side}.lst"));
     let text = fs::read_to_string(&file)?;
     let line = |line: &str| {
         let version = versions.get(&line_path(line.trim_end())?)?;
@@ -1011,7 +1013,7 @@ mod tests {
         let list = dir.join("s.path1.lst");
         fs::write(&list, text(line(3, new, "a.txt"), line(9, new, "b.txt"))).unwrap();
         let versions = [("a.txt", 3), ("b.txt", 4)].map(|(p, size)| (p.to_string(), (size, old)));
-        set_times(&dir, "s", &versions.into()).unwrap();
+        set_times(&dir, "s", "path1", &versions.into()).unwrap();
         // The size of `b.txt` is new, so the resync copied it.
         let expected = text(line(3, old, "a.txt"), line(9, new, "b.txt"));
         assert_eq!(fs::read_to_string(&list).unwrap(), expected);

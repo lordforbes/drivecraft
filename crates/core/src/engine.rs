@@ -12,7 +12,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime};
 
 use anyhow::{Context, Result, anyhow, bail};
 use serde_json::{Value, json};
@@ -527,6 +527,10 @@ fn next_due<'a>(
         })
 }
 
+/// The most that `Engine::correct_upload_times` reads online after one sync.
+/// The engine waits for it. A larger upload comes back once, as before.
+const OWN_TIMES_LIMIT: u64 = 64 * 1024 * 1024;
+
 /// The sync that runs now. It has one or two rclone jobs: an optional
 /// `Phase::Pre`, then `Phase::Main`.
 struct RunningSync {
@@ -566,6 +570,9 @@ struct RunningSync {
     resync_from: HashMap<String, SizeTime>,
     /// The files with an edit here before the job, for `delete_old_versions`.
     edited: Vec<String>,
+    /// The files that the job uploaded to a server that gives them its own
+    /// time (`deskwork::keeps_own_times`), for `correct_upload_times`.
+    own_times: BTreeSet<String>,
 }
 
 impl RunningSync {
@@ -589,6 +596,7 @@ impl RunningSync {
             uploaded: HashMap::new(),
             resync_from: HashMap::new(),
             edited: Vec::new(),
+            own_times: BTreeSet::new(),
         }
     }
 }
@@ -4615,8 +4623,75 @@ impl Engine {
         };
         if !r.list_times.is_empty() {
             let session = session_name(&a.local_dir, &a.remote_fs());
-            crate::listings::set_times(&Settings::bisync_dir(), &session, &r.list_times)?;
+            crate::listings::set_times(&Settings::bisync_dir(), &session, "path1", &r.list_times)?;
             r.list_times.clear();
+        }
+        Ok(())
+    }
+
+    /// After a sync with uploads to a server that gives each file its own time
+    /// (`deskwork::keeps_own_times`): the local file and both lists get that
+    /// time, as after a download. Without it, the file looks changed online at
+    /// the next sync. That sync downloads it again, and when the user edited
+    /// it again in that time, it makes a conflict copy: one for each sync
+    /// while a letter stays open. The time in one list only is not enough:
+    /// bisync stops when its lists are not the same.
+    ///
+    /// Another person can write the file just after the upload, and the lists
+    /// must not hide that version. So the time counts only when the online
+    /// file has the content of this computer. The time is read before the
+    /// content: a version that comes later has a later time, and the next sync
+    /// finds it. An edit here is not hidden either: a file that changed since
+    /// its hash keeps its time, and one more hash finds an edit in the moment
+    /// of the change (`ondemand::set_time`).
+    fn correct_upload_times(&self, a: &Account, uploads: &BTreeSet<String>) -> Result<()> {
+        if uploads.is_empty() || self.locked(a) {
+            return Ok(());
+        }
+        let online = self.stat_online(a, uploads.iter())?;
+        let hash = |fs: Value, path: &str, download: bool| -> Option<String> {
+            let params = json!({
+                "fs": fs, "remote": path, "hashType": "sha256", "download": download,
+            });
+            let v = self.rc.call("operations/hashsumfile", params).ok()?;
+            let hash = v["hash"].as_str().filter(|h| !h.is_empty())?;
+            Some(hash.to_string())
+        };
+        let mut left = OWN_TIMES_LIMIT;
+        let mut versions: HashMap<String, SizeTime> = HashMap::new();
+        for path in uploads {
+            let key = nfc(path);
+            let Some((name, (size, time))) = online.get(&key) else {
+                continue;
+            };
+            let (Some(rest), Ok(time)) = (left.checked_sub(*size), time.parse()) else {
+                continue;
+            };
+            left = rest;
+            let Some(stamp) = ondemand::stamp(&a.local_dir, path) else {
+                continue;
+            };
+            let here = hash(json!(a.local_dir), path, false);
+            if here.is_none() || here != hash(json!(a.remote_fs()), name, true) {
+                continue;
+            }
+            // Another program can have the file open: then it stays as it is.
+            let set = SystemTime::try_from(time)
+                .is_ok_and(|t| ondemand::set_time(&a.local_dir, path, stamp, t).is_ok());
+            if !set {
+                continue;
+            }
+            if hash(json!(a.local_dir), path, false) == here {
+                versions.insert(key, (*size, time));
+            } else if let Some(stamp) = ondemand::stamp(&a.local_dir, path) {
+                let _ = ondemand::set_time(&a.local_dir, path, stamp, SystemTime::now());
+            }
+        }
+        if !versions.is_empty() {
+            let session = session_name(&a.local_dir, &a.remote_fs());
+            for side in ["path1", "path2"] {
+                crate::listings::set_times(&Settings::bisync_dir(), &session, side, &versions)?;
+            }
         }
         Ok(())
     }
@@ -7747,6 +7822,12 @@ impl Engine {
         if let Some(r) = self.runtimes.get_mut(&id) {
             r.lock_released = false;
         }
+        let uploads = self.sync.as_mut().map(|s| std::mem::take(&mut s.own_times));
+        if let Some(a) = self.settings.account(&id).cloned() {
+            // Without the correction, the next sync gets the files back, as
+            // bisync does without DriveCraft: no reason to stop the sync.
+            let _ = self.correct_upload_times(&a, &uploads.unwrap_or_default());
+        }
         self.report_changes();
         let corrected = self.correct_lists(&id);
         if let Some(a) = self.settings.account(&id).cloned() {
@@ -8040,6 +8121,11 @@ impl Engine {
             for c in &live.changes {
                 settings_changed |= account.blocked_files.remove(&c.path);
             }
+        }
+        if crate::deskwork::keeps_own_times(&account.provider) {
+            let uploads = live.changes.iter();
+            let uploads = uploads.filter(|c| c.kind == ChangeKind::Uploaded);
+            sync.own_times.extend(uploads.map(|c| c.path.clone()));
         }
         let mut changes: Vec<FileChange> = live
             .changes
