@@ -105,6 +105,12 @@ pub fn system_folders(provider: &str) -> &'static [&'static str] {
     }
 }
 
+/// True for a path with one of the `system_folders` in it, at any level.
+pub fn in_system_folder(provider: &str, path: &str) -> bool {
+    let system = system_folders(provider);
+    !system.is_empty() && path.split('/').any(|part| system.contains(&part))
+}
+
 /// True when the NAS refused the user name or the password, for example
 /// after a password change: "response error: The attempted logon is
 /// invalid. This is either due to a bad username or authentication
@@ -223,5 +229,9 @@ mod tests {
         assert!(system_folders("synology").contains(&"#recycle"));
         assert!(system_folders("qnap").contains(&"@Recycle"));
         assert!(system_folders("sftp").is_empty());
+        assert!(in_system_folder("synology", "Photos/@eaDir/a.jpg"));
+        assert!(in_system_folder("qnap", "@Recycle"));
+        assert!(!in_system_folder("synology", "Photos/my@eaDir/a.jpg"));
+        assert!(!in_system_folder("sftp", "@eaDir/a.jpg"));
     }
 }

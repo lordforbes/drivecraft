@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Heslo aplikace
+	Cannot connect the account. Check the server address and the port.	Účet nelze připojit. Zkontrolujte adresu serveru a port.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Účet nelze připojit. Zkontrolujte adresu serveru, port a sdílenou složku.
+	Cannot connect the account. Check the server address.	Účet nelze připojit. Zkontrolujte adresu serveru.
+	Cannot restore the old port: {error}	Starý port nelze obnovit: {error}
+	DriveCraft keeps the password on this computer	DriveCraft uchovává heslo v tomto počítači
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchronizuje jen tuto sdílenou složku nebo složku v ní, například {example}. Pokud složka v ní neexistuje, DriveCraft ji vytvoří.
+	Email address	E-mailová adresa
+	New port (only if the server moved)	Nový port (jen pokud se server přesunul)
+	Port (only if it is not the default)	Port (jen pokud není výchozí)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB nemá relaci přihlášení, proto rclone potřebuje heslo při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft a číst jej může jen váš uživatelský účet. DriveCraft nemá žádný server, takže nic neodchází do DriveCraft.
+	Shared folder	Sdílená složka
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Server Deskwork nepřijímá heslo aplikace. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Server Deskwork účtu „{name}“ nepřijímá heslo aplikace. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS nepřijímá heslo. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS účtu „{name}“ nepřijímá heslo. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
+	The address of the Deskwork mail server, for example mail.firm.example.	Adresa poštovního serveru Deskwork, například mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Adresa vašeho serveru SFTP, například sftp.example.com nebo 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Název nebo IP adresa vašeho NAS, například nas.local nebo 192.168.1.20.
+	The port is not valid.	Port není platný.
+	Type a port from 1 to 65535.	Zadejte port od 1 do 65535.
+	Type the user name and the password.	Zadejte uživatelské jméno a heslo.
+	Type your email address and the app password.	Zadejte svou e-mailovou adresu a heslo aplikace.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Použijte uživatele NAS s přístupem ke sdílené složce. SMB musí být zapnuté: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Použijte uživatele NAS s přístupem ke sdílené složce. SMB musí být zapnuté: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Použijte svou pracovní e-mailovou adresu a heslo aplikace ze serveru Deskwork. Tento počítač musí server dosáhnout, například přes VPN firmy.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV nemá přihlašovací relaci, proto rclone potřebuje heslo aplikace při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft a číst ho může jen váš uživatelský účet. Chcete-li ukončit přístup tohoto počítače, odstraňte heslo aplikace na serveru Deskwork.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	žádné spojení s NAS. Zkontrolujte adresu a port a zda je SMB zapnuté v nastavení NAS
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	žádné spojení se serverem. Zkontrolujte adresu serveru a to, že ho tento počítač může dosáhnout (například přes VPN firmy)
+	the NAS did not accept the user name or the password	NAS nepřijal uživatelské jméno nebo heslo
+	the NAS was not found. Check the server address	NAS nebyl nalezen. Zkontrolujte adresu serveru
+	the server did not accept the email address or the app password	server nepřijal e-mailovou adresu nebo heslo aplikace
+	the server was not found. Check the server address	server nebyl nalezen. Zkontrolujte adresu serveru
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	sdílená složka na NAS neexistuje. Zadejte název sdílené složky, například home nebo photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	na této adrese nejsou soubory Deskwork. Zadejte adresu poštovního serveru Deskwork, například mail.firm.example
+	this user has no permission to read the shared folder	tento uživatel nemá oprávnění číst sdílenou složku
+	{provider} does not use a shared folder.	{provider} nepoužívá sdílenou složku.
 @id	language.name	Čeština
 	"{folder}" is now only online.	Složka „{folder}“ je nyní jen online.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	„{name}“ je nová složka v tomto počítači. Nesynchronizuje se, dokud ji nevyberete na stránce Přehled.
@@ -31,12 +68,10 @@
 	Appearance	Vzhled
 	Apple ID	Apple ID
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple zobrazí kód na vašem zařízení (iPhone, iPad nebo Mac). Zadejte kód sem. Pokud žádné zařízení nemáte, zadejte sms a kód dostanete v textové zprávě.
-	Apply	Použít
 	Bucket, and a folder in it if you want	Bucket a případně složka v něm
 	Cancel	Zrušit
 	Cannot change the start at login: {error}	Nelze změnit spouštění po přihlášení: {error}
-	Cannot connect the account. Check the server address and the port.	Účet nelze připojit. Zkontrolujte adresu serveru a port.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Účet nelze připojit. Zkontrolujte adresu serveru, port a sdílenou složku.
+	Cannot open the folder selection: {error}	Nelze otevřít výběr složky: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Účet nelze připojit. Zkontrolujte adresu serveru, region a bucket.
 	Cannot connect the account. The folder on the server is not valid.	Účet nelze připojit. Složka na serveru není platná.
 	Cannot connect the account. The server address is not valid.	Účet nelze připojit. Adresa serveru není platná.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Nelze zkopírovat „{file}“: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Nelze omezit přístup k souboru rclone {file}: {error}
 	Cannot restore the old keys: {error}	Nelze obnovit staré klíče: {error}
-	Cannot restore the old port: {error}	Starý port nelze obnovit: {error}
+	Cannot set the speed limit: {error}	Nelze nastavit omezení rychlosti: {error}
 	Client ID	ID klienta
 	Client secret	Tajný klíč klienta
+	Download limit	Limit stahování
 	DriveCraft keeps the client secret on this computer	DriveCraft uchovává tajný klíč klienta v tomto počítači
 	DriveCraft keeps the key on this computer	DriveCraft uchovává klíč v tomto počítači
 	DriveCraft keeps the keys on this computer	DriveCraft uchovává klíče v tomto počítači
-	DriveCraft keeps the password on this computer	DriveCraft uchovává heslo v tomto počítači
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft se přihlašuje pomocí vaší vlastní aplikace Google. Vytvořte aplikaci jednou v Google Cloud podle těchto kroků. Aplikaci používáte jen vy, proto ji Google nekontroluje.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synchronizuje jen tuto složku. Pokud složka neexistuje, DriveCraft ji vytvoří. Zadejte složku ve své domovské složce, například Documents, nebo úplnou cestu, která začíná znakem /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchronizuje jen tuto sdílenou složku nebo složku v ní, například {example}. Pokud složka v ní neexistuje, DriveCraft ji vytvoří.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synchronizuje souborový systém pixeldrain. Ten potřebuje tarif Prepaid nebo předplatné Pro. Vytvořte klíč API na webu pixeldrain a vložte ho sem.
 	Folder on the server	Složka na serveru
 	How to make a Google app	Jak vytvořit aplikaci Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Vytvořte v Google Cloud nový projekt, například „DriveCraft“.
 	Make an API key	Vytvořit klíč API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Vytvořte klienta OAuth typu „Aplikace pro počítač“. Zkopírujte jeho ID klienta a tajný klíč klienta.
-	New port (only if the server moved)	Nový port (jen pokud se server přesunul)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	žádné spojení s NAS. Zkontrolujte adresu a port a zda je SMB zapnuté v nastavení NAS
+	MB/s	MB/s
 	Open the page	Otevřít stránku
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Vložte je níže a klikněte na Přihlásit se. Google ukáže, že aplikaci neověřil: to je správně, protože jste ji vytvořili vy. Klikněte na „Rozšířená nastavení“ a pak na název své aplikace.
-	Port (only if it is not the default)	Port (jen pokud není výchozí)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Publikujte aplikaci. Pokud ji nepublikujete, Google ukončí přihlášení po 7 dnech.
 	Region (only if your provider needs it)	Region (jen pokud ho poskytovatel vyžaduje)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 nemá relaci přihlášení, proto rclone potřebuje klíče při každé synchronizaci. Zůstávají v souboru rclone aplikace DriveCraft, který může číst jen váš uživatelský účet. DriveCraft nemá žádný server, takže nic neodchází do DriveCraft.
 	Secret access key	Tajný přístupový klíč
 	Select the new project at the top of the page. Then enable the Google Drive API.	Nahoře na stránce vyberte nový projekt. Pak povolte Google Drive API.
-	Shared folder	Sdílená složka
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB nemá relaci přihlášení, proto rclone potřebuje heslo při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft a číst jej může jen váš uživatelský účet. DriveCraft nemá žádný server, takže nic neodchází do DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Spusťte Google Auth Platform. Zadejte název aplikace a svůj e-mail a jako cílovou skupinu vyberte „Externí“.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Adresa vašeho serveru SFTP, například sftp.example.com nebo 192.168.1.20.
+	Sync only this account now	Synchronizovat nyní jen tento účet
+	Syncs only this account. The other accounts sync at the interval in Settings.	Synchronizuje jen tento účet. Ostatní účty se synchronizují v intervalu z Nastavení.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Klíč API nefunguje. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte s novým klíčem.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Klíč API účtu „{name}“ nefunguje. Chcete-li pokračovat v synchronizaci, přihlaste se znovu s novým klíčem.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Přístupový klíč nefunguje. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte s novým klíčem.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Přístupový klíč účtu „{name}“ nefunguje. Chcete-li pokračovat v synchronizaci, přihlaste se znovu s novým klíčem.
 	The client ID or the client secret is not valid.	ID klienta nebo tajný klíč klienta není platný.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Název nebo IP adresa vašeho NAS, například nas.local nebo 192.168.1.20.
-	the NAS did not accept the user name or the password	NAS nepřijal uživatelské jméno nebo heslo
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS nepřijímá heslo. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS účtu „{name}“ nepřijímá heslo. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
-	the NAS was not found. Check the server address	NAS nebyl nalezen. Zkontrolujte adresu serveru
-	The port is not valid.	Port není platný.
+	The highest download speed in MB/s, for all accounts together.	Nejvyšší rychlost stahování v MB/s pro všechny účty dohromady.
+	The highest upload speed in MB/s, for all accounts together.	Nejvyšší rychlost nahrávání v MB/s pro všechny účty dohromady.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Server nepřijímá klíč tohoto počítače. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Server účtu „{name}“ nepřijímá klíč tohoto počítače. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	sdílená složka na NAS neexistuje. Zadejte název sdílené složky, například home nebo photo
+	The sync starts after the sync that runs now.	Synchronizace začne po synchronizaci, která právě probíhá.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Tento klíč API patří uživateli pixeldrain „{user}“, ne „{old}“. Přihlaste se znovu s klíčem uživatele „{old}“. Chcete-li synchronizovat soubory uživatele „{user}“, přidejte nový účet.
-	this user has no permission to read the shared folder	tento uživatel nemá oprávnění číst sdílenou složku
 	This value is not valid.	Tato hodnota není platná.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Chcete-li použít jinou aplikaci Google, zadejte její ID klienta a tajný klíč klienta. Chcete-li ponechat svou aplikaci Google, nechte obě pole prázdná.
 	Type a new API key.	Zadejte nový klíč API.
 	Type a new access key. The server and the bucket stay the same.	Zadejte nový přístupový klíč. Server a bucket zůstanou stejné.
-	Type a port from 1 to 65535.	Zadejte port od 1 do 65535.
 	Type the API key.	Zadejte klíč API.
 	Type the access key ID and the secret access key.	Zadejte ID přístupového klíče a tajný přístupový klíč.
-	Type the user name and the password.	Zadejte uživatelské jméno a heslo.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Použijte uživatele NAS s přístupem ke sdílené složce. SMB musí být zapnuté: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Použijte uživatele NAS s přístupem ke sdílené složce. SMB musí být zapnuté: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Limit nahrávání
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Použijte úložiště, které podporuje protokol S3, například Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner nebo MinIO. Bucket musí existovat: DriveCraft buckety nevytváří.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	jiný program právě mění .ssh/authorized_keys na serveru. Zkuste to znovu později.
 	bucket/folder	bucket/složka
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Pokud ji změníte, příští synchronizace naplní novou složku. Stará složka zůstane beze změny.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Pokud iPhone požádá o přístup k vašim datům na iCloudu na webu, jednou vyberte „Povolit“. Pak počkejte: může to trvat minutu.
 	In its settings, sign out, or unlink this computer.	V nastavení aplikace se odhlaste nebo odpojte tento počítač.
-	Included	Zahrnuto
 	Its first sync starts after you choose the folders for this computer.	První synchronizace začne, až vyberete složky pro tento počítač.
 	kDrive did not give the list of your drives: {error}	kDrive neposkytl seznam vašich disků: {error}
 	Keep the folder on this computer	Ponechat složku v tomto počítači
@@ -235,7 +257,6 @@
 	Nothing yet.	Zatím nic.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Jednou denně se DriveCraft zeptá GitHubu na novou verzi. Neposílá o vás žádná data. Homebrew, Scoop, Flatpak a AUR aktualizují DriveCraft samy.
 	Only on this computer. This folder does not sync.	Jen v tomto počítači. Tato složka se nesynchronizuje.
-	Only online	Jen online
 	Open	Otevřít
 	Open DriveCraft	Otevřít DriveCraft
 	Open DriveCraft folder	Otevřít složku DriveCraft
@@ -287,10 +308,7 @@
 	Sync now	Synchronizovat nyní
 	Sync problem	Problém se synchronizací
 	Sync problem in {name}	Problém se synchronizací v účtu {name}
-	Sync to this computer	Synchronizovat do tohoto počítače
-	Sync {name} to this computer	Synchronizovat {name} do tohoto počítače
 	Sync, appearance, and language, for all accounts.	Synchronizace, vzhled a jazyk pro všechny účty.
-	Synced	Synchronizováno
 	Syncing {name}	Synchronizace účtu {name}
 	Syncing {name} now	Probíhá synchronizace účtu {name}
 	Syncing · {status}	Synchronizace · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	program DriveCraft nemá složku
 	The folder of this account is now {folder}.	Složka tohoto účtu je nyní {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	Složka {folder} chybí. Pokud jste ji přesunuli nebo přejmenovali, vyberte ji znovu v nastavení tohoto účtu. Do té doby ji DriveCraft nesynchronizuje.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} je odkaz. DriveCraft tento účet nesynchronizuje, dokud tam znovu nebude skutečná složka.
 	The installation is not complete. Install DriveCraft again.	Instalace není úplná. Nainstalujte DriveCraft znovu.
 	the kDrive token is not valid	token kDrive není platný
 	The name in DriveCraft. It does not change the folder.	Název v DriveCraftu. Nemění složku.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	přihlášení trvalo příliš dlouho. Zkuste to znovu.
 	The sync failed: {error}	Synchronizace selhala: {error}
 	The sync is complete. Nothing changed.	Synchronizace je dokončena. Nic se nezměnilo.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Pravidla synchronizace se změnila, proto tato synchronizace znovu porovná všechny soubory. Nic nesmaže.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	Synchronizace se zastavila u souborů, které DriveCraft nemůže synchronizovat. DriveCraft ji spustí znovu a tyto soubory přeskočí.
 	The sync stopped: {reason}	Synchronizace se zastavila: {reason}
 	Theme	Motiv
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Používá rclone {version}
 	View all	Zobrazit vše
 	Wait until the app shows that your files are up to date.	Počkejte, až aplikace ukáže, že jsou vaše soubory aktuální.
+	Answer the question about the changed files in Overview, then change the folder.	Nejprve v Přehledu odpovězte na otázku o změněných souborech, pak změňte složku.
 	Wait until the sync is complete, then change the folder.	Počkejte, až synchronizace skončí, a pak změňte složku.
 	Wait until the sync is complete, then sign in again.	Počkejte, až synchronizace skončí, a pak se znovu přihlaste.
 	Wait until the sync of this account is complete, then sign out.	Počkejte, až synchronizace tohoto účtu skončí, a pak se odhlaste.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	Služba {provider} nedovolí aplikaci DriveCraft číst „{folder}“, proto se synchronizace zastaví. Složka v tomto počítači obsahuje soubory. Chcete-li synchronizaci této složky zastavit, přesuňte soubory do jiné složky.
 	{provider} does not report the storage use.	Služba {provider} neposkytuje využití úložiště.
 	{provider} does not use a password.	Služba {provider} nepoužívá heslo.
-	{provider} does not use a shared folder.	{provider} nepoužívá sdílenou složku.
 	{provider} does not use an API key.	Služba {provider} nepoužívá klíč API.
 	{provider} does not use an access key.	Služba {provider} nepoužívá přístupový klíč.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	Služba {provider} ukončila přihlášení účtu „{name}“. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
@@ -404,22 +422,122 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} kB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
-	App password	Heslo aplikace
-	Cannot connect the account. Check the server address.	Účet nelze připojit. Zkontrolujte adresu serveru.
+	"{file}" is now on this computer.	„{file}“ je nyní v tomto počítači.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	„{file}“ je jen online, ale v tomto počítači je soubor se stejným názvem. DriveCraft dá místnímu souboru název konfliktu a synchronizuje ho.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" zůstává jen online. V tomto počítači už je "{other}" a názvy se liší jen velikostí písmen. Chcete-li synchronizovat obě položky, jednu z nich online přejmenujte.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Složku „{folder}“ nelze vypsat online, a proto její zástupné soubory zůstávají beze změny: {error}
+	Cannot open {file}: {error}	Nelze otevřít {file}: {error}
+	Cannot remove the placeholders of {folder}: {error}	Nelze odstranit zástupné soubory složky {folder}: {error}
+	Cannot update the placeholder of {path}: {error}	Nelze aktualizovat zástupný soubor {path}: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft tento zástupný soubor nezná. Příští synchronizace zástupné soubory aktualizuje.
+	cannot read the list of the files that are only online	nelze přečíst seznam souborů, které jsou jen online
+	this file is not in the folder of an account	tento soubor není ve složce žádného účtu
+	this is not a placeholder of DriveCraft	toto není zástupný soubor DriveCraftu
+	On demand	Na vyžádání
+	A parent folder has files on demand, so this folder has them too	Nadřazená složka má soubory na vyžádání, takže je má i tato složka
+	The files show as placeholders. A file downloads when you open its placeholder.	Soubory se zobrazí jako zástupné soubory. Soubor se stáhne, když otevřete jeho zástupný soubor.
+	"{file}" is deleted online too.	„{file}“ je smazán i online.
+	"{file}" is now "{target}" online too.	„{file}“ je nyní i online „{target}“.
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	„{file}“ zůstává v tomto počítači, protože DriveCraft ho nemůže porovnat se souborem online: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Po příští synchronizaci se soubory, které jsou stejné jako online, opět stanou zástupnými soubory.
+	All files of the folder are on this computer.	Všechny soubory složky jsou v tomto počítači.
+	Cannot delete the files online: {error}	Nelze smazat soubory online: {error}
+	Cannot delete {file} online: {error}	Nelze smazat {file} online: {error}
+	Cannot download {file}: {error}	Nelze stáhnout {file}: {error}
+	Cannot free the space of {file}: {error}	Nelze uvolnit místo souboru {file}: {error}
+	Cannot free up space: {error}	Nelze uvolnit místo: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Nelze přesunout {file} do {target} online, protože {target} online existuje.
+	Cannot move {file} to {target} online: {error}	Nelze přesunout {file} do {target} online: {error}
+	Delete online	Smazat online
+	Downloading "{file}"…	Stahování „{file}“…
+	Keep online	Ponechat online
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	Soubory jsou stále online. Chcete je smazat i online? {provider} nemá koš: soubory nelze vrátit.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	Soubory jsou stále online. Chcete je smazat i online? {provider} uchovává smazané soubory v koši několik dní.
+	The files stay online. Their placeholders come back at the next sync.	Soubory zůstávají online. Jejich zástupné soubory se vrátí při příští synchronizaci.
+	The folder is not on this computer.	Složka není v tomto počítači.
+	The placeholders come back at the next sync.	Zástupné soubory se vrátí při příští synchronizaci.
+	the provider gave no modification time	poskytovatel neuvedl čas změny
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	poskytovatel nemá pro tento soubor hash ani čas změny, a proto ho DriveCraft nemůže porovnat
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	Místo {n} souboru je uvolněno. Soubor je nyní jen online.|Místo {n} souborů je uvolněno. Soubory jsou nyní jen online.|Místo {n} souborů je uvolněno. Soubory jsou nyní jen online.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Smazali jste {n} položku. DriveCraft se zeptá, než ji smaže online.|Smazali jste {n} položky. DriveCraft se zeptá, než je smaže online.|Smazali jste {n} položek. DriveCraft se zeptá, než je smaže online.
+@plural	and {n} more|and {n} more	a {n} další|a {n} další|a {n} dalších
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} soubor zůstává v tomto počítači, protože není stejný jako soubor online.|{n} soubory zůstávají v tomto počítači, protože nejsou stejné jako soubory online.|{n} souborů zůstává v tomto počítači, protože nejsou stejné jako soubory online.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{n} položka smazána v {name}|{n} položky smazány v {name}|{n} položek smazáno v {name}
+	A folder in this folder syncs. Set that folder to Off first.	Složka v této složce se synchronizuje. Nejprve ji nastavte na Vypnuto.
+	Frees space at next sync	K uvolnění
+	Off	Vypnuto
+	On	Zapnuto
+	You can select this after the next sync.	Tuto možnost můžete zvolit po příští synchronizaci.
+	{name}: {state}	{name}: {state}
+	Files in the root	Soubory v kořenové složce
+	The files in the root of the account sync to this computer.	Soubory v kořenové složce účtu se synchronizují s tímto počítačem.
+	The file opens when the download is complete.	Soubor se otevře po dokončení stahování.
+	{done} of {total}	{done} z {total}
+@plural	Downloading {n} file|Downloading {n} files	Stahuje se {n} soubor|Stahují se {n} soubory|Stahuje se {n} souborů
+	Freeing up space…	Uvolňuje se místo…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Uvolňuje se místo: {done} z {n} souboru|Uvolňuje se místo: {done} z {n} souborů|Uvolňuje se místo: {done} z {n} souborů
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	„{file}“ zůstává v tomto počítači, protože jeho složka nemá soubory na vyžádání. Nejprve nastavte složku na Na vyžádání.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	„{folder}“ je složka. Chcete-li stáhnout všechny její soubory, nastavte ji v DriveCraft na Zapnuto.
+	Keep only online	Ponechat jen online
+	Keep the files of {name} only online	Ponechat soubory složky {name} jen online
+	A file with the original name is on this computer. Move it, then try again.	Na tomto počítači je soubor s původním názvem. Přesuňte ho a zkuste to znovu.
+	Cannot keep the version of "{file}": {error}	Verzi souboru „{file}“ nelze ponechat: {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft ponechá všechny verze souboru „{file}“.
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft ponechá jednu verzi souboru „{file}“. Ostatní verze jsou v Koši. Příští synchronizace odešle změnu online.
+	This version is not on this computer any more.	Tato verze už na tomto počítači není.
+	Choose the version to keep	Vyberte verzi, kterou chcete ponechat
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Tyto soubory se mezi dvěma synchronizacemi změnily na tomto počítači i v {provider}. DriveCraft přesune ostatní verze do Koše a příští synchronizace je smaže online.
+	Close	Zavřít
+	Keep all	Ponechat vše
+	All versions stay, each with its own name.	Všechny verze zůstanou, každá pod vlastním názvem.
+	From this computer	Z tohoto počítače
+	From {provider}	Z {provider}
+	Version	Verze
+	Changed {time}	Změněno {time}
+	Keep this version	Ponechat tuto verzi
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} konflikt v {name}|{n} konflikty v {name}|{n} konfliktů v {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Tyto soubory se změnily na tomto počítači i online. DriveCraft ponechá všechny verze, dokud jednu nevyberete.
+	Resolve conflicts	Vyřešit konflikty
+	Folder for new accounts	Složka pro nové účty
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Každý nový účet v ní dostane svou složku. Složky stávajících účtů zůstanou tam, kde jsou.
+	Use default	Použít výchozí
+	New accounts get a folder in {folder}.	Nové účty dostanou složku v {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	Složku {folder} synchronizuje účet. Vyberte složku, která není ve složce účtu.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	Složka {folder} neexistuje. Připojte její disk, nebo vyberte jinou složku pro nové účty v Nastavení.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft potřebuje samostatné heslo, ne heslo k vašemu účtu Koofr. Vytvořte ho na webu Koofr a vložte ho sem.
+	Make an app password	Vytvořit heslo aplikace
+	App password (not your account password)	Heslo aplikace (ne heslo k účtu)
+	Type a new app password for {user}.	Zadejte nové heslo aplikace pro {user}.
 	DriveCraft keeps the app password on this computer	DriveCraft uchovává heslo aplikace v tomto počítači
-	Email address	E-mailová adresa
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Server Deskwork nepřijímá heslo aplikace. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Server Deskwork účtu „{name}“ nepřijímá heslo aplikace. Chcete-li pokračovat v synchronizaci, znovu se přihlaste.
-	The address of the Deskwork mail server, for example mail.firm.example.	Adresa poštovního serveru Deskwork, například mail.firm.example.
-	Type your email address and the app password.	Zadejte svou e-mailovou adresu a heslo aplikace.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Použijte svou pracovní e-mailovou adresu a heslo aplikace ze serveru Deskwork. Tento počítač musí server dosáhnout, například přes VPN firmy.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV nemá přihlašovací relaci, proto rclone potřebuje heslo aplikace při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft a číst ho může jen váš uživatelský účet. Chcete-li ukončit přístup tohoto počítače, odstraňte heslo aplikace na serveru Deskwork.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	žádné spojení se serverem. Zkontrolujte adresu serveru a to, že ho tento počítač může dosáhnout (například přes VPN firmy)
-	the server did not accept the email address or the app password	server nepřijal e-mailovou adresu nebo heslo aplikace
-	the server was not found. Check the server address	server nebyl nalezen. Zkontrolujte adresu serveru
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	na této adrese nejsou soubory Deskwork. Zadejte adresu poštovního serveru Deskwork, například mail.firm.example
-	{provider} does not use an app password.	{provider} nepoužívá heslo aplikace.
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} nemá relaci přihlášení, proto rclone potřebuje heslo aplikace při každé synchronizaci. Zůstává v souboru rclone aplikace DriveCraft, který může číst jen váš uživatelský účet. Na webu {provider} ho můžete kdykoli zrušit.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	Heslo aplikace nefunguje. Synchronizace tohoto účtu čeká, dokud se znovu nepřihlásíte s novým heslem aplikace.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	Heslo aplikace účtu „{name}“ nefunguje. Chcete-li pokračovat v synchronizaci, přihlaste se znovu s novým heslem aplikace.
+	{provider} does not use an app password.	Služba {provider} nepoužívá heslo aplikace.
+	Type the email and the app password.	Zadejte e-mail a heslo aplikace.
+	Koofr does not accept this email or app password	Koofr tento e-mail nebo heslo aplikace nepřijímá
+	no connection to Koofr	žádné spojení s Koofr
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr nedovoluje aplikacím stáhnout „{file}“, protože tento typ souboru může být nebezpečný. DriveCraft ho přeskočí. Zůstane v Koofr.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	Soubor „{file}“ není v tomto počítači a v Koofr stejný a Koofr nedovoluje aplikacím ho stáhnout. DriveCraft ho nesynchronizuje. Chcete-li ho synchronizovat, přejmenujte soubor v tomto počítači, nebo ho odstraňte v Koofr.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	Složka „{folder}“ zůstává v tomto počítači, protože soubor „{file}“ se nesynchronizuje a není stejný jako soubor online. Přesuňte tento soubor do jiné složky a potom složku znovu vypněte.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft se z účtu „{name}“ neodhlásil, protože soubor „{file}“ se nesynchronizuje a není stejný jako soubor online. Přesuňte tento soubor do jiné složky a potom se znovu odhlaste.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} soubor zůstává v tomto počítači, protože Koofr nedovoluje aplikacím stáhnout tento typ souboru.|{n} soubory zůstávají v tomto počítači, protože Koofr nedovoluje aplikacím stáhnout tento typ souboru.|{n} souborů zůstává v tomto počítači, protože Koofr nedovoluje aplikacím stáhnout tento typ souboru.
+	Cannot move "{file}" to the Trash: {error}	Soubor „{file}“ nelze přesunout do Koše: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} soubor se změnil ve stejnou dobu. DriveCraft se před synchronizací zeptá.|{n} soubory se změnily ve stejnou dobu. DriveCraft se před synchronizací zeptá.|{n} souborů se změnilo ve stejnou dobu. DriveCraft se před synchronizací zeptá.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} z vašich souborů byl změněn nebo smazán ve stejnou dobu v účtu {name}|{n} z vašich souborů byly změněny nebo smazány ve stejnou dobu v účtu {name}|{n} z vašich souborů bylo změněno nebo smazáno ve stejnou dobu v účtu {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Pokud jste tyto změny provedli vy, synchronizujte je. Pokud ne, mohl vaše soubory poškodit nějaký program: nejprve se na ně podívejte. Nové soubory a všechny ostatní soubory se synchronizují jako obvykle.
+	I made these changes: sync them	Tyto změny jsou moje: synchronizovat
+	About DriveCraft	O aplikaci DriveCraft
+	About	O aplikaci
+	Contributors	Přispěvatelé
+	Licenses	Licence
+	An open source client for your cloud storage, written in Rust.	Klient s otevřeným zdrojovým kódem pro vaše cloudové úložiště, napsaný v jazyce Rust.
+	Website	Web
+	Report a problem	Nahlásit problém
+	Sponsor	Podpořit
+	All contributors on GitHub	Všichni přispěvatelé na GitHubu
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	S {provider} funguje méně bezpečnostních kontrol než s jinými cloudy. Uchovávejte zálohu svých souborů.
 	Share a file with a client	Sdílet soubor s klientem
 	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Vyberte soubor ve složce spisu. Centrum Deskwork se otevře v prohlížeči a vytvoří odkaz.
 	Share a file…	Sdílet soubor…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	S klientem lze sdílet jen soubor ve složce spisu v dokumentech firmy.
+	Cannot open the file selection: {error}	Nelze otevřít výběr souboru: {error}

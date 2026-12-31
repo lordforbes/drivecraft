@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Has Apple notarize a signed DriveCraft.app, staples the ticket to it, and
-# makes its zip again.
+# makes its zip and its disk image again.
 #
-#   scripts/notarize.sh <path/DriveCraft.app> <dist/DriveCraft-....zip>
+#   scripts/notarize.sh <path/DriveCraft.app> <dist/DriveCraft-....zip> <dist/DriveCraft-....dmg>
 #
 # Needs an App Store Connect API key in the environment:
 #   NOTARY_KEY_P8_BASE64   the .p8 key, in base64
@@ -12,6 +12,7 @@ set -euo pipefail
 
 app=$1
 zip=$2
+dmg=$3
 : "${NOTARY_KEY_P8_BASE64:?}" "${NOTARY_KEY_ID:?}" "${NOTARY_ISSUER_ID:?}"
 
 work=$(mktemp -d)
@@ -44,3 +45,4 @@ spctl --assess --type execute --verbose=4 "$app"
 rm -f "$zip"
 ditto -c -k --norsrc --noextattr --keepParent "$app" "$zip"
 echo "$zip"
+"$(dirname "$0")/macos-dmg.sh" "$app" "$dmg"

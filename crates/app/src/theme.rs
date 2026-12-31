@@ -33,6 +33,10 @@ pub struct Tokens {
     pub accent_soft: Color32,
     pub accent_border: Color32,
     pub accent_text: Color32,
+    /// The "Craft" part of the app name, as in the other Craft apps: the
+    /// lilac of the app icon (`#9D90FA`) in dark mode, a darker lilac in
+    /// light mode, because the icon lilac is too light to read there.
+    pub craft: Color32,
     pub separator: Color32,
     pub shadow: Color32,
     pub primary_bg: Color32,
@@ -67,6 +71,7 @@ pub const DARK: Tokens = Tokens {
     accent_soft: Color32::from_rgba_premultiplied(25, 22, 44, 46),
     accent_border: Color32::from_rgba_premultiplied(69, 64, 110, 110),
     accent_text: Color32::from_rgb(214, 208, 255),
+    craft: Color32::from_rgb(157, 144, 250),
     separator: Color32::from_rgb(38, 38, 42),
     shadow: Color32::from_black_alpha(140),
     primary_bg: Color32::from_rgb(246, 246, 248),
@@ -97,6 +102,7 @@ pub const LIGHT: Tokens = Tokens {
     accent_soft: Color32::from_rgba_premultiplied(15, 13, 33, 36),
     accent_border: Color32::from_rgba_premultiplied(51, 43, 109, 120),
     accent_text: Color32::from_rgb(80, 64, 200),
+    craft: Color32::from_rgb(108, 92, 231),
     separator: Color32::from_rgb(226, 226, 232),
     shadow: Color32::from_black_alpha(50),
     primary_bg: Color32::from_rgb(20, 20, 24),
@@ -122,6 +128,10 @@ impl Tokens {
 const INTER_REGULAR: &[u8] = include_bytes!("../assets/fonts/Inter-Regular.ttf");
 const INTER_MEDIUM: &[u8] = include_bytes!("../assets/fonts/Inter-Medium.ttf");
 const INTER_SEMIBOLD: &[u8] = include_bytes!("../assets/fonts/Inter-SemiBold.ttf");
+// Arabic letters: Inter has none, so they come from the next font of the chain.
+const ARABIC_REGULAR: &[u8] = include_bytes!("../assets/fonts/NotoSansArabic-Regular.ttf");
+const ARABIC_MEDIUM: &[u8] = include_bytes!("../assets/fonts/NotoSansArabic-Medium.ttf");
+const ARABIC_SEMIBOLD: &[u8] = include_bytes!("../assets/fonts/NotoSansArabic-SemiBold.ttf");
 const LUCIDE: &[u8] = include_bytes!("../assets/icons/lucide.ttf");
 
 pub fn medium(size: f32) -> FontId {
@@ -154,6 +164,9 @@ fn install_fonts(ctx: &egui::Context) {
         ("Inter", INTER_REGULAR),
         ("Inter-Medium", INTER_MEDIUM),
         ("Inter-SemiBold", INTER_SEMIBOLD),
+        ("Arabic", ARABIC_REGULAR),
+        ("Arabic-Medium", ARABIC_MEDIUM),
+        ("Arabic-SemiBold", ARABIC_SEMIBOLD),
         ("lucide", LUCIDE),
     ] {
         fonts
@@ -162,10 +175,14 @@ fn install_fonts(ctx: &egui::Context) {
     }
     let proportional = fonts.families.entry(FontFamily::Proportional).or_default();
     proportional.insert(0, "Inter".into());
-    proportional.insert(1, "lucide".into());
+    proportional.insert(1, "Arabic".into());
+    proportional.insert(2, "lucide".into());
     let fallback = proportional.clone();
-    for (family, first) in [("medium", "Inter-Medium"), ("semibold", "Inter-SemiBold")] {
-        let mut chain = vec![first.to_string()];
+    for (family, first, arabic) in [
+        ("medium", "Inter-Medium", "Arabic-Medium"),
+        ("semibold", "Inter-SemiBold", "Arabic-SemiBold"),
+    ] {
+        let mut chain = vec![first.to_string(), arabic.to_string()];
         chain.extend(fallback.iter().cloned());
         fonts
             .families

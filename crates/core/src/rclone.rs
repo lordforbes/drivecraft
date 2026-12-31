@@ -74,6 +74,17 @@ pub fn command(binary: &Path) -> Command {
     c
 }
 
+/// The TLS settings of each HTTP client that connects to a server on the
+/// internet: the certificates of the system, as rclone (Go) and the browser
+/// use them. A certificate authority that the user installed (a Nextcloud
+/// server with its own certificate) then works for the sign-in too. The
+/// default of ureq is a fixed copy of the Mozilla list (issue #34).
+pub fn tls() -> ureq::tls::TlsConfig {
+    ureq::tls::TlsConfig::builder()
+        .root_certs(ureq::tls::RootCerts::PlatformVerifier)
+        .build()
+}
+
 /// An HTTP client for the API of a provider (OneDrive, kDrive), with the
 /// proxy of rclone (`command`): the proxy variables, else the proxy server
 /// of Windows. The bypass list of Windows is not used: the API addresses
@@ -82,7 +93,8 @@ pub fn http_agent(timeout: std::time::Duration) -> ureq::Agent {
     #[allow(unused_mut)]
     let mut config = ureq::Agent::config_builder()
         .http_status_as_error(false)
-        .timeout_global(Some(timeout));
+        .timeout_global(Some(timeout))
+        .tls_config(tls());
     #[cfg(windows)]
     if !env_proxy()
         && let Some((proxy, _)) = windows_proxy()
@@ -169,6 +181,9 @@ struct Client {
     agent: ureq::Agent,
 }
 
+/// The largest answer of rclone. It runs on this computer.
+const MAX_ANSWER: u64 = 1 << 30;
+
 impl Client {
     fn new(port: u16, pass: &str, timeout: Duration) -> Client {
         let token = base64::engine::general_purpose::STANDARD.encode(format!("{USER}:{pass}"));
@@ -191,15 +206,20 @@ impl Client {
             .send_json(&params)
             .with_context(|| tf("{method}: no connection to rclone", &[("method", method)]))?;
         let status = resp.status().as_u16();
-        let body: Value = resp.body_mut().read_json().unwrap_or(Value::Null);
+        // Without a limit, ureq stops at 10 MB: a list of about 40,000 files.
+        let body = resp.body_mut().with_config().limit(MAX_ANSWER);
+        let body = body.read_json::<Value>();
         if status != 200 {
+            let body = body.unwrap_or_default();
             let msg = body
                 .get("error")
                 .and_then(Value::as_str)
                 .unwrap_or("unknown error");
             bail!("{method}: {msg}");
         }
-        Ok(body)
+        // Never an empty answer in place of an error: a list without files can
+        // mean that all files are deleted.
+        body.with_context(|| tf("{method}: no connection to rclone", &[("method", method)]))
     }
 }
 
@@ -237,8 +257,30 @@ impl Rclone {
         cache_dir: &Path,
         log_file: &Path,
         session_file: &Path,
-        env: &[(&str, &str)],
+        env: &[(&str, String)],
     ) -> Result<Self> {
+        // Another program can take the free port before rclone does. Then
+        // rclone stops at once, and another port works.
+        for _ in 0..2 {
+            if let Ok(rc) = Self::try_start(binary, config, cache_dir, log_file, session_file, env)?
+            {
+                return Ok(rc);
+            }
+        }
+        Self::try_start(binary, config, cache_dir, log_file, session_file, env)?
+            .map_err(|stopped| anyhow::anyhow!(stopped))
+    }
+
+    /// One try of `start`. The inner error is the message of an rclone that
+    /// stopped at once.
+    fn try_start(
+        binary: &Path,
+        config: &Path,
+        cache_dir: &Path,
+        log_file: &Path,
+        session_file: &Path,
+        env: &[(&str, String)],
+    ) -> Result<Result<Self, String>> {
         stop_previous(session_file);
 
         let port = TcpListener::bind("127.0.0.1:0")?.local_addr()?.port();
@@ -255,7 +297,7 @@ impl Rclone {
             .arg("--log-level=INFO")
             .env("RCLONE_RC_USER", USER)
             .env("RCLONE_RC_PASS", &pass)
-            .envs(env.iter().copied())
+            .envs(env.iter().map(|(name, value)| (name, value)))
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())
@@ -276,13 +318,13 @@ impl Rclone {
         let deadline = Instant::now() + Duration::from_secs(15);
         loop {
             if let Some(status) = rc.child.try_wait()? {
-                bail!(tf(
+                return Ok(Err(tf(
                     "rclone stopped at start ({status}). See {file}",
                     &[
                         ("status", &status.to_string()),
-                        ("file", &log_file.display().to_string())
-                    ]
-                ));
+                        ("file", &log_file.display().to_string()),
+                    ],
+                )));
             }
             if rc.call("rc/noop", json!({})).is_ok() {
                 break;
@@ -296,7 +338,7 @@ impl Rclone {
             sleep(Duration::from_millis(100));
         }
         write_private(session_file, &serde_json::to_vec(&Session { port, pass })?)?;
-        Ok(rc)
+        Ok(Ok(rc))
     }
 
     /// Sends one request to the rclone API and returns the JSON response.
@@ -368,6 +410,13 @@ fn stop_previous(session_file: &Path) {
         if client.call("rc/noop", json!({})).is_ok() {
             let _ = client.call("mount/unmountall", json!({}));
             let _ = client.call("core/quit", json!({}));
+            // rclone answers, and stops 1.5 seconds later. Until then, its
+            // copies go on, and they use the same temporary files as the
+            // copies of the new rclone: the two would write to one file.
+            let deadline = Instant::now() + Duration::from_secs(10);
+            while client.call("rc/noop", json!({})).is_ok() && Instant::now() < deadline {
+                sleep(Duration::from_millis(100));
+            }
         }
     }
     let _ = fs::remove_file(session_file);

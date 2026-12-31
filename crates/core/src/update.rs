@@ -4,8 +4,8 @@
 //! fballiano/drivecraft has no Synology and QNAP NAS support.
 //!
 //! Only installs that no package manager updates check: a zip, an
-//! installer, or a Linux tar.gz or AppImage from the GitHub release page (and winget,
-//! which uses the same installer). Homebrew, Scoop, Flatpak, and the AUR
+//! installer, or a Linux .deb, .rpm, tar.gz, or AppImage from the GitHub
+//! release page (and winget, which uses the same installer). Homebrew, Scoop, Flatpak, and the AUR
 //! update DriveCraft themselves.
 //!
 //! The check asks the GitHub API for the latest release, at most once a
@@ -53,7 +53,8 @@ fn managed(exe: &Path, flatpak: bool) -> bool {
     }
     let path = exe.to_string_lossy().replace('\\', "/").to_lowercase();
     // Scoop: ~/scoop/apps/drivecraft/<version>/DriveCraft.exe.
-    // AUR: /usr/lib/drivecraft/drivecraft.
+    // AUR: /usr/lib/drivecraft/drivecraft. The .deb and .rpm packages use
+    // /opt/drivecraft: no package repository has them, so they must check.
     if path.contains("/scoop/apps/drivecraft/") || path.starts_with("/usr/lib/drivecraft/") {
         return true;
     }
@@ -70,6 +71,7 @@ pub fn check() -> Result<Option<Update>> {
     let agent: ureq::Agent = ureq::Agent::config_builder()
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(30)))
+        .tls_config(crate::rclone::tls())
         .build()
         .into();
     let mut resp = agent
@@ -136,6 +138,10 @@ mod tests {
             false
         ));
         assert!(managed(Path::new("/usr/lib/drivecraft/drivecraft"), false));
+        assert!(
+            !managed(Path::new("/opt/drivecraft/drivecraft"), false),
+            "the .deb and .rpm packages"
+        );
         assert!(!managed(
             Path::new(r"C:\Users\me\AppData\Local\Programs\DriveCraft\DriveCraft.exe"),
             false

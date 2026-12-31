@@ -1,0 +1,10 @@
+# Windows: link the C runtime statically. Without it, DriveCraft.exe needs
+# VCRUNTIME140.dll, and it does not start on a computer without the Visual C++
+# Redistributable. Microsoft documents static linking as a way to deploy the
+# runtime. aws-lc-sys reads this setting and builds its C code with the same
+# runtime; a C library with the other runtime fails the link (LNK2038).
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Password per le app
+	Cannot connect the account. Check the server address and the port.	Impossibile collegare l'account. Controlla l'indirizzo del server e la porta.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Impossibile collegare l'account. Controlla l'indirizzo del server, la porta e la cartella condivisa.
+	Cannot connect the account. Check the server address.	Impossibile collegare l'account. Controlla l'indirizzo del server.
+	Cannot restore the old port: {error}	Impossibile ripristinare la porta precedente: {error}
+	DriveCraft keeps the password on this computer	DriveCraft conserva la password su questo computer
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft sincronizza solo questa cartella condivisa, o una cartella al suo interno, per esempio {example}. Se la cartella al suo interno non esiste, DriveCraft la crea.
+	Email address	Indirizzo email
+	New port (only if the server moved)	Nuova porta (solo se il server si è spostato)
+	Port (only if it is not the default)	Porta (solo se non è quella predefinita)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB non ha una sessione di accesso, quindi rclone ha bisogno della password a ogni sincronizzazione. Resta nel file rclone di DriveCraft, e solo il tuo account utente può leggerlo. DriveCraft non ha un server, quindi niente va a DriveCraft.
+	Shared folder	Cartella condivisa
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Il server Deskwork non accetta la password per le app. La sincronizzazione di questo account attende finché non accedi di nuovo.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Il server Deskwork di "{name}" non accetta la password per le app. Accedi di nuovo per continuare la sincronizzazione.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	Il NAS non accetta la password. La sincronizzazione di questo account attende finché non accedi di nuovo.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	Il NAS di "{name}" non accetta la password. Accedi di nuovo per continuare la sincronizzazione.
+	The address of the Deskwork mail server, for example mail.firm.example.	L'indirizzo del server di posta Deskwork, per esempio mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	L'indirizzo del tuo server SFTP, per esempio sftp.example.com o 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Il nome o l'indirizzo IP del tuo NAS, per esempio nas.local o 192.168.1.20.
+	The port is not valid.	La porta non è valida.
+	Type a port from 1 to 65535.	Inserisci una porta da 1 a 65535.
+	Type the user name and the password.	Inserisci il nome utente e la password.
+	Type your email address and the app password.	Digita il tuo indirizzo email e la password per le app.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Usa un utente del NAS con accesso alla cartella condivisa. SMB deve essere attivo: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Usa un utente del NAS con accesso alla cartella condivisa. SMB deve essere attivo: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Usa il tuo indirizzo email di lavoro e una password per le app del server Deskwork. Questo computer deve raggiungere il server, per esempio tramite la VPN dello studio.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV non ha una sessione di accesso, quindi rclone ha bisogno della password per le app a ogni sincronizzazione. Resta nel file rclone di DriveCraft e solo il tuo account utente può leggerla. Per togliere l'accesso a questo computer, elimina la password per le app sul server Deskwork.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	nessuna connessione al NAS. Controlla l'indirizzo e la porta, e che SMB sia attivo nelle impostazioni del NAS
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	nessuna connessione al server. Controlla l'indirizzo del server e che questo computer possa raggiungerlo (per esempio tramite la VPN dello studio)
+	the NAS did not accept the user name or the password	il NAS non ha accettato il nome utente o la password
+	the NAS was not found. Check the server address	NAS non trovato. Controlla l'indirizzo del server
+	the server did not accept the email address or the app password	il server non ha accettato l'indirizzo email o la password per le app
+	the server was not found. Check the server address	server non trovato. Controlla l'indirizzo del server
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	la cartella condivisa non esiste sul NAS. Inserisci il nome di una cartella condivisa, per esempio home o photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	questo indirizzo non ha file Deskwork. Digita l'indirizzo del server di posta Deskwork, per esempio mail.firm.example
+	this user has no permission to read the shared folder	questo utente non ha il permesso di leggere la cartella condivisa
+	{provider} does not use a shared folder.	{provider} non usa una cartella condivisa.
 @id	language.name	Italiano
 	"{folder}" is now only online.	"{folder}" ora è solo online.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	"{name}" è una nuova cartella su questo computer. Non si sincronizza finché non la selezioni in Panoramica.
@@ -31,12 +68,10 @@
 	Appearance	Aspetto
 	Apple ID	ID Apple
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple mostra un codice su iPhone, iPad o Mac. Inserisci qui il codice. Se non hai un dispositivo, scrivi sms per ricevere il codice con un SMS.
-	Apply	Applica
 	Bucket, and a folder in it if you want	Bucket, e una cartella al suo interno se vuoi
 	Cancel	Annulla
 	Cannot change the start at login: {error}	Impossibile modificare l'avvio all'accesso: {error}
-	Cannot connect the account. Check the server address and the port.	Impossibile collegare l'account. Controlla l'indirizzo del server e la porta.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Impossibile collegare l'account. Controlla l'indirizzo del server, la porta e la cartella condivisa.
+	Cannot open the folder selection: {error}	Impossibile aprire la scelta della cartella: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Impossibile connettere l'account. Controlla l'indirizzo del server, la regione e il bucket.
 	Cannot connect the account. The folder on the server is not valid.	Impossibile collegare l'account. La cartella sul server non è valida.
 	Cannot connect the account. The server address is not valid.	Impossibile collegare l'account. L'indirizzo del server non è valido.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Impossibile copiare "{file}": {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Impossibile limitare l'accesso al file di rclone {file}: {error}
 	Cannot restore the old keys: {error}	Impossibile ripristinare le vecchie chiavi: {error}
-	Cannot restore the old port: {error}	Impossibile ripristinare la porta precedente: {error}
+	Cannot set the speed limit: {error}	Impossibile impostare il limite di velocità: {error}
 	Client ID	ID client
 	Client secret	Client secret
+	Download limit	Limite di download
 	DriveCraft keeps the client secret on this computer	DriveCraft conserva il client secret su questo computer
 	DriveCraft keeps the key on this computer	DriveCraft conserva la chiave su questo computer
 	DriveCraft keeps the keys on this computer	DriveCraft conserva le chiavi su questo computer
-	DriveCraft keeps the password on this computer	DriveCraft conserva la password su questo computer
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft accede con una tua app Google. Crea l'app una volta in Google Cloud, con questi passaggi. Solo tu usi l'app, quindi Google non la esamina.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft sincronizza solo questa cartella. Se la cartella non esiste, DriveCraft la crea. Scrivi una cartella nella tua cartella home, per esempio Documents, o un percorso completo che inizia con /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft sincronizza solo questa cartella condivisa, o una cartella al suo interno, per esempio {example}. Se la cartella al suo interno non esiste, DriveCraft la crea.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft sincronizza il filesystem di pixeldrain. Richiede il piano Prepaid o un abbonamento Pro. Crea una chiave API sul sito web di pixeldrain, poi incollala qui.
 	Folder on the server	Cartella sul server
 	How to make a Google app	Come creare un'app Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Crea un nuovo progetto in Google Cloud, per esempio «DriveCraft».
 	Make an API key	Crea una chiave API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Crea un client OAuth di tipo «App desktop». Copia il suo ID client e il suo client secret.
-	New port (only if the server moved)	Nuova porta (solo se il server si è spostato)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	nessuna connessione al NAS. Controlla l'indirizzo e la porta, e che SMB sia attivo nelle impostazioni del NAS
+	MB/s	MB/s
 	Open the page	Apri la pagina
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Incollali qui sotto, e fai clic su Accedi. Google mostra che non ha verificato l'app: è corretto, perché l'hai creata tu. Fai clic su «Avanzate», poi sul nome della tua app.
-	Port (only if it is not the default)	Porta (solo se non è quella predefinita)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Pubblica l'app. Se non la pubblichi, Google termina l'accesso dopo 7 giorni.
 	Region (only if your provider needs it)	Regione (solo se il tuo fornitore la richiede)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 non ha una sessione di accesso, quindi rclone ha bisogno delle chiavi a ogni sincronizzazione. Restano nel file di rclone di DriveCraft, che solo il tuo account utente può leggere. DriveCraft non ha un server, quindi nulla va a DriveCraft.
 	Secret access key	Chiave di accesso segreta
 	Select the new project at the top of the page. Then enable the Google Drive API.	Seleziona il nuovo progetto in alto nella pagina. Poi abilita la Google Drive API.
-	Shared folder	Cartella condivisa
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB non ha una sessione di accesso, quindi rclone ha bisogno della password a ogni sincronizzazione. Resta nel file rclone di DriveCraft, e solo il tuo account utente può leggerlo. DriveCraft non ha un server, quindi niente va a DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Avvia Google Auth Platform. Inserisci un nome per l'app e la tua email, e seleziona «Esterno» come pubblico.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	L'indirizzo del tuo server SFTP, per esempio sftp.example.com o 192.168.1.20.
+	Sync only this account now	Sincronizza ora solo questo account
+	Syncs only this account. The other accounts sync at the interval in Settings.	Sincronizza solo questo account. Gli altri account si sincronizzano con l'intervallo delle Impostazioni.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	La chiave API non funziona. La sincronizzazione di questo account attende finché non accedi di nuovo con una nuova chiave.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	La chiave API di "{name}" non funziona. Accedi di nuovo con una nuova chiave per continuare la sincronizzazione.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	La chiave di accesso non funziona. La sincronizzazione di questo account attende finché non accedi di nuovo con una nuova chiave.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	La chiave di accesso di "{name}" non funziona. Accedi di nuovo con una nuova chiave per continuare la sincronizzazione.
 	The client ID or the client secret is not valid.	L'ID client o il client secret non è valido.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Il nome o l'indirizzo IP del tuo NAS, per esempio nas.local o 192.168.1.20.
-	the NAS did not accept the user name or the password	il NAS non ha accettato il nome utente o la password
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	Il NAS non accetta la password. La sincronizzazione di questo account attende finché non accedi di nuovo.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	Il NAS di "{name}" non accetta la password. Accedi di nuovo per continuare la sincronizzazione.
-	the NAS was not found. Check the server address	NAS non trovato. Controlla l'indirizzo del server
-	The port is not valid.	La porta non è valida.
+	The highest download speed in MB/s, for all accounts together.	La velocità massima di download, in MB/s, per tutti gli account insieme.
+	The highest upload speed in MB/s, for all accounts together.	La velocità massima di caricamento, in MB/s, per tutti gli account insieme.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Il server non accetta la chiave di questo computer. La sincronizzazione di questo account attende finché non accedi di nuovo.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Il server di "{name}" non accetta la chiave di questo computer. Accedi di nuovo per continuare la sincronizzazione.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	la cartella condivisa non esiste sul NAS. Inserisci il nome di una cartella condivisa, per esempio home o photo
+	The sync starts after the sync that runs now.	La sincronizzazione inizia dopo quella in corso.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Questa chiave API è dell'utente pixeldrain "{user}", non di "{old}". Accedi di nuovo con una chiave di "{old}". Per sincronizzare i file di "{user}", aggiungi un nuovo account.
-	this user has no permission to read the shared folder	questo utente non ha il permesso di leggere la cartella condivisa
 	This value is not valid.	Questo valore non è valido.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Per usare un'altra app Google, inserisci il suo ID client e il suo client secret. Per tenere la tua app Google, lascia vuoti entrambi i campi.
 	Type a new API key.	Inserisci una nuova chiave API.
 	Type a new access key. The server and the bucket stay the same.	Inserisci una nuova chiave di accesso. Il server e il bucket restano gli stessi.
-	Type a port from 1 to 65535.	Inserisci una porta da 1 a 65535.
 	Type the API key.	Inserisci la chiave API.
 	Type the access key ID and the secret access key.	Inserisci l'ID chiave di accesso e la chiave di accesso segreta.
-	Type the user name and the password.	Inserisci il nome utente e la password.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Usa un utente del NAS con accesso alla cartella condivisa. SMB deve essere attivo: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Usa un utente del NAS con accesso alla cartella condivisa. SMB deve essere attivo: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Limite di caricamento
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Usa uno spazio di archiviazione compatibile con il protocollo S3, per esempio Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner o MinIO. Il bucket deve esistere: DriveCraft non crea bucket.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	un altro programma sta modificando .ssh/authorized_keys sul server. Riprova più tardi.
 	bucket/folder	bucket/cartella
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Se la cambi, la prossima sincronizzazione riempie la nuova cartella. La vecchia cartella resta com'è.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Se iPhone chiede l'accesso ai tuoi dati di iCloud sul web, tocca "Consenti" una volta. Poi attendi: Apple può impiegare un minuto.
 	In its settings, sign out, or unlink this computer.	Nelle sue impostazioni, esci dall'account o scollega questo computer.
-	Included	Inclusa
 	Its first sync starts after you choose the folders for this computer.	La sua prima sincronizzazione inizia dopo che hai scelto le cartelle per questo computer.
 	kDrive did not give the list of your drives: {error}	kDrive non ha fornito l'elenco dei tuoi drive: {error}
 	Keep the folder on this computer	Mantieni la cartella su questo computer
@@ -235,7 +257,6 @@
 	Nothing yet.	Ancora niente.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Una volta al giorno, DriveCraft chiede a GitHub se c'è una nuova versione. Non invia nessun dato su di te. Homebrew, Scoop, Flatpak e AUR aggiornano DriveCraft da soli.
 	Only on this computer. This folder does not sync.	Solo su questo computer. Questa cartella non si sincronizza.
-	Only online	Solo online
 	Open	Apri
 	Open DriveCraft	Apri DriveCraft
 	Open DriveCraft folder	Apri la cartella DriveCraft
@@ -287,10 +308,7 @@
 	Sync now	Sincronizza ora
 	Sync problem	Problema di sincronizzazione
 	Sync problem in {name}	Problema di sincronizzazione in {name}
-	Sync to this computer	Sincronizza su questo computer
-	Sync {name} to this computer	Sincronizza {name} su questo computer
 	Sync, appearance, and language, for all accounts.	Sincronizzazione, aspetto e lingua, per tutti gli account.
-	Synced	Sincronizzata
 	Syncing {name}	Sincronizzazione di {name}
 	Syncing {name} now	Sincronizzazione di {name} in corso
 	Syncing · {status}	Sincronizzazione · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	il programma di DriveCraft non ha una cartella
 	The folder of this account is now {folder}.	Ora la cartella di questo account è {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	Manca la cartella {folder}. Se l'hai spostata o rinominata, selezionala di nuovo nelle impostazioni di questo account. Fino ad allora DriveCraft non la sincronizza.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} è un collegamento. DriveCraft non sincronizza questo account finché non c'è di nuovo una cartella reale.
 	The installation is not complete. Install DriveCraft again.	L'installazione non è completa. Installa di nuovo DriveCraft.
 	the kDrive token is not valid	il token di kDrive non è valido
 	The name in DriveCraft. It does not change the folder.	Il nome in DriveCraft. Non cambia la cartella.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	l'accesso ha richiesto troppo tempo. Riprova.
 	The sync failed: {error}	La sincronizzazione non è riuscita: {error}
 	The sync is complete. Nothing changed.	La sincronizzazione è completa. Non è cambiato niente.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Le regole di sincronizzazione sono cambiate, quindi questa sincronizzazione confronta di nuovo tutti i file. Non elimina nulla.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	La sincronizzazione si è fermata su file che DriveCraft non può sincronizzare. DriveCraft la riavvia e salta questi file.
 	The sync stopped: {reason}	La sincronizzazione si è fermata: {reason}
 	Theme	Tema
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Usa rclone {version}
 	View all	Vedi tutto
 	Wait until the app shows that your files are up to date.	Attendi che l'app mostri che i tuoi file sono aggiornati.
+	Answer the question about the changed files in Overview, then change the folder.	Rispondi prima alla domanda sui file modificati in Panoramica, poi cambia la cartella.
 	Wait until the sync is complete, then change the folder.	Attendi che la sincronizzazione sia completa, poi cambia la cartella.
 	Wait until the sync is complete, then sign in again.	Attendi che la sincronizzazione sia completa, poi accedi di nuovo.
 	Wait until the sync of this account is complete, then sign out.	Attendi che la sincronizzazione di questo account sia completa, poi esci.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} non permette a DriveCraft di leggere "{folder}", quindi la sincronizzazione si ferma. La cartella su questo computer contiene file. Per interrompere la sincronizzazione di questa cartella, sposta i file in un'altra cartella.
 	{provider} does not report the storage use.	{provider} non indica lo spazio usato.
 	{provider} does not use a password.	{provider} non usa una password.
-	{provider} does not use a shared folder.	{provider} non usa una cartella condivisa.
 	{provider} does not use an API key.	{provider} non usa una chiave API.
 	{provider} does not use an access key.	{provider} non usa una chiave di accesso.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} ha chiuso l'accesso di "{name}". Accedi di nuovo per continuare la sincronizzazione.
@@ -404,22 +422,122 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
-	App password	Password per le app
-	Cannot connect the account. Check the server address.	Impossibile collegare l'account. Controlla l'indirizzo del server.
-	DriveCraft keeps the app password on this computer	DriveCraft conserva la password per le app su questo computer
-	Email address	Indirizzo email
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Il server Deskwork non accetta la password per le app. La sincronizzazione di questo account attende finché non accedi di nuovo.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Il server Deskwork di "{name}" non accetta la password per le app. Accedi di nuovo per continuare la sincronizzazione.
-	The address of the Deskwork mail server, for example mail.firm.example.	L'indirizzo del server di posta Deskwork, per esempio mail.firm.example.
-	Type your email address and the app password.	Digita il tuo indirizzo email e la password per le app.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Usa il tuo indirizzo email di lavoro e una password per le app del server Deskwork. Questo computer deve raggiungere il server, per esempio tramite la VPN dello studio.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV non ha una sessione di accesso, quindi rclone ha bisogno della password per le app a ogni sincronizzazione. Resta nel file rclone di DriveCraft e solo il tuo account utente può leggerla. Per togliere l'accesso a questo computer, elimina la password per le app sul server Deskwork.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	nessuna connessione al server. Controlla l'indirizzo del server e che questo computer possa raggiungerlo (per esempio tramite la VPN dello studio)
-	the server did not accept the email address or the app password	il server non ha accettato l'indirizzo email o la password per le app
-	the server was not found. Check the server address	server non trovato. Controlla l'indirizzo del server
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	questo indirizzo non ha file Deskwork. Digita l'indirizzo del server di posta Deskwork, per esempio mail.firm.example
-	{provider} does not use an app password.	{provider} non usa una password per le app.
+	"{file}" is now on this computer.	"{file}" ora è su questo computer.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	"{file}" è solo online, ma su questo computer c’è un file con questo nome. DriveCraft dà al file locale un nome di conflitto e lo sincronizza.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" resta solo online. Questo computer ha già "{other}" e i due nomi si distinguono solo per le maiuscole e le minuscole. Per sincronizzarli entrambi, rinomina uno dei due online.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Impossibile elencare "{folder}" online, quindi i suoi segnaposto restano invariati: {error}
+	Cannot open {file}: {error}	Impossibile aprire {file}: {error}
+	Cannot remove the placeholders of {folder}: {error}	Impossibile rimuovere i segnaposto di {folder}: {error}
+	Cannot update the placeholder of {path}: {error}	Impossibile aggiornare il segnaposto di {path}: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft non conosce questo segnaposto. La prossima sincronizzazione aggiorna i segnaposto.
+	cannot read the list of the files that are only online	impossibile leggere l’elenco dei file che sono solo online
+	this file is not in the folder of an account	questo file non è nella cartella di un account
+	this is not a placeholder of DriveCraft	questo non è un segnaposto di DriveCraft
+	On demand	Su richiesta
+	A parent folder has files on demand, so this folder has them too	Una cartella superiore ha i file su richiesta, quindi anche questa cartella
+	The files show as placeholders. A file downloads when you open its placeholder.	I file appaiono come segnaposto. Un file si scarica quando apri il suo segnaposto.
+	"{file}" is deleted online too.	"{file}" è eliminato anche online.
+	"{file}" is now "{target}" online too.	"{file}" ora è "{target}" anche online.
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	"{file}" resta su questo computer, perché DriveCraft non può confrontarlo con il file online: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Dopo la prossima sincronizzazione, i file uguali a quelli online tornano segnaposto.
+	All files of the folder are on this computer.	Tutti i file della cartella sono su questo computer.
+	Cannot delete the files online: {error}	Impossibile eliminare i file online: {error}
+	Cannot delete {file} online: {error}	Impossibile eliminare {file} online: {error}
+	Cannot download {file}: {error}	Impossibile scaricare {file}: {error}
+	Cannot free the space of {file}: {error}	Impossibile liberare lo spazio di {file}: {error}
+	Cannot free up space: {error}	Impossibile liberare spazio: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Impossibile spostare {file} in {target} online, perché {target} esiste online.
+	Cannot move {file} to {target} online: {error}	Impossibile spostare {file} in {target} online: {error}
+	Delete online	Elimina online
+	Downloading "{file}"…	Download di "{file}"…
+	Keep online	Mantieni online
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	I file sono ancora online. Vuoi eliminarli anche online? {provider} non ha un cestino: non puoi recuperare i file.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	I file sono ancora online. Vuoi eliminarli anche online? {provider} tiene i file eliminati nel cestino per alcuni giorni.
+	The files stay online. Their placeholders come back at the next sync.	I file restano online. I loro segnaposto tornano alla prossima sincronizzazione.
+	The folder is not on this computer.	La cartella non è su questo computer.
+	The placeholders come back at the next sync.	I segnaposto tornano alla prossima sincronizzazione.
+	the provider gave no modification time	il provider non ha dato una data di modifica
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	il provider non ha né hash né data di modifica per questo file, quindi DriveCraft non può confrontarlo
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	Lo spazio di {n} file è libero. Il file ora è solo online.|Lo spazio di {n} file è libero. I file ora sono solo online.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Hai eliminato {n} elemento. DriveCraft chiede prima di eliminarlo online.|Hai eliminato {n} elementi. DriveCraft chiede prima di eliminarli online.
+@plural	and {n} more|and {n} more	e {n} altro|e altri {n}
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} file resta su questo computer, perché non è uguale al file online.|{n} file restano su questo computer, perché non sono uguali ai file online.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{n} elemento eliminato in {name}|{n} elementi eliminati in {name}
+	A folder in this folder syncs. Set that folder to Off first.	Una cartella in questa cartella è sincronizzata. Prima imposta quella cartella su Disattivato.
+	Frees space at next sync	Da liberare
+	Off	Disattivato
+	On	Attivato
+	You can select this after the next sync.	Puoi sceglierlo dopo la prossima sincronizzazione.
+	{name}: {state}	{name}: {state}
+	Files in the root	File nella cartella principale
+	The files in the root of the account sync to this computer.	I file nella cartella principale dell’account sono sincronizzati su questo computer.
+	The file opens when the download is complete.	Il file si apre al termine del download.
+	{done} of {total}	{done} di {total}
+@plural	Downloading {n} file|Downloading {n} files	Download di {n} file|Download di {n} file
+	Freeing up space…	Liberazione dello spazio…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Liberazione dello spazio: {done} di {n} file|Liberazione dello spazio: {done} di {n} file
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	"{file}" resta su questo computer, perché la sua cartella non ha file su richiesta. Prima imposta la cartella su Su richiesta.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	"{folder}" è una cartella. Per scaricare tutti i suoi file, impostala su Attivato in DriveCraft.
+	Keep only online	Mantieni solo online
+	Keep the files of {name} only online	Mantieni i file di {name} solo online
+	A file with the original name is on this computer. Move it, then try again.	Sul computer c'è un file con il nome originale. Spostalo, poi riprova.
+	Cannot keep the version of "{file}": {error}	Impossibile mantenere la versione di "{file}": {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft mantiene tutte le versioni di "{file}".
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft mantiene una versione di "{file}". Le altre versioni sono nel Cestino. La prossima sincronizzazione invia la modifica online.
+	This version is not on this computer any more.	Questa versione non è più su questo computer.
+	Choose the version to keep	Scegli la versione da mantenere
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Questi file sono stati modificati su questo computer e in {provider} tra due sincronizzazioni. DriveCraft sposta le altre versioni nel Cestino, e la prossima sincronizzazione le elimina online.
+	Close	Chiudi
+	Keep all	Mantieni tutte
+	All versions stay, each with its own name.	Tutte le versioni restano, ognuna con il proprio nome.
+	From this computer	Da questo computer
+	From {provider}	Da {provider}
+	Version	Versione
+	Changed {time}	Modificato il {time}
+	Keep this version	Mantieni questa versione
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} conflitto in {name}|{n} conflitti in {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Questi file sono stati modificati su questo computer e online. DriveCraft mantiene tutte le versioni finché non ne scegli una.
+	Resolve conflicts	Risolvi i conflitti
+	Folder for new accounts	Cartella per i nuovi account
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Ogni nuovo account riceve una cartella al suo interno. Le cartelle degli account attuali restano dove sono.
+	Use default	Usa predefinita
+	New accounts get a folder in {folder}.	I nuovi account ricevono una cartella in {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	Un account sincronizza {folder}. Seleziona una cartella che non si trova nella cartella di un account.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	{folder} non esiste. Collega il suo disco, oppure seleziona un'altra cartella per i nuovi account in Impostazioni.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft ha bisogno di una password separata, non della password del tuo account Koofr. Creala sul sito web di Koofr, poi incollala qui.
+	Make an app password	Crea una password per app
+	App password (not your account password)	Password per app (non la password del tuo account)
+	Type a new app password for {user}.	Inserisci una nuova password per app per {user}.
+	DriveCraft keeps the app password on this computer	DriveCraft conserva la password per app su questo computer
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} non ha una sessione di accesso, quindi rclone ha bisogno della password per app a ogni sincronizzazione. Resta nel file di rclone di DriveCraft, che solo il tuo account utente può leggere. Puoi revocarla sul sito web di {provider} in qualsiasi momento.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	La password per app non funziona. La sincronizzazione di questo account attende finché non accedi di nuovo con una nuova password per app.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	La password per app di "{name}" non funziona. Accedi di nuovo con una nuova password per app per continuare la sincronizzazione.
+	{provider} does not use an app password.	{provider} non usa una password per app.
+	Type the email and the app password.	Inserisci l'email e la password per app.
+	Koofr does not accept this email or app password	Koofr non accetta questa email o password per app
+	no connection to Koofr	nessuna connessione a Koofr
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr non permette alle app di scaricare "{file}", perché il suo tipo di file può essere pericoloso. DriveCraft lo salta. Resta in Koofr.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	"{file}" non è uguale su questo computer e in Koofr, e Koofr non permette alle app di scaricarlo. DriveCraft non lo sincronizza. Per sincronizzarlo, rinomina il file su questo computer o eliminalo in Koofr.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	"{folder}" resta su questo computer, perché "{file}" non si sincronizza e non è uguale al file online. Sposta questo file in un'altra cartella, poi disattiva di nuovo la cartella.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft non è uscito da "{name}", perché "{file}" non si sincronizza e non è uguale al file online. Sposta questo file in un'altra cartella, poi esci di nuovo.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} file resta su questo computer, perché Koofr non permette alle app di scaricare questo tipo di file.|{n} file restano su questo computer, perché Koofr non permette alle app di scaricare questo tipo di file.
+	Cannot move "{file}" to the Trash: {error}	Impossibile spostare "{file}" nel Cestino: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} file è cambiato nello stesso momento. DriveCraft chiede prima di sincronizzarlo.|{n} file sono cambiati nello stesso momento. DriveCraft chiede prima di sincronizzarli.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} dei tuoi file è stato modificato o eliminato nello stesso momento in {name}|{n} dei tuoi file sono stati modificati o eliminati nello stesso momento in {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Se hai fatto tu queste modifiche, sincronizzale. Altrimenti, un programma può aver danneggiato i tuoi file: controllali prima. I nuovi file e tutti gli altri file si sincronizzano come sempre.
+	I made these changes: sync them	Ho fatto io queste modifiche: sincronizzale
+	About DriveCraft	Informazioni su DriveCraft
+	About	Informazioni
+	Contributors	Collaboratori
+	Licenses	Licenze
+	An open source client for your cloud storage, written in Rust.	Un client open source per il tuo spazio cloud, scritto in Rust.
+	Website	Sito web
+	Report a problem	Segnala un problema
+	Sponsor	Sostieni il progetto
+	All contributors on GitHub	Tutti i collaboratori su GitHub
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	Con {provider} funzionano meno controlli di sicurezza che con gli altri cloud. Conserva un backup dei tuoi file.
 	Share a file with a client	Condividi un file con un cliente
 	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Seleziona un file in una cartella della pratica. L'hub di Deskwork si apre nel browser per creare il link.
 	Share a file…	Condividi un file…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Solo un file in una cartella della pratica dei documenti dello studio può essere condiviso con un cliente.
+	Cannot open the file selection: {error}	Impossibile aprire la scelta del file: {error}

@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Пароль застосунку
+	Cannot connect the account. Check the server address and the port.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера й порт.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера, порт і спільну папку.
+	Cannot connect the account. Check the server address.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера.
+	Cannot restore the old port: {error}	Не вдається відновити старий порт: {error}
+	DriveCraft keeps the password on this computer	DriveCraft зберігає пароль на цьому комп’ютері
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft синхронізує лише цю спільну папку або папку в ній, наприклад {example}. Якщо папки в ній немає, DriveCraft її створює.
+	Email address	Адреса електронної пошти
+	New port (only if the server moved)	Новий порт (лише якщо сервер переїхав)
+	Port (only if it is not the default)	Порт (лише якщо він не типовий)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB не має сеансу входу, тому rclone потрібен пароль для кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і читати його може лише ваш обліковий запис користувача. DriveCraft не має сервера, тому нічого не надходить до DriveCraft.
+	Shared folder	Спільна папка
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Сервер Deskwork не приймає пароль застосунку. Синхронізація цього облікового запису чекає, доки ви не ввійдете знову.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Сервер Deskwork облікового запису «{name}» не приймає пароль застосунку. Увійдіть знову, щоб продовжити синхронізацію.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS не приймає пароль. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS «{name}» не приймає пароль. Увійдіть знову, щоб продовжити синхронізацію.
+	The address of the Deskwork mail server, for example mail.firm.example.	Адреса поштового сервера Deskwork, наприклад mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Адреса вашого SFTP-сервера, наприклад sftp.example.com або 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Ім’я або IP-адреса вашого NAS, наприклад nas.local або 192.168.1.20.
+	The port is not valid.	Порт недійсний.
+	Type a port from 1 to 65535.	Введіть порт від 1 до 65535.
+	Type the user name and the password.	Введіть ім’я користувача й пароль.
+	Type your email address and the app password.	Введіть свою адресу електронної пошти та пароль застосунку.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Використовуйте користувача NAS із доступом до спільної папки. SMB має бути ввімкнено: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Використовуйте користувача NAS із доступом до спільної папки. SMB має бути ввімкнено: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Використовуйте робочу адресу електронної пошти та пароль застосунку із сервера Deskwork. Цей комп’ютер має досягати сервера, наприклад через VPN фірми.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV не має сеансу входу, тому rclone потрібен пароль застосунку для кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і прочитати його може лише ваш обліковий запис користувача. Щоб припинити доступ цього комп’ютера, видаліть пароль застосунку на сервері Deskwork.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	немає з’єднання з NAS. Перевірте адресу й порт, а також чи ввімкнено SMB у налаштуваннях NAS
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	немає з’єднання із сервером. Перевірте адресу сервера, а також чи може цей комп’ютер його досягти (наприклад через VPN фірми)
+	the NAS did not accept the user name or the password	NAS не прийняв ім’я користувача або пароль
+	the NAS was not found. Check the server address	NAS не знайдено. Перевірте адресу сервера
+	the server did not accept the email address or the app password	сервер не прийняв адресу електронної пошти або пароль застосунку
+	the server was not found. Check the server address	сервер не знайдено. Перевірте адресу сервера
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	спільної папки немає на NAS. Введіть назву спільної папки, наприклад home або photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	за цією адресою немає файлів Deskwork. Введіть адресу поштового сервера Deskwork, наприклад mail.firm.example
+	this user has no permission to read the shared folder	цей користувач не має дозволу читати спільну папку
+	{provider} does not use a shared folder.	{provider} не використовує спільну папку.
 @id	language.name	Українська
 	"{folder}" is now only online.	Папка «{folder}» тепер лише в хмарі.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	«{name}» — нова папка на цьому комп’ютері. Вона не синхронізується, доки ви не виберете її на сторінці «Огляд».
@@ -31,12 +68,10 @@
 	Appearance	Вигляд
 	Apple ID	Apple ID
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple показує код на пристрої iPhone, iPad або Mac. Введіть цей код тут. Якщо у вас немає пристрою, введіть sms, щоб отримати код у текстовому повідомленні.
-	Apply	Застосувати
 	Bucket, and a folder in it if you want	Bucket і, за бажанням, папка в ньому
 	Cancel	Скасувати
 	Cannot change the start at login: {error}	Не вдалося змінити запуск під час входу: {error}
-	Cannot connect the account. Check the server address and the port.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера й порт.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера, порт і спільну папку.
+	Cannot open the folder selection: {error}	Не вдалося відкрити вибір папки: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Не вдалося під’єднати обліковий запис. Перевірте адресу сервера, регіон і bucket.
 	Cannot connect the account. The folder on the server is not valid.	Не вдалося під’єднати обліковий запис. Тека на сервері недійсна.
 	Cannot connect the account. The server address is not valid.	Не вдалося під’єднати обліковий запис. Адреса сервера недійсна.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Не вдалося скопіювати «{file}»: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Не вдалося обмежити доступ до файлу rclone {file}: {error}
 	Cannot restore the old keys: {error}	Не вдалося відновити старі ключі: {error}
-	Cannot restore the old port: {error}	Не вдається відновити старий порт: {error}
+	Cannot set the speed limit: {error}	Не вдалося встановити обмеження швидкості: {error}
 	Client ID	Ідентифікатор клієнта
 	Client secret	Секрет клієнта
+	Download limit	Обмеження завантаження
 	DriveCraft keeps the client secret on this computer	DriveCraft зберігає секрет клієнта на цьому комп’ютері
 	DriveCraft keeps the key on this computer	DriveCraft зберігає ключ на цьому комп’ютері
 	DriveCraft keeps the keys on this computer	DriveCraft зберігає ключі на цьому комп’ютері
-	DriveCraft keeps the password on this computer	DriveCraft зберігає пароль на цьому комп’ютері
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft входить через ваш власний застосунок Google. Створіть застосунок один раз у Google Cloud за цими кроками. Застосунком користуєтеся лише ви, тому Google його не перевіряє.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft синхронізує лише цю теку. Якщо теки немає, DriveCraft створить її. Введіть теку у своїй домашній теці, наприклад Documents, або повний шлях, що починається з /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft синхронізує лише цю спільну папку або папку в ній, наприклад {example}. Якщо папки в ній немає, DriveCraft її створює.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft синхронізує файлову систему pixeldrain. Для неї потрібен тариф Prepaid або підписка Pro. Створіть ключ API на вебсайті pixeldrain і вставте його сюди.
 	Folder on the server	Тека на сервері
 	How to make a Google app	Як створити застосунок Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Створіть новий проєкт у Google Cloud, наприклад «DriveCraft».
 	Make an API key	Створити ключ API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Створіть клієнт OAuth типу «Комп’ютерний додаток». Скопіюйте його ідентифікатор клієнта й секрет клієнта.
-	New port (only if the server moved)	Новий порт (лише якщо сервер переїхав)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	немає з’єднання з NAS. Перевірте адресу й порт, а також чи ввімкнено SMB у налаштуваннях NAS
+	MB/s	МБ/с
 	Open the page	Відкрити сторінку
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Вставте їх нижче й натисніть Увійти. Google покаже, що не перевірив застосунок: це правильно, бо ви створили його самі. Натисніть «Додатково», а потім назву свого застосунку.
-	Port (only if it is not the default)	Порт (лише якщо він не типовий)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Опублікуйте застосунок. Якщо ви його не опублікуєте, Google завершить вхід через 7 днів.
 	Region (only if your provider needs it)	Регіон (лише якщо його потребує постачальник)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 не має сеансу входу, тому rclone потребує ключів під час кожної синхронізації. Вони залишаються у файлі rclone програми DriveCraft, і прочитати його може лише ваш обліковий запис користувача. DriveCraft не має сервера, тому нічого не надходить до DriveCraft.
 	Secret access key	Секретний ключ доступу
 	Select the new project at the top of the page. Then enable the Google Drive API.	Виберіть новий проєкт угорі сторінки. Потім увімкніть Google Drive API.
-	Shared folder	Спільна папка
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB не має сеансу входу, тому rclone потрібен пароль для кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і читати його може лише ваш обліковий запис користувача. DriveCraft не має сервера, тому нічого не надходить до DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Запустіть Google Auth Platform. Введіть назву застосунку й свою електронну пошту, і виберіть «Зовнішній» як аудиторію.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Адреса вашого SFTP-сервера, наприклад sftp.example.com або 192.168.1.20.
+	Sync only this account now	Синхронізувати зараз лише цей обліковий запис
+	Syncs only this account. The other accounts sync at the interval in Settings.	Синхронізує лише цей обліковий запис. Інші облікові записи синхронізуються з інтервалом із Налаштувань.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Ключ API не працює. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете з новим ключем.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Ключ API «{name}» не працює. Увійдіть знову з новим ключем, щоб продовжити синхронізацію.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Ключ доступу не працює. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете з новим ключем.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Ключ доступу «{name}» не працює. Увійдіть знову з новим ключем, щоб продовжити синхронізацію.
 	The client ID or the client secret is not valid.	Ідентифікатор клієнта або секрет клієнта недійсний.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Ім’я або IP-адреса вашого NAS, наприклад nas.local або 192.168.1.20.
-	the NAS did not accept the user name or the password	NAS не прийняв ім’я користувача або пароль
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS не приймає пароль. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS «{name}» не приймає пароль. Увійдіть знову, щоб продовжити синхронізацію.
-	the NAS was not found. Check the server address	NAS не знайдено. Перевірте адресу сервера
-	The port is not valid.	Порт недійсний.
+	The highest download speed in MB/s, for all accounts together.	Найвища швидкість завантаження у МБ/с для всіх облікових записів разом.
+	The highest upload speed in MB/s, for all accounts together.	Найвища швидкість вивантаження у МБ/с для всіх облікових записів разом.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Сервер не приймає ключ цього комп’ютера. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Сервер «{name}» не приймає ключ цього комп’ютера. Увійдіть знову, щоб продовжити синхронізацію.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	спільної папки немає на NAS. Введіть назву спільної папки, наприклад home або photo
+	The sync starts after the sync that runs now.	Синхронізація почнеться після поточної синхронізації.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Цей ключ API належить користувачу pixeldrain «{user}», а не «{old}». Увійдіть знову з ключем користувача «{old}». Щоб синхронізувати файли «{user}», додайте новий обліковий запис.
-	this user has no permission to read the shared folder	цей користувач не має дозволу читати спільну папку
 	This value is not valid.	Це значення недійсне.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Щоб використати інший застосунок Google, введіть його ідентифікатор клієнта й секрет клієнта. Щоб залишити свій застосунок Google, залиште обидва поля порожніми.
 	Type a new API key.	Введіть новий ключ API.
 	Type a new access key. The server and the bucket stay the same.	Введіть новий ключ доступу. Сервер і bucket залишаються тими самими.
-	Type a port from 1 to 65535.	Введіть порт від 1 до 65535.
 	Type the API key.	Введіть ключ API.
 	Type the access key ID and the secret access key.	Введіть ID ключа доступу та секретний ключ доступу.
-	Type the user name and the password.	Введіть ім’я користувача й пароль.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Використовуйте користувача NAS із доступом до спільної папки. SMB має бути ввімкнено: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Використовуйте користувача NAS із доступом до спільної папки. SMB має бути ввімкнено: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Обмеження вивантаження
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Використовуйте сховище, сумісне з протоколом S3, наприклад Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner або MinIO. Bucket має існувати: DriveCraft не створює bucket.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	інша програма зараз змінює .ssh/authorized_keys на сервері. Спробуйте пізніше.
 	bucket/folder	bucket/папка
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Якщо ви її зміните, наступна синхронізація заповнить нову папку. Стара папка залишиться без змін.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Якщо iPhone запитає доступ до ваших даних iCloud в інтернеті, один раз виберіть «Дозволити». Потім зачекайте: Apple може знадобитися хвилина.
 	In its settings, sign out, or unlink this computer.	У його налаштуваннях вийдіть з облікового запису або від’єднайте цей комп’ютер.
-	Included	Включено
 	Its first sync starts after you choose the folders for this computer.	Перша синхронізація почнеться, коли ви виберете папки для цього комп’ютера.
 	kDrive did not give the list of your drives: {error}	kDrive не надав список ваших дисків: {error}
 	Keep the folder on this computer	Залишити папку на цьому комп’ютері
@@ -235,7 +257,6 @@
 	Nothing yet.	Поки нічого.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Раз на день DriveCraft перевіряє на GitHub, чи є нова версія. Він не надсилає жодних даних про вас. Homebrew, Scoop, Flatpak і AUR оновлюють DriveCraft самі.
 	Only on this computer. This folder does not sync.	Лише на цьому комп’ютері. Ця папка не синхронізується.
-	Only online	Лише в хмарі
 	Open	Відкрити
 	Open DriveCraft	Відкрити DriveCraft
 	Open DriveCraft folder	Відкрити папку DriveCraft
@@ -287,10 +308,7 @@
 	Sync now	Синхронізувати зараз
 	Sync problem	Проблема синхронізації
 	Sync problem in {name}	Проблема синхронізації в {name}
-	Sync to this computer	Синхронізувати з цим комп’ютером
-	Sync {name} to this computer	Синхронізувати {name} з цим комп’ютером
 	Sync, appearance, and language, for all accounts.	Синхронізація, вигляд і мова для всіх облікових записів.
-	Synced	Синхронізовано
 	Syncing {name}	Синхронізація {name}
 	Syncing {name} now	Зараз синхронізується {name}
 	Syncing · {status}	Синхронізація · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	програма DriveCraft не має папки
 	The folder of this account is now {folder}.	Тепер папка цього облікового запису — {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	Папки {folder} немає. Якщо ви перемістили або перейменували її, виберіть її знову в налаштуваннях цього облікового запису. Доти DriveCraft її не синхронізує.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} є посиланням. DriveCraft не синхронізує цей обліковий запис, доки там знову не буде справжньої папки.
 	The installation is not complete. Install DriveCraft again.	Встановлення не завершене. Встановіть DriveCraft знову.
 	the kDrive token is not valid	токен kDrive недійсний
 	The name in DriveCraft. It does not change the folder.	Назва в DriveCraft. Вона не змінює папку.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	вхід тривав надто довго. Спробуйте ще раз.
 	The sync failed: {error}	Синхронізація не вдалася: {error}
 	The sync is complete. Nothing changed.	Синхронізацію завершено. Нічого не змінилося.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Правила синхронізації змінилися, тому ця синхронізація знову порівнює всі файли. Вона нічого не видаляє.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	Синхронізація зупинилася на файлах, які DriveCraft не може синхронізувати. DriveCraft запускає її знову і пропускає ці файли.
 	The sync stopped: {reason}	Синхронізація зупинилася: {reason}
 	Theme	Тема
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Використовує rclone {version}
 	View all	Показати все
 	Wait until the app shows that your files are up to date.	Зачекайте, доки застосунок покаже, що ваші файли актуальні.
+	Answer the question about the changed files in Overview, then change the folder.	Спершу дайте відповідь на запитання про змінені файли на сторінці «Огляд», а потім змініть папку.
 	Wait until the sync is complete, then change the folder.	Зачекайте, доки синхронізація завершиться, а потім змініть папку.
 	Wait until the sync is complete, then sign in again.	Зачекайте, доки синхронізація завершиться, а потім увійдіть знову.
 	Wait until the sync of this account is complete, then sign out.	Зачекайте, доки синхронізація цього облікового запису завершиться, а потім вийдіть.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} не дозволяє DriveCraft читати «{folder}», тому синхронізація зупиняється. Папка на цьому комп’ютері містить файли. Щоб припинити синхронізацію цієї папки, перемістіть файли до іншої папки.
 	{provider} does not report the storage use.	{provider} не повідомляє дані про використання сховища.
 	{provider} does not use a password.	{provider} не використовує пароль.
-	{provider} does not use a shared folder.	{provider} не використовує спільну папку.
 	{provider} does not use an API key.	{provider} не використовує ключ API.
 	{provider} does not use an access key.	{provider} не використовує ключ доступу.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	Сервіс {provider} завершив сеанс входу «{name}». Увійдіть знову, щоб продовжити синхронізацію.
@@ -404,22 +422,122 @@ unit	{n} GB	{n} ГБ
 unit	{n} KB	{n} КБ
 unit	{n} MB	{n} МБ
 unit	{n} TB	{n} ТБ
-	App password	Пароль застосунку
-	Cannot connect the account. Check the server address.	Не вдається під’єднати обліковий запис. Перевірте адресу сервера.
-	DriveCraft keeps the app password on this computer	DriveCraft зберігає пароль застосунку на цьому комп’ютері
-	Email address	Адреса електронної пошти
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Сервер Deskwork не приймає пароль застосунку. Синхронізація цього облікового запису чекає, доки ви не ввійдете знову.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Сервер Deskwork облікового запису «{name}» не приймає пароль застосунку. Увійдіть знову, щоб продовжити синхронізацію.
-	The address of the Deskwork mail server, for example mail.firm.example.	Адреса поштового сервера Deskwork, наприклад mail.firm.example.
-	Type your email address and the app password.	Введіть свою адресу електронної пошти та пароль застосунку.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Використовуйте робочу адресу електронної пошти та пароль застосунку із сервера Deskwork. Цей комп’ютер має досягати сервера, наприклад через VPN фірми.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV не має сеансу входу, тому rclone потрібен пароль застосунку для кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і прочитати його може лише ваш обліковий запис користувача. Щоб припинити доступ цього комп’ютера, видаліть пароль застосунку на сервері Deskwork.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	немає з’єднання із сервером. Перевірте адресу сервера, а також чи може цей комп’ютер його досягти (наприклад через VPN фірми)
-	the server did not accept the email address or the app password	сервер не прийняв адресу електронної пошти або пароль застосунку
-	the server was not found. Check the server address	сервер не знайдено. Перевірте адресу сервера
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	за цією адресою немає файлів Deskwork. Введіть адресу поштового сервера Deskwork, наприклад mail.firm.example
-	{provider} does not use an app password.	{provider} не використовує пароль застосунку.
+	"{file}" is now on this computer.	«{file}» тепер на цьому комп’ютері.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	«{file}» лише в хмарі, але на цьому комп’ютері є файл із такою назвою. DriveCraft дає локальному файлу назву конфлікту й синхронізує його.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" залишається лише онлайн. На цьому комп’ютері вже є "{other}", а дві назви відрізняються лише регістром літер. Щоб синхронізувати обидва елементи, перейменуйте один із них онлайн.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Не вдається отримати вміст папки «{folder}» у хмарі, тому її файли-заповнювачі не змінюються: {error}
+	Cannot open {file}: {error}	Не вдається відкрити {file}: {error}
+	Cannot remove the placeholders of {folder}: {error}	Не вдається видалити файли-заповнювачі папки {folder}: {error}
+	Cannot update the placeholder of {path}: {error}	Не вдається оновити файл-заповнювач {path}: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft не знає цього файлу-заповнювача. Наступна синхронізація оновить файли-заповнювачі.
+	cannot read the list of the files that are only online	не вдається прочитати список файлів, які є лише в хмарі
+	this file is not in the folder of an account	цей файл не в папці жодного облікового запису
+	this is not a placeholder of DriveCraft	це не файл-заповнювач DriveCraft
+	On demand	На вимогу
+	A parent folder has files on demand, so this folder has them too	Батьківська папка має файли на вимогу, тому ця папка теж
+	The files show as placeholders. A file downloads when you open its placeholder.	Файли показуються як файли-заповнювачі. Файл завантажується, коли ви відкриваєте його файл-заповнювач.
+	"{file}" is deleted online too.	«{file}» видалено й у хмарі.
+	"{file}" is now "{target}" online too.	«{file}» тепер і в хмарі «{target}».
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	«{file}» залишається на цьому комп’ютері, бо DriveCraft не може порівняти його з файлом у хмарі: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Після наступної синхронізації файли, які такі самі, як у хмарі, знову стануть файлами-заповнювачами.
+	All files of the folder are on this computer.	Усі файли папки є на цьому комп’ютері.
+	Cannot delete the files online: {error}	Не вдається видалити файли в хмарі: {error}
+	Cannot delete {file} online: {error}	Не вдається видалити {file} у хмарі: {error}
+	Cannot download {file}: {error}	Не вдається завантажити {file}: {error}
+	Cannot free the space of {file}: {error}	Не вдається звільнити місце файлу {file}: {error}
+	Cannot free up space: {error}	Не вдається звільнити місце: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Не вдається перемістити {file} до {target} у хмарі, бо {target} вже є в хмарі.
+	Cannot move {file} to {target} online: {error}	Не вдається перемістити {file} до {target} у хмарі: {error}
+	Delete online	Видалити в хмарі
+	Downloading "{file}"…	Завантаження «{file}»…
+	Keep online	Залишити в хмарі
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	Файли ще в хмарі. Видалити їх і в хмарі? {provider} не має кошика: ви не зможете повернути файли.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	Файли ще в хмарі. Видалити їх і в хмарі? {provider} зберігає видалені файли в кошику кілька днів.
+	The files stay online. Their placeholders come back at the next sync.	Файли залишаються в хмарі. Їхні файли-заповнювачі повернуться під час наступної синхронізації.
+	The folder is not on this computer.	Папки немає на цьому комп’ютері.
+	The placeholders come back at the next sync.	Файли-заповнювачі повернуться під час наступної синхронізації.
+	the provider gave no modification time	постачальник не надав часу зміни
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	постачальник не має для цього файлу ні хешу, ні часу зміни, тому DriveCraft не може його порівняти
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	Місце {n} файлу звільнено. Файл тепер лише в хмарі.|Місце {n} файлів звільнено. Файли тепер лише в хмарі.|Місце {n} файлів звільнено. Файли тепер лише в хмарі.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Ви видалили {n} елемент. DriveCraft запитає, перш ніж видалити його в хмарі.|Ви видалили {n} елементи. DriveCraft запитає, перш ніж видалити їх у хмарі.|Ви видалили {n} елементів. DriveCraft запитає, перш ніж видалити їх у хмарі.
+@plural	and {n} more|and {n} more	і ще {n}|і ще {n}|і ще {n}
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} файл залишається на цьому комп’ютері, бо він не такий, як файл у хмарі.|{n} файли залишаються на цьому комп’ютері, бо вони не такі, як файли в хмарі.|{n} файлів залишаються на цьому комп’ютері, бо вони не такі, як файли в хмарі.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{n} елемент видалено в {name}|{n} елементи видалено в {name}|{n} елементів видалено в {name}
+	A folder in this folder syncs. Set that folder to Off first.	Папка в цій папці синхронізується. Спочатку встановіть для неї «Вимк.».
+	Frees space at next sync	Буде звільнено
+	Off	Вимк.
+	On	Увімк.
+	You can select this after the next sync.	Ви зможете вибрати це після наступної синхронізації.
+	{name}: {state}	{name}: {state}
+	Files in the root	Файли в кореневій папці
+	The files in the root of the account sync to this computer.	Файли в кореневій папці облікового запису синхронізуються з цим комп’ютером.
+	The file opens when the download is complete.	Файл відкриється, коли завантаження завершиться.
+	{done} of {total}	{done} з {total}
+@plural	Downloading {n} file|Downloading {n} files	Завантаження {n} файлу|Завантаження {n} файлів|Завантаження {n} файлів
+	Freeing up space…	Звільнення місця…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Звільнення місця: {done} з {n} файлу|Звільнення місця: {done} з {n} файлів|Звільнення місця: {done} з {n} файлів
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	«{file}» залишається на цьому комп’ютері, бо його папка не має файлів на вимогу. Спочатку встановіть для папки «На вимогу».
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	«{folder}» — це папка. Щоб завантажити всі її файли, встановіть для неї «Увімк.» у DriveCraft.
+	Keep only online	Залишити лише в хмарі
+	Keep the files of {name} only online	Залишити файли {name} лише в хмарі
+	A file with the original name is on this computer. Move it, then try again.	На цьому комп'ютері є файл з початковою назвою. Перемістіть його, а потім спробуйте ще раз.
+	Cannot keep the version of "{file}": {error}	Не вдається залишити версію «{file}»: {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft залишає всі версії «{file}».
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft залишає одну версію «{file}». Інші версії в Кошику. Наступна синхронізація надішле зміну в хмару.
+	This version is not on this computer any more.	Цієї версії вже немає на цьому комп'ютері.
+	Choose the version to keep	Виберіть версію, яку треба залишити
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Ці файли змінилися на цьому комп'ютері та в {provider} між двома синхронізаціями. DriveCraft переміщує інші версії в Кошик, а наступна синхронізація видаляє їх у хмарі.
+	Close	Закрити
+	Keep all	Залишити всі
+	All versions stay, each with its own name.	Усі версії залишаються, кожна з власною назвою.
+	From this computer	З цього комп'ютера
+	From {provider}	З {provider}
+	Version	Версія
+	Changed {time}	Змінено {time}
+	Keep this version	Залишити цю версію
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} конфлікт у {name}|{n} конфлікти у {name}|{n} конфліктів у {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Ці файли змінилися на цьому комп'ютері та в хмарі. DriveCraft залишає всі версії, доки ви не виберете одну.
+	Resolve conflicts	Розв'язати конфлікти
+	Folder for new accounts	Папка для нових облікових записів
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Кожен новий обліковий запис отримує в ній свою папку. Папки наявних облікових записів залишаються на місці.
+	Use default	Використати типову
+	New accounts get a folder in {folder}.	Нові облікові записи отримують папку в {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	Папку {folder} синхронізує обліковий запис. Виберіть папку, яка не є в папці облікового запису.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	Папки {folder} немає. Підключіть її диск або виберіть іншу папку для нових облікових записів у Налаштуваннях.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft потребує окремого пароля, а не пароля вашого облікового запису Koofr. Створіть його на вебсайті Koofr, а потім вставте сюди.
+	Make an app password	Створити пароль програми
+	App password (not your account password)	Пароль програми (не пароль облікового запису)
+	Type a new app password for {user}.	Введіть новий пароль програми для {user}.
+	DriveCraft keeps the app password on this computer	DriveCraft зберігає пароль програми на цьому комп’ютері
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} не має сеансу входу, тому rclone потребує пароля програми під час кожної синхронізації. Він залишається у файлі rclone програми DriveCraft, і прочитати його може лише ваш обліковий запис користувача. Ви можете будь-коли відкликати його на вебсайті {provider}.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	Пароль програми не працює. Синхронізація цього облікового запису чекає, доки ви знову не ввійдете з новим паролем програми.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	Пароль програми «{name}» не працює. Увійдіть знову з новим паролем програми, щоб продовжити синхронізацію.
+	{provider} does not use an app password.	{provider} не використовує пароль програми.
+	Type the email and the app password.	Введіть електронну пошту та пароль програми.
+	Koofr does not accept this email or app password	Koofr не приймає цю електронну пошту або пароль програми
+	no connection to Koofr	немає з’єднання з Koofr
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr не дозволяє програмам завантажувати «{file}», бо цей тип файлу може бути небезпечним. DriveCraft пропускає його. Він залишається в Koofr.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	Файл «{file}» на цьому комп’ютері не такий, як у Koofr, а Koofr не дозволяє програмам завантажувати його. DriveCraft не синхронізує його. Щоб синхронізувати файл, перейменуйте його на цьому комп’ютері або видаліть його в Koofr.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	Папка «{folder}» залишається на цьому комп’ютері, бо файл «{file}» не синхронізується і не такий, як файл у хмарі. Перемістіть цей файл до іншої папки, а потім знову вимкніть папку.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft не вийшов з «{name}», бо файл «{file}» не синхронізується і не такий, як файл у хмарі. Перемістіть цей файл до іншої папки, а потім вийдіть знову.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} файл залишається на цьому комп’ютері, бо Koofr не дозволяє програмам завантажувати файли цього типу.|{n} файли залишаються на цьому комп’ютері, бо Koofr не дозволяє програмам завантажувати файли цього типу.|{n} файлів залишаються на цьому комп’ютері, бо Koofr не дозволяє програмам завантажувати файли цього типу.
+	Cannot move "{file}" to the Trash: {error}	Не вдалося перемістити «{file}» у Кошик: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} файл змінився одночасно. DriveCraft запитує перед синхронізацією.|{n} файли змінилися одночасно. DriveCraft запитує перед синхронізацією.|{n} файлів змінилося одночасно. DriveCraft запитує перед синхронізацією.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} із ваших файлів змінено або видалено одночасно в {name}|{n} із ваших файлів змінено або видалено одночасно в {name}|{n} із ваших файлів змінено або видалено одночасно в {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Якщо ці зміни зробили ви, синхронізуйте їх. Якщо ні, якась програма могла пошкодити ваші файли: спершу перегляньте їх. Нові файли та всі інші файли синхронізуються як завжди.
+	I made these changes: sync them	Це мої зміни: синхронізувати їх
+	About DriveCraft	Про DriveCraft
+	About	Про програму
+	Contributors	Учасники
+	Licenses	Ліцензії
+	An open source client for your cloud storage, written in Rust.	Клієнт із відкритим кодом для вашого хмарного сховища, написаний мовою Rust.
+	Website	Вебсайт
+	Report a problem	Повідомити про проблему
+	Sponsor	Підтримати
+	All contributors on GitHub	Усі учасники на GitHub
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	З {provider} працює менше перевірок безпеки, ніж з іншими хмарами. Зберігайте резервну копію своїх файлів.
 	Share a file with a client	Поділитися файлом із клієнтом
 	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Виберіть файл у папці справи. Центр Deskwork відкриється в браузері, щоб створити посилання.
 	Share a file…	Поділитися файлом…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Із клієнтом можна поділитися лише файлом у папці справи в документах фірми.
+	Cannot open the file selection: {error}	Не вдалося відкрити вибір файлу: {error}

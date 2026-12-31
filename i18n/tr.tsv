@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Uygulama parolası
+	Cannot connect the account. Check the server address and the port.	Hesap bağlanamıyor. Sunucu adresini ve bağlantı noktasını denetleyin.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Hesap bağlanamıyor. Sunucu adresini, bağlantı noktasını ve paylaşılan klasörü denetleyin.
+	Cannot connect the account. Check the server address.	Hesap bağlanamıyor. Sunucu adresini kontrol edin.
+	Cannot restore the old port: {error}	Eski bağlantı noktası geri yüklenemiyor: {error}
+	DriveCraft keeps the password on this computer	DriveCraft parolayı bu bilgisayarda saklar
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft yalnızca bu paylaşılan klasörü ya da içindeki bir klasörü eşitler, örneğin {example}. İçindeki klasör yoksa DriveCraft onu oluşturur.
+	Email address	E-posta adresi
+	New port (only if the server moved)	Yeni bağlantı noktası (yalnızca sunucu taşındıysa)
+	Port (only if it is not the default)	Bağlantı noktası (yalnızca varsayılan değilse)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB'nin oturum açma oturumu yoktur, bu yüzden rclone her eşitlemede parolaya gerek duyar. Parola DriveCraft'ın rclone dosyasında kalır ve bu dosyayı yalnızca kullanıcı hesabınız okuyabilir. DriveCraft'ın sunucusu yoktur, bu yüzden DriveCraft'a hiçbir şey gitmez.
+	Shared folder	Paylaşılan klasör
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork sunucusu uygulama parolasını kabul etmiyor. Bu hesabın eşitlemesi, yeniden oturum açana kadar bekler.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	"{name}" hesabının Deskwork sunucusu uygulama parolasını kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS parolayı kabul etmiyor. Bu hesabın eşitlemesi siz yeniden oturum açana kadar bekler.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	"{name}" hesabının NAS'ı parolayı kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
+	The address of the Deskwork mail server, for example mail.firm.example.	Deskwork posta sunucusunun adresi, örneğin mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	SFTP sunucunuzun adresi, örneğin sftp.example.com veya 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	NAS'ınızın adı veya IP adresi, örneğin nas.local veya 192.168.1.20.
+	The port is not valid.	Bağlantı noktası geçerli değil.
+	Type a port from 1 to 65535.	1 ile 65535 arasında bir bağlantı noktası yazın.
+	Type the user name and the password.	Kullanıcı adını ve parolayı yazın.
+	Type your email address and the app password.	E-posta adresinizi ve uygulama parolasını yazın.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	NAS'ta paylaşılan klasöre erişimi olan bir kullanıcı kullanın. SMB açık olmalıdır: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	NAS'ta paylaşılan klasöre erişimi olan bir kullanıcı kullanın. SMB açık olmalıdır: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	İş e-posta adresinizi ve Deskwork sunucusundan bir uygulama parolasını kullanın. Bu bilgisayar sunucuya erişebilmelidir, örneğin büronun VPN'i üzerinden.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV'da oturum yoktur, bu yüzden rclone her eşitlemede uygulama parolasına ihtiyaç duyar. Parola DriveCraft'ın rclone dosyasında kalır ve yalnızca kullanıcı hesabınız onu okuyabilir. Bu bilgisayarın erişimini durdurmak için Deskwork sunucusunda uygulama parolasını silin.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	NAS ile bağlantı yok. Adresi ve bağlantı noktasını, ayrıca NAS ayarlarında SMB'nin açık olduğunu denetleyin
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	sunucuya bağlantı yok. Sunucu adresini ve bu bilgisayarın sunucuya erişebildiğini kontrol edin (örneğin büronun VPN'i üzerinden)
+	the NAS did not accept the user name or the password	NAS kullanıcı adını veya parolayı kabul etmedi
+	the NAS was not found. Check the server address	NAS bulunamadı. Sunucu adresini denetleyin
+	the server did not accept the email address or the app password	sunucu e-posta adresini veya uygulama parolasını kabul etmedi
+	the server was not found. Check the server address	sunucu bulunamadı. Sunucu adresini kontrol edin
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	paylaşılan klasör NAS'ta yok. Paylaşılan bir klasörün adını yazın, örneğin home veya photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	bu adreste Deskwork dosyası yok. Deskwork posta sunucusunun adresini yazın, örneğin mail.firm.example
+	this user has no permission to read the shared folder	bu kullanıcının paylaşılan klasörü okuma izni yok
+	{provider} does not use a shared folder.	{provider} paylaşılan klasör kullanmaz.
 @id	language.name	Türkçe
 	"{folder}" is now only online.	"{folder}" artık yalnızca çevrimiçi.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	"{name}" bu bilgisayarda yeni bir klasör. Genel Bakış sayfasında seçene kadar eşitlenmez.
@@ -31,12 +68,10 @@
 	Appearance	Görünüm
 	Apple ID	Apple Kimliği
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple, iPhone, iPad veya Mac aygıtınızda bir kod gösterir. Kodu buraya yazın. Aygıtınız yoksa kodu kısa mesajla almak için sms yazın.
-	Apply	Uygula
 	Bucket, and a folder in it if you want	Bucket ve isterseniz içindeki bir klasör
 	Cancel	İptal
 	Cannot change the start at login: {error}	Oturum açılınca başlatma ayarı değiştirilemiyor: {error}
-	Cannot connect the account. Check the server address and the port.	Hesap bağlanamıyor. Sunucu adresini ve bağlantı noktasını denetleyin.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Hesap bağlanamıyor. Sunucu adresini, bağlantı noktasını ve paylaşılan klasörü denetleyin.
+	Cannot open the folder selection: {error}	Klasör seçimi açılamıyor: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Hesap bağlanamıyor. Sunucu adresini, bölgeyi ve bucket'ı kontrol edin.
 	Cannot connect the account. The folder on the server is not valid.	Hesap bağlanamıyor. Sunucudaki klasör geçerli değil.
 	Cannot connect the account. The server address is not valid.	Hesap bağlanamıyor. Sunucu adresi geçerli değil.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	"{file}" kopyalanamıyor: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	{file} rclone dosyasına erişim sınırlanamıyor: {error}
 	Cannot restore the old keys: {error}	Eski anahtarlar geri yüklenemiyor: {error}
-	Cannot restore the old port: {error}	Eski bağlantı noktası geri yüklenemiyor: {error}
+	Cannot set the speed limit: {error}	Hız sınırı ayarlanamıyor: {error}
 	Client ID	İstemci kimliği
 	Client secret	İstemci gizli anahtarı
+	Download limit	İndirme sınırı
 	DriveCraft keeps the client secret on this computer	DriveCraft istemci gizli anahtarını bu bilgisayarda saklar
 	DriveCraft keeps the key on this computer	DriveCraft anahtarı bu bilgisayarda saklar
 	DriveCraft keeps the keys on this computer	DriveCraft anahtarları bu bilgisayarda saklar
-	DriveCraft keeps the password on this computer	DriveCraft parolayı bu bilgisayarda saklar
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft kendi Google uygulamanızla oturum açar. Uygulamayı bu adımlarla Google Cloud'da bir kez oluşturun. Uygulamayı yalnızca siz kullanırsınız, bu yüzden Google onu incelemez.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft yalnızca bu klasörü eşitler. Klasör yoksa DriveCraft onu oluşturur. Ana klasörünüzdeki bir klasörü, örneğin Documents, veya / ile başlayan tam bir yolu yazın.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft yalnızca bu paylaşılan klasörü ya da içindeki bir klasörü eşitler, örneğin {example}. İçindeki klasör yoksa DriveCraft onu oluşturur.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft, pixeldrain dosya sistemini eşitler. Bunun için Prepaid planı veya Pro aboneliği gerekir. pixeldrain web sitesinde bir API anahtarı oluşturun, sonra buraya yapıştırın.
 	Folder on the server	Sunucudaki klasör
 	How to make a Google app	Google uygulaması nasıl oluşturulur
 	Make a new project in Google Cloud, for example "DriveCraft".	Google Cloud'da yeni bir proje oluşturun, örneğin "DriveCraft".
 	Make an API key	API anahtarı oluştur
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	"Masaüstü uygulaması" türünde bir OAuth istemcisi oluşturun. İstemci kimliğini ve istemci gizli anahtarını kopyalayın.
-	New port (only if the server moved)	Yeni bağlantı noktası (yalnızca sunucu taşındıysa)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	NAS ile bağlantı yok. Adresi ve bağlantı noktasını, ayrıca NAS ayarlarında SMB'nin açık olduğunu denetleyin
+	MB/s	MB/sn
 	Open the page	Sayfayı aç
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Bunları aşağıya yapıştırın ve Oturum aç'a tıklayın. Google uygulamayı doğrulamadığını gösterir: bu doğrudur, çünkü uygulamayı siz oluşturdunuz. "Gelişmiş"e, sonra uygulamanızın adına tıklayın.
-	Port (only if it is not the default)	Bağlantı noktası (yalnızca varsayılan değilse)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Uygulamayı yayınlayın. Yayınlamazsanız Google oturumu 7 gün sonra sonlandırır.
 	Region (only if your provider needs it)	Bölge (yalnızca sağlayıcınız gerektiriyorsa)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3'te oturum yoktur, bu yüzden rclone her eşitlemede anahtarlara ihtiyaç duyar. Anahtarlar DriveCraft'ın rclone dosyasında kalır ve bu dosyayı yalnızca kullanıcı hesabınız okuyabilir. DriveCraft'ın sunucusu yoktur, bu yüzden DriveCraft'a hiçbir şey gitmez.
 	Secret access key	Gizli erişim anahtarı
 	Select the new project at the top of the page. Then enable the Google Drive API.	Sayfanın üstünde yeni projeyi seçin. Sonra Google Drive API'yi etkinleştirin.
-	Shared folder	Paylaşılan klasör
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB'nin oturum açma oturumu yoktur, bu yüzden rclone her eşitlemede parolaya gerek duyar. Parola DriveCraft'ın rclone dosyasında kalır ve bu dosyayı yalnızca kullanıcı hesabınız okuyabilir. DriveCraft'ın sunucusu yoktur, bu yüzden DriveCraft'a hiçbir şey gitmez.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Google Auth Platform'u başlatın. Bir uygulama adı ve e-postanızı yazın, kitle olarak "Harici" seçin.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	SFTP sunucunuzun adresi, örneğin sftp.example.com veya 192.168.1.20.
+	Sync only this account now	Yalnızca bu hesabı şimdi eşitle
+	Syncs only this account. The other accounts sync at the interval in Settings.	Yalnızca bu hesabı eşitler. Diğer hesaplar Ayarlar'daki aralıkla eşitlenir.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	API anahtarı çalışmıyor. Bu hesabın eşitlemesi, yeni bir anahtarla yeniden oturum açana kadar bekler.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	"{name}" hesabının API anahtarı çalışmıyor. Eşitlemeye devam etmek için yeni bir anahtarla yeniden oturum açın.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Erişim anahtarı çalışmıyor. Bu hesabın eşitlemesi, yeni bir anahtarla yeniden oturum açana kadar bekler.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	"{name}" hesabının erişim anahtarı çalışmıyor. Eşitlemeye devam etmek için yeni bir anahtarla yeniden oturum açın.
 	The client ID or the client secret is not valid.	İstemci kimliği veya istemci gizli anahtarı geçerli değil.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	NAS'ınızın adı veya IP adresi, örneğin nas.local veya 192.168.1.20.
-	the NAS did not accept the user name or the password	NAS kullanıcı adını veya parolayı kabul etmedi
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS parolayı kabul etmiyor. Bu hesabın eşitlemesi siz yeniden oturum açana kadar bekler.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	"{name}" hesabının NAS'ı parolayı kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
-	the NAS was not found. Check the server address	NAS bulunamadı. Sunucu adresini denetleyin
-	The port is not valid.	Bağlantı noktası geçerli değil.
+	The highest download speed in MB/s, for all accounts together.	Tüm hesapların toplamı için MB/sn cinsinden en yüksek indirme hızı.
+	The highest upload speed in MB/s, for all accounts together.	Tüm hesapların toplamı için MB/sn cinsinden en yüksek yükleme hızı.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Sunucu bu bilgisayarın anahtarını kabul etmiyor. Bu hesabın eşitlemesi, yeniden oturum açana kadar bekler.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	"{name}" hesabının sunucusu bu bilgisayarın anahtarını kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	paylaşılan klasör NAS'ta yok. Paylaşılan bir klasörün adını yazın, örneğin home veya photo
+	The sync starts after the sync that runs now.	Eşitleme, şu anki eşitleme bittikten sonra başlar.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Bu API anahtarı "{old}" kullanıcısının değil, "{user}" pixeldrain kullanıcısının. "{old}" kullanıcısının bir anahtarıyla yeniden oturum açın. "{user}" kullanıcısının dosyalarını eşitlemek için yeni bir hesap ekleyin.
-	this user has no permission to read the shared folder	bu kullanıcının paylaşılan klasörü okuma izni yok
 	This value is not valid.	Bu değer geçerli değil.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Başka bir Google uygulaması kullanmak için onun istemci kimliğini ve istemci gizli anahtarını yazın. Google uygulamanızı korumak için iki alanı da boş bırakın.
 	Type a new API key.	Yeni bir API anahtarı yazın.
 	Type a new access key. The server and the bucket stay the same.	Yeni bir erişim anahtarı yazın. Sunucu ve bucket aynı kalır.
-	Type a port from 1 to 65535.	1 ile 65535 arasında bir bağlantı noktası yazın.
 	Type the API key.	API anahtarını yazın.
 	Type the access key ID and the secret access key.	Erişim anahtarı kimliğini ve gizli erişim anahtarını yazın.
-	Type the user name and the password.	Kullanıcı adını ve parolayı yazın.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	NAS'ta paylaşılan klasöre erişimi olan bir kullanıcı kullanın. SMB açık olmalıdır: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	NAS'ta paylaşılan klasöre erişimi olan bir kullanıcı kullanın. SMB açık olmalıdır: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Yükleme sınırı
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	S3 protokolüyle çalışan bir depolama kullanın, örneğin Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner veya MinIO. Bucket mevcut olmalıdır: DriveCraft bucket oluşturmaz.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	başka bir program şu anda sunucudaki .ssh/authorized_keys dosyasını değiştiriyor. Daha sonra yeniden deneyin.
 	bucket/folder	bucket/klasör
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Klasörü değiştirirseniz sonraki eşitleme yeni klasörü doldurur. Eski klasör olduğu gibi kalır.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	iPhone'unuz web'deki iCloud verilerinize erişim isterse "İzin Ver" seçeneğini bir kez seçin. Sonra bekleyin: Apple'ın yanıtı bir dakika sürebilir.
 	In its settings, sign out, or unlink this computer.	Uygulamanın ayarlarında oturumu kapatın veya bu bilgisayarın bağlantısını kaldırın.
-	Included	Dahil
 	Its first sync starts after you choose the folders for this computer.	İlk eşitlemesi, bu bilgisayar için klasörleri seçtikten sonra başlar.
 	kDrive did not give the list of your drives: {error}	kDrive sürücülerinizin listesini vermedi: {error}
 	Keep the folder on this computer	Klasörü bu bilgisayarda tut
@@ -235,7 +257,6 @@
 	Nothing yet.	Henüz bir şey yok.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	DriveCraft, günde bir kez GitHub'a yeni bir sürüm olup olmadığını sorar. Sizinle ilgili hiçbir veri göndermez. Homebrew, Scoop, Flatpak ve AUR, DriveCraft'ı kendileri günceller.
 	Only on this computer. This folder does not sync.	Yalnızca bu bilgisayarda. Bu klasör eşitlenmez.
-	Only online	Yalnızca çevrimiçi
 	Open	Aç
 	Open DriveCraft	DriveCraft'ı aç
 	Open DriveCraft folder	DriveCraft klasörünü aç
@@ -287,10 +308,7 @@
 	Sync now	Şimdi eşitle
 	Sync problem	Eşitleme sorunu
 	Sync problem in {name}	{name} hesabında eşitleme sorunu
-	Sync to this computer	Bu bilgisayara eşitle
-	Sync {name} to this computer	{name} klasörünü bu bilgisayara eşitle
 	Sync, appearance, and language, for all accounts.	Tüm hesaplar için eşitleme, görünüm ve dil.
-	Synced	Eşitlendi
 	Syncing {name}	{name} hesabı eşitleniyor
 	Syncing {name} now	{name} hesabı şu anda eşitleniyor
 	Syncing · {status}	Eşitleniyor · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	DriveCraft program dosyasının klasörü yok
 	The folder of this account is now {folder}.	Bu hesabın klasörü artık {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	{folder} klasörü yok. Taşıdıysanız veya yeniden adlandırdıysanız bu hesabın ayarlarında yeniden seçin. O zamana kadar DriveCraft onu eşitlemez.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} bir bağlantı. Orada yeniden gerçek bir klasör olana kadar DriveCraft bu hesabı eşitlemez.
 	The installation is not complete. Install DriveCraft again.	Kurulum tamamlanmamış. DriveCraft'ı yeniden kurun.
 	the kDrive token is not valid	kDrive belirteci geçerli değil
 	The name in DriveCraft. It does not change the folder.	DriveCraft'taki ad. Klasörü değiştirmez.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	oturum açma çok uzun sürdü. Yeniden deneyin.
 	The sync failed: {error}	Eşitleme başarısız oldu: {error}
 	The sync is complete. Nothing changed.	Eşitleme tamamlandı. Hiçbir şey değişmedi.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Eşitleme kuralları değişti, bu yüzden bu eşitleme tüm dosyaları yeniden karşılaştırıyor. Hiçbir şeyi silmez.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	Eşitleme, DriveCraft'ın eşitleyemediği dosyalarda durdu. DriveCraft eşitlemeyi yeniden başlatır ve bu dosyaları atlar.
 	The sync stopped: {reason}	Eşitleme durdu: {reason}
 	Theme	Tema
@@ -347,6 +365,7 @@
 	Uses rclone {version}	rclone {version} kullanır
 	View all	Tümünü gör
 	Wait until the app shows that your files are up to date.	Uygulama dosyalarınızın güncel olduğunu gösterene kadar bekleyin.
+	Answer the question about the changed files in Overview, then change the folder.	Önce Genel Bakış sayfasında değişen dosyalarla ilgili soruyu yanıtlayın, sonra klasörü değiştirin.
 	Wait until the sync is complete, then change the folder.	Eşitleme tamamlanana kadar bekleyin, sonra klasörü değiştirin.
 	Wait until the sync is complete, then sign in again.	Eşitleme tamamlanana kadar bekleyin, sonra yeniden oturum açın.
 	Wait until the sync of this account is complete, then sign out.	Bu hesabın eşitlemesi tamamlanana kadar bekleyin, sonra oturumu kapatın.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider}, DriveCraft'ın "{folder}" klasörünü okumasına izin vermiyor, bu yüzden eşitleme duruyor. Bu bilgisayardaki klasörde dosyalar var. Bu klasörün eşitlenmesini durdurmak için dosyaları başka bir klasöre taşıyın.
 	{provider} does not report the storage use.	{provider} depolama kullanımını bildirmiyor.
 	{provider} does not use a password.	{provider} parola kullanmıyor.
-	{provider} does not use a shared folder.	{provider} paylaşılan klasör kullanmaz.
 	{provider} does not use an API key.	{provider} API anahtarı kullanmıyor.
 	{provider} does not use an access key.	{provider} erişim anahtarı kullanmıyor.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider}, "{name}" hesabının oturumunu sonlandırdı. Eşitlemeye devam etmek için yeniden oturum açın.
@@ -404,22 +422,122 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
-	App password	Uygulama parolası
-	Cannot connect the account. Check the server address.	Hesap bağlanamıyor. Sunucu adresini kontrol edin.
-	DriveCraft keeps the app password on this computer	DriveCraft uygulama parolasını bu bilgisayarda tutar
-	Email address	E-posta adresi
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork sunucusu uygulama parolasını kabul etmiyor. Bu hesabın eşitlemesi, yeniden oturum açana kadar bekler.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	"{name}" hesabının Deskwork sunucusu uygulama parolasını kabul etmiyor. Eşitlemeye devam etmek için yeniden oturum açın.
-	The address of the Deskwork mail server, for example mail.firm.example.	Deskwork posta sunucusunun adresi, örneğin mail.firm.example.
-	Type your email address and the app password.	E-posta adresinizi ve uygulama parolasını yazın.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	İş e-posta adresinizi ve Deskwork sunucusundan bir uygulama parolasını kullanın. Bu bilgisayar sunucuya erişebilmelidir, örneğin büronun VPN'i üzerinden.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV'da oturum yoktur, bu yüzden rclone her eşitlemede uygulama parolasına ihtiyaç duyar. Parola DriveCraft'ın rclone dosyasında kalır ve yalnızca kullanıcı hesabınız onu okuyabilir. Bu bilgisayarın erişimini durdurmak için Deskwork sunucusunda uygulama parolasını silin.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	sunucuya bağlantı yok. Sunucu adresini ve bu bilgisayarın sunucuya erişebildiğini kontrol edin (örneğin büronun VPN'i üzerinden)
-	the server did not accept the email address or the app password	sunucu e-posta adresini veya uygulama parolasını kabul etmedi
-	the server was not found. Check the server address	sunucu bulunamadı. Sunucu adresini kontrol edin
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	bu adreste Deskwork dosyası yok. Deskwork posta sunucusunun adresini yazın, örneğin mail.firm.example
+	"{file}" is now on this computer.	"{file}" artık bu bilgisayarda.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	"{file}" yalnızca çevrimiçi, ancak bu bilgisayarda bu adda bir dosya var. DriveCraft yerel dosyaya bir çakışma adı verir ve onu eşitler.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" yalnızca çevrimiçi kalır. Bu bilgisayarda "{other}" zaten var ve iki ad yalnızca büyük/küçük harf bakımından farklı. İkisini de eşitlemek için birini çevrimiçi olarak yeniden adlandırın.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	"{folder}" çevrimiçi listelenemiyor, bu yüzden yer tutucuları olduğu gibi kalıyor: {error}
+	Cannot open {file}: {error}	{file} açılamıyor: {error}
+	Cannot remove the placeholders of {folder}: {error}	{folder} klasörünün yer tutucuları kaldırılamıyor: {error}
+	Cannot update the placeholder of {path}: {error}	{path} yer tutucusu güncellenemiyor: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft bu yer tutucuyu tanımıyor. Sonraki eşitleme yer tutucuları günceller.
+	cannot read the list of the files that are only online	yalnızca çevrimiçi olan dosyaların listesi okunamıyor
+	this file is not in the folder of an account	bu dosya bir hesabın klasöründe değil
+	this is not a placeholder of DriveCraft	bu bir DriveCraft yer tutucusu değil
+	On demand	İsteğe bağlı
+	A parent folder has files on demand, so this folder has them too	Bir üst klasörde dosyalar isteğe bağlı, bu yüzden bu klasörde de
+	The files show as placeholders. A file downloads when you open its placeholder.	Dosyalar yer tutucu olarak görünür. Bir dosya, yer tutucusunu açtığınızda indirilir.
+	"{file}" is deleted online too.	"{file}" çevrimiçi de silindi.
+	"{file}" is now "{target}" online too.	"{file}" artık çevrimiçi de "{target}".
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	"{file}" bu bilgisayarda kalıyor, çünkü DriveCraft onu çevrimiçi dosyayla karşılaştıramıyor: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Sonraki eşitlemeden sonra, çevrimiçi olanla aynı dosyalar yeniden yer tutucu olur.
+	All files of the folder are on this computer.	Klasörün tüm dosyaları bu bilgisayarda.
+	Cannot delete the files online: {error}	Dosyalar çevrimiçi silinemiyor: {error}
+	Cannot delete {file} online: {error}	{file} çevrimiçi silinemiyor: {error}
+	Cannot download {file}: {error}	{file} indirilemiyor: {error}
+	Cannot free the space of {file}: {error}	{file} dosyasının alanı boşaltılamıyor: {error}
+	Cannot free up space: {error}	Alan boşaltılamıyor: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	{file} çevrimiçi {target} konumuna taşınamıyor, çünkü {target} çevrimiçi var.
+	Cannot move {file} to {target} online: {error}	{file} çevrimiçi {target} konumuna taşınamıyor: {error}
+	Delete online	Çevrimiçi sil
+	Downloading "{file}"…	"{file}" indiriliyor…
+	Keep online	Çevrimiçi tut
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	Dosyalar hâlâ çevrimiçi. Onları çevrimiçi de silmek istiyor musunuz? {provider} hizmetinde çöp kutusu yok: dosyaları geri alamazsınız.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	Dosyalar hâlâ çevrimiçi. Onları çevrimiçi de silmek istiyor musunuz? {provider}, silinen dosyaları birkaç gün çöp kutusunda tutar.
+	The files stay online. Their placeholders come back at the next sync.	Dosyalar çevrimiçi kalıyor. Yer tutucuları sonraki eşitlemede geri gelir.
+	The folder is not on this computer.	Klasör bu bilgisayarda değil.
+	The placeholders come back at the next sync.	Yer tutucular sonraki eşitlemede geri gelir.
+	the provider gave no modification time	sağlayıcı bir değiştirme zamanı vermedi
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	sağlayıcının bu dosya için hash değeri ve değiştirme zamanı yok, bu yüzden DriveCraft onu karşılaştıramıyor
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	{n} dosyanın alanı boş. Dosya artık yalnızca çevrimiçi.|{n} dosyanın alanı boş. Dosyalar artık yalnızca çevrimiçi.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	{n} öğe sildiniz. DriveCraft onu çevrimiçi silmeden önce sorar.|{n} öğe sildiniz. DriveCraft onları çevrimiçi silmeden önce sorar.
+@plural	and {n} more|and {n} more	ve {n} tane daha|ve {n} tane daha
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} dosya bu bilgisayarda kalıyor, çünkü çevrimiçi dosyayla aynı değil.|{n} dosya bu bilgisayarda kalıyor, çünkü çevrimiçi dosyalarla aynı değiller.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{name} içinde {n} öğe silindi|{name} içinde {n} öğe silindi
+	A folder in this folder syncs. Set that folder to Off first.	Bu klasördeki bir klasör eşitleniyor. Önce o klasörü Kapalı olarak ayarlayın.
+	Frees space at next sync	Boşaltılacak
+	Off	Kapalı
+	On	Açık
+	You can select this after the next sync.	Bunu sonraki eşitlemeden sonra seçebilirsiniz.
+	{name}: {state}	{name}: {state}
+	Files in the root	Kök klasördeki dosyalar
+	The files in the root of the account sync to this computer.	Hesabın kök klasöründeki dosyalar bu bilgisayarla eşitlenir.
+	The file opens when the download is complete.	Dosya, indirme tamamlanınca açılır.
+	{done} of {total}	{done} / {total}
+@plural	Downloading {n} file|Downloading {n} files	{n} dosya indiriliyor|{n} dosya indiriliyor
+	Freeing up space…	Alan boşaltılıyor…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Alan boşaltılıyor: {done}/{n} dosya|Alan boşaltılıyor: {done}/{n} dosya
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	"{file}" bu bilgisayarda kalıyor, çünkü klasöründe isteğe bağlı dosyalar yok. Önce klasörü İsteğe bağlı olarak ayarlayın.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	"{folder}" bir klasör. Tüm dosyalarını indirmek için DriveCraft içinde Açık olarak ayarlayın.
+	Keep only online	Yalnızca çevrimiçi tut
+	Keep the files of {name} only online	{name} dosyalarını yalnızca çevrimiçi tut
+	A file with the original name is on this computer. Move it, then try again.	Bu bilgisayarda özgün ada sahip bir dosya var. Dosyayı taşıyın, sonra yeniden deneyin.
+	Cannot keep the version of "{file}": {error}	"{file}" sürümü tutulamıyor: {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft "{file}" dosyasının tüm sürümlerini tutar.
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft "{file}" dosyasının bir sürümünü tutar. Diğer sürümler Çöp Sepeti'nde. Sonraki eşitleme değişikliği çevrimiçine gönderir.
+	This version is not on this computer any more.	Bu sürüm artık bu bilgisayarda değil.
+	Choose the version to keep	Tutulacak sürümü seçin
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Bu dosyalar iki eşitleme arasında bu bilgisayarda ve {provider} içinde değişti. DriveCraft diğer sürümleri Çöp Sepeti'ne taşır ve sonraki eşitleme onları çevrimiçinde siler.
+	Close	Kapat
+	Keep all	Tümünü tut
+	All versions stay, each with its own name.	Tüm sürümler kalır, her biri kendi adıyla.
+	From this computer	Bu bilgisayardan
+	From {provider}	{provider} kaynağından
+	Version	Sürüm
+	Changed {time}	Değiştirilme: {time}
+	Keep this version	Bu sürümü tut
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{name} içinde {n} çakışma|{name} içinde {n} çakışma
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Bu dosyalar bu bilgisayarda ve çevrimiçinde değişti. DriveCraft siz birini seçene kadar tüm sürümleri tutar.
+	Resolve conflicts	Çakışmaları çöz
+	Folder for new accounts	Yeni hesapların klasörü
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Her yeni hesap bunun içinde bir klasör alır. Mevcut hesapların klasörleri yerinde kalır.
+	Use default	Varsayılanı kullan
+	New accounts get a folder in {folder}.	Yeni hesaplar {folder} içinde bir klasör alır.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	{folder} klasörünü bir hesap eşitliyor. Bir hesabın klasöründe olmayan bir klasör seçin.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	{folder} yok. Diskini bağlayın veya Ayarlar'da yeni hesaplar için başka bir klasör seçin.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft, Koofr hesabınızın parolasına değil, ayrı bir parolaya ihtiyaç duyar. Bu parolayı Koofr web sitesinde oluşturun, ardından buraya yapıştırın.
+	Make an app password	Uygulama parolası oluştur
+	App password (not your account password)	Uygulama parolası (hesap parolanız değil)
+	Type a new app password for {user}.	{user} için yeni bir uygulama parolası yazın.
+	DriveCraft keeps the app password on this computer	DriveCraft uygulama parolasını bu bilgisayarda saklar
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} hizmetinde oturum yoktur, bu yüzden rclone her eşitlemede uygulama parolasına ihtiyaç duyar. Parola DriveCraft'ın rclone dosyasında kalır ve bu dosyayı yalnızca kullanıcı hesabınız okuyabilir. Parolayı {provider} web sitesinde istediğiniz zaman iptal edebilirsiniz.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	Uygulama parolası çalışmıyor. Bu hesabın eşitlemesi, yeni bir uygulama parolasıyla yeniden oturum açana kadar bekler.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	"{name}" hesabının uygulama parolası çalışmıyor. Eşitlemeye devam etmek için yeni bir uygulama parolasıyla yeniden oturum açın.
 	{provider} does not use an app password.	{provider} uygulama parolası kullanmıyor.
+	Type the email and the app password.	E-postayı ve uygulama parolasını yazın.
+	Koofr does not accept this email or app password	Koofr bu e-postayı veya uygulama parolasını kabul etmiyor
+	no connection to Koofr	Koofr ile bağlantı yok
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr, dosya türü tehlikeli olabileceği için uygulamaların "{file}" dosyasını indirmesine izin vermiyor. DriveCraft bu dosyayı atlar. Dosya Koofr'da kalır.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	"{file}" bu bilgisayarda ve Koofr'da aynı değil ve Koofr, uygulamaların bu dosyayı indirmesine izin vermiyor. DriveCraft bu dosyayı eşitlemiyor. Eşitlemek için dosyayı bu bilgisayarda yeniden adlandırın veya Koofr'da silin.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	"{folder}" bu bilgisayarda kalıyor, çünkü "{file}" eşitlenmiyor ve çevrimiçi dosyayla aynı değil. Bu dosyayı başka bir klasöre taşıyın, sonra klasörü yeniden kapatın.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft "{name}" hesabında oturumu kapatmadı, çünkü "{file}" eşitlenmiyor ve çevrimiçi dosyayla aynı değil. Bu dosyayı başka bir klasöre taşıyın, sonra oturumu yeniden kapatın.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} dosya bu bilgisayarda kalıyor, çünkü Koofr uygulamaların bu dosya türünü indirmesine izin vermiyor.|{n} dosya bu bilgisayarda kalıyor, çünkü Koofr uygulamaların bu dosya türünü indirmesine izin vermiyor.
+	Cannot move "{file}" to the Trash: {error}	"{file}" Çöp Sepeti'ne taşınamıyor: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} dosya aynı anda değişti. DriveCraft eşitlemeden önce sorar.|{n} dosya aynı anda değişti. DriveCraft eşitlemeden önce sorar.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{name} hesabında dosyalarınızdan {n} tanesi aynı anda değişti veya silindi|{name} hesabında dosyalarınızdan {n} tanesi aynı anda değişti veya silindi
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Bu değişiklikleri siz yaptıysanız eşitleyin. Yapmadıysanız bir program dosyalarınıza zarar vermiş olabilir: önce onlara bakın. Yeni dosyalar ve diğer tüm dosyalar her zamanki gibi eşitlenir.
+	I made these changes: sync them	Bu değişiklikleri ben yaptım: eşitle
+	About DriveCraft	DriveCraft hakkında
+	About	Hakkında
+	Contributors	Katkıda bulunanlar
+	Licenses	Lisanslar
+	An open source client for your cloud storage, written in Rust.	Bulut depolamanız için Rust ile yazılmış açık kaynaklı bir istemci.
+	Website	Web sitesi
+	Report a problem	Sorun bildir
+	Sponsor	Destek ol
+	All contributors on GitHub	GitHub'daki tüm katkıda bulunanlar
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	{provider} ile diğer bulut hizmetlerine göre daha az güvenlik denetimi çalışır. Dosyalarınızın bir yedeğini saklayın.
 	Share a file with a client	Bir dosyayı müvekkille paylaş
 	Select a file in a matter folder. The Deskwork hub opens in your browser to make the link.	Bir dava klasöründe bir dosya seçin. Deskwork merkezi bağlantıyı oluşturmak için tarayıcıda açılır.
 	Share a file…	Bir dosya paylaş…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Müvekkille yalnızca firmanın belgelerindeki bir dava klasöründe bulunan dosya paylaşılabilir.
+	Cannot open the file selection: {error}	Dosya seçimi açılamıyor: {error}
