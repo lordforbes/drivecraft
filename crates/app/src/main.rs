@@ -1572,14 +1572,11 @@ pub fn file_manager_name() -> &'static str {
 
 /// Opens a web page in the default browser.
 pub fn open_url(url: &str) {
-    let program = if cfg!(target_os = "macos") {
-        "open"
-    } else if cfg!(windows) {
-        "explorer"
-    } else {
-        "xdg-open"
-    };
-    let _ = std::process::Command::new(program).arg(url).spawn();
+    let (program, before) = craft::browser(std::env::consts::OS);
+    let _ = std::process::Command::new(program)
+        .args(before)
+        .arg(url)
+        .spawn();
 }
 
 pub fn open_in_file_manager(path: &Path) {
@@ -1590,6 +1587,8 @@ pub fn open_in_file_manager(path: &Path) {
     } else {
         "xdg-open"
     };
+    // One kind of separator: Explorer reads a "/" as an option.
+    let path: PathBuf = path.components().collect();
     let _ = std::process::Command::new(program).arg(path).spawn();
 }
 
