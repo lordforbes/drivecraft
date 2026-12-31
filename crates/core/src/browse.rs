@@ -352,18 +352,28 @@ pub fn drives(a: &Account) -> Drives {
         .filter(|name| name.contains('@'))
         .collect();
     names.sort();
-    for name in names {
-        let matters = format!("{name}/{MATTERS}");
-        let open = ondemand::local_kind(&a.local_dir, &matters) == Local::Folder;
-        let closed =
-            ondemand::local_kind(&a.local_dir, &format!("{matters}{SUFFIX}")) == Local::Placeholder;
-        if found.firm.is_none() && (open || closed) {
-            found.firm = Some(name);
-            found.matters_closed = !open;
-        } else {
-            found.own.push(name);
+    // Some(true) for an open folder, Some(false) for one that is not open yet.
+    let folder = |drive: &str, name: &str| {
+        let path = format!("{drive}/{name}");
+        if ondemand::local_kind(&a.local_dir, &path) == Local::Folder {
+            return Some(true);
         }
-    }
+        let closed = ondemand::local_kind(&a.local_dir, &format!("{path}{SUFFIX}"));
+        (closed == Local::Placeholder).then_some(false)
+    };
+    // The hub makes both folders in the drive of the firm. A person can have
+    // a folder "Matters" too.
+    let firm = names
+        .iter()
+        .filter(|n| folder(n, MATTERS).is_some())
+        .max_by_key(|n| (folder(n, TEAM).is_some(), std::cmp::Reverse(*n)))
+        .cloned();
+    found.matters_closed = firm
+        .as_ref()
+        .is_some_and(|f| folder(f, MATTERS) == Some(false));
+    found.own = names;
+    found.own.retain(|n| Some(n) != firm.as_ref());
+    found.firm = firm;
     found
 }
 
@@ -702,6 +712,25 @@ mod tests {
                 ("M-1051", "Osei", Place::Online),
             ]
         );
+    }
+
+    /// A person can have a folder with this name in the own drive too. The
+    /// hub makes `Matters` and `Team` in the drive of the firm.
+    #[test]
+    fn an_own_matters_folder_is_not_the_firm() {
+        for team in ["Team/rota.xlsx", "Team.drivecraft"] {
+            let a = account(
+                "own-matters",
+                &[
+                    "anna@x.test/Matters/M-1 A/a",
+                    "documents@x.test/Matters/M-1042 B/b",
+                    &format!("documents@x.test/{team}"),
+                ],
+            );
+            let drives = drives(&a);
+            assert_eq!(drives.firm.as_deref(), Some(FIRM), "{team}");
+            assert_eq!(drives.own, ["anna@x.test"]);
+        }
     }
 
     #[test]
