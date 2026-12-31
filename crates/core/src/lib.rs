@@ -3,6 +3,7 @@
 
 pub mod address;
 pub mod base_dirs;
+pub mod browse;
 pub mod conflicts;
 pub mod deskwork;
 pub mod engine;
@@ -23,6 +24,7 @@ pub mod pixeldrain;
 pub mod providers;
 pub mod rclone;
 pub mod reconcile;
+pub mod recycle;
 pub mod s3;
 pub mod settings;
 pub mod sftp;

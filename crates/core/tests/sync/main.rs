@@ -21,5 +21,6 @@ mod interrupted;
 mod issues;
 mod letter_case;
 mod placeholders;
+mod recycle;
 mod resync;
 mod speed_limit;

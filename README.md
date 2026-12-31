@@ -617,6 +617,8 @@ A Hetzner Storage Box is an SFTP server. Type its address (for example `u123456.
 - WebDAV has no sign-in session, so rclone needs the app password for each sync. DriveCraft keeps it in the rclone file (obscured, readable only by your user account). To stop the access of this computer, delete the app password on the server.
 - When the app password stops working, DriveCraft shows "The Deskwork server does not accept the app password" and asks you to sign in again. Then you type a new app password. The server and the email address stay the same.
 - rclone reads the modification times of the server, so the newer version wins. The server keeps its own time of an upload, so after an upload DriveCraft gives that time to the file on this computer. The content does not change.
+- **Files** shows the matters of the firm and the files in each one. **Edit in WordCraft** (or GridCraft, DeckCraft, PdfCraft) opens a file in its app, and DriveCraft sends the change a few seconds after you save. You can also make, rename, share, and delete files there.
+- A file that you delete goes to the **Recycle bin** of its drive, also when you delete it in the file manager. Restore it on the page **Recycle bin**. All people of the firm see the bin of the shared drive. Only DriveCraft moves files to the bin: a different WebDAV app deletes a file for ever. Nothing empties the bin yet.
 - Deskwork is for the network of the firm. From outside, use the VPN of the firm.
 
 **Koofr:** you type the email of your Koofr account and an app password.

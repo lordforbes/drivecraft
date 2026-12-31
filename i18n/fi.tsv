@@ -541,3 +541,73 @@ unit	{n} TB	{n} Tt
 	Share a file…	Jaa tiedosto…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Asiakkaalle voi jakaa vain tiedoston, joka on yrityksen asiakirjojen asiakansiossa.
 	Cannot open the file selection: {error}	Tiedoston valintaa ei voi avata: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	"{file}" siirtyy roskakoriin. Voit palauttaa sen sieltä.
+	A name cannot have these characters: {characters}	Nimessä ei voi olla näitä merkkejä: {characters}
+	All matters	Kaikki asiat
+	All projects	Kaikki projektit
+	Ask Legwork about it	Kysy Legworkilta
+	Cannot delete {file}: {error}	Kohdetta {file} ei voi poistaa: {error}
+	Cannot move the deleted files to the recycle bin	Poistettuja tiedostoja ei voi siirtää roskakoriin
+	Cannot restore {file}: {error}	Kohdetta {file} ei voi palauttaa: {error}
+	Clear the search	Tyhjennä haku
+	Create	Luo
+	Delete	Poista
+	Delete this file?	Poistetaanko tämä tiedosto?
+	Deleted by {name}	Poistaja: {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft poistaa tiedoston "{file}" tältä tietokoneelta ja verkosta seuraavassa synkronoinnissa.
+	DriveCraft does not delete this folder.	DriveCraft ei poista tätä kansiota.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft löytää nimiä, ja vain avaamistasi kansioista. Hae kaikkien asiakirjojen sisällöstä Deskworkin haulla.
+	DriveCraft gets the list…	DriveCraft hakee luetteloa…
+	DriveCraft has a question	DriveCraftilla on kysymys
+	Edit in {app}	Muokkaa: {app}
+	Find a file	Etsi tiedosto
+	Find a matter or file	Etsi asia tai tiedosto
+	Find a project or file	Etsi projekti tai tiedosto
+	Here	Täällä
+	Keep on this computer	Pidä tällä tietokoneella
+	Matters	Asiat
+	My documents	Omat asiakirjat
+	New	Uusi
+	New document	Uusi asiakirja
+	New folder	Uusi kansio
+	New spreadsheet	Uusi laskentataulukko
+	Nothing found.	Mitään ei löytynyt.
+	On this computer and online	Tällä tietokoneella ja verkossa
+	Online	Verkossa
+	Only online. It downloads when you open it.	Vain verkossa. Se ladataan, kun avaat sen.
+	Open the matter	Avaa asia
+	Open the project	Avaa projekti
+	Other storage	Muu tallennustila
+	Pin	Kiinnitä
+	Projects	Projektit
+	Recent files	Viimeisimmät tiedostot
+	Recycle bin	Roskakori
+	Refresh	Päivitä
+	Restore	Palauta
+	Restricted matters keep their files in Paperwork, so they do not show here.	Rajattujen asioiden tiedostot ovat Paperworkissa, joten ne eivät näy täällä.
+	Select a file to see what you can do with it.	Valitse tiedosto, niin näet, mitä voit tehdä sille.
+	Sending	Lähetetään
+	Share with the client	Jaa asiakkaalle
+	Show in {file_manager}	Näytä: {file_manager}
+	Some here	Osa täällä
+	Sync settings	Synkronointi
+	Syncing	Synkronoidaan
+	Team documents	Tiimin asiakirjat
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Toimiston asiakirjat eivät ole tällä tietokoneella. Ota ne käyttöön tämän tilin kansioissa.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Tiedostot ovat vielä verkossa. Haluatko siirtää ne roskakoriin? Voit palauttaa ne sieltä.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Sinun tai kollegojesi poistamat tiedostot. Toimiston roskakori on kaikille toimistossa, ja omien asiakirjojesi roskakori on vain sinulle.
+	The recycle bin is empty.	Roskakori on tyhjä.
+	The sync does not work	Synkronointi ei toimi
+	This folder has no files.	Tässä kansiossa ei ole tiedostoja.
+	This folder has no page in Deskwork.	Tällä kansiolla ei ole sivua Deskworkissa.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Tämä kansio ei ole tällä tietokoneella. Joku on voinut siirtää tai poistaa sen.
+	This name exists already. Type a different name.	Tämä nimi on jo olemassa. Kirjoita toinen nimi.
+	This name is not possible. Type a different name.	Tämä nimi ei ole mahdollinen. Kirjoita toinen nimi.
+	To send	Lähetettävä
+	Today {time}	Tänään {time}
+	Type a name.	Kirjoita nimi.
+	Unpin	Irrota
+	Your last change is not online yet.	Viimeisin muutoksesi ei ole vielä verkossa.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} poistettu tiedosto on roskakorissa.|{n} poistettua tiedostoa on roskakorissa.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	{n} tiedosto puuttuu tältä tietokoneelta, yli puolet tiedostoista. DriveCraft ei poistanut sitä verkosta. Palauta se toiminnolla Täysi uudelleensynkronointi.|{n} tiedostoa puuttuu tältä tietokoneelta, yli puolet tiedostoista. DriveCraft ei poistanut niitä verkosta. Palauta ne toiminnolla Täysi uudelleensynkronointi.
+@plural	{n} file is restored.|{n} files are restored.	{n} tiedosto on palautettu.|{n} tiedostoa on palautettu.

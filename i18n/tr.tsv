@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Bir dosya paylaş…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Müvekkille yalnızca firmanın belgelerindeki bir dava klasöründe bulunan dosya paylaşılabilir.
 	Cannot open the file selection: {error}	Dosya seçimi açılamıyor: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	"{file}" çöp kutusuna gider. Oradan geri yükleyebilirsiniz.
+	A name cannot have these characters: {characters}	Bir adda şu karakterler olamaz: {characters}
+	All matters	Tüm davalar
+	All projects	Tüm projeler
+	Ask Legwork about it	Legwork'e sor
+	Cannot delete {file}: {error}	{file} silinemiyor: {error}
+	Cannot move the deleted files to the recycle bin	Silinen dosyalar çöp kutusuna taşınamıyor
+	Cannot restore {file}: {error}	{file} geri yüklenemiyor: {error}
+	Clear the search	Aramayı temizle
+	Create	Oluştur
+	Delete	Sil
+	Delete this file?	Bu dosya silinsin mi?
+	Deleted by {name}	Silen: {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft, "{file}" dosyasını bu bilgisayardan, sonraki eşitlemede de çevrimiçi olarak siler.
+	DriveCraft does not delete this folder.	DriveCraft bu klasörü silmez.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft adları bulur, ve yalnızca açtığınız klasörlerde. Tüm belgelerin içeriğinde aramak için Deskwork'teki aramayı kullanın.
+	DriveCraft gets the list…	DriveCraft listeyi alıyor…
+	DriveCraft has a question	DriveCraft'ın bir sorusu var
+	Edit in {app}	{app} ile düzenle
+	Find a file	Dosya bul
+	Find a matter or file	Dava veya dosya bul
+	Find a project or file	Proje veya dosya bul
+	Here	Burada
+	Keep on this computer	Bu bilgisayarda tut
+	Matters	Davalar
+	My documents	Belgelerim
+	New	Yeni
+	New document	Yeni belge
+	New folder	Yeni klasör
+	New spreadsheet	Yeni hesap tablosu
+	Nothing found.	Hiçbir şey bulunamadı.
+	On this computer and online	Bu bilgisayarda ve çevrimiçi
+	Online	Çevrimiçi
+	Only online. It downloads when you open it.	Yalnızca çevrimiçi. Açtığınızda indirilir.
+	Open the matter	Davayı aç
+	Open the project	Projeyi aç
+	Other storage	Diğer depolama
+	Pin	Sabitle
+	Projects	Projeler
+	Recent files	Son dosyalar
+	Recycle bin	Çöp kutusu
+	Refresh	Yenile
+	Restore	Geri yükle
+	Restricted matters keep their files in Paperwork, so they do not show here.	Kısıtlı davaların dosyaları Paperwork'te durur, bu yüzden burada görünmez.
+	Select a file to see what you can do with it.	Neler yapabileceğinizi görmek için bir dosya seçin.
+	Sending	Gönderiliyor
+	Share with the client	Müvekkille paylaş
+	Show in {file_manager}	{file_manager} içinde göster
+	Some here	Bir kısmı burada
+	Sync settings	Eşitleme
+	Syncing	Eşitleniyor
+	Team documents	Ekip belgeleri
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Büronun belgeleri bu bilgisayarda değil. Bu hesabın klasörlerinden açın.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Dosyalar hâlâ çevrimiçi. Çöp kutusuna taşımak istiyor musunuz? Oradan geri yükleyebilirsiniz.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Sizin veya meslektaşlarınızın sildiği dosyalar. Büronun çöp kutusu bürodaki herkes içindir, belgelerinizin çöp kutusu yalnızca sizin içindir.
+	The recycle bin is empty.	Çöp kutusu boş.
+	The sync does not work	Eşitleme çalışmıyor
+	This folder has no files.	Bu klasörde dosya yok.
+	This folder has no page in Deskwork.	Bu klasörün Deskwork'te sayfası yok.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Bu klasör bu bilgisayarda değil. Biri taşımış veya silmiş olabilir.
+	This name exists already. Type a different name.	Bu ad zaten var. Başka bir ad yazın.
+	This name is not possible. Type a different name.	Bu ad kullanılamaz. Başka bir ad yazın.
+	To send	Gönderilecek
+	Today {time}	Bugün {time}
+	Type a name.	Bir ad yazın.
+	Unpin	Sabitlemeyi kaldır
+	Your last change is not online yet.	Son değişikliğiniz henüz çevrimiçi değil.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} silinen dosya çöp kutusunda.|{n} silinen dosya çöp kutusunda.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	Bu bilgisayarda {n} dosya eksik, dosyaların yarısından fazlası. DriveCraft onu çevrimiçi silmedi. Geri almak için Tam yeniden eşitleme'yi kullanın.|Bu bilgisayarda {n} dosya eksik, dosyaların yarısından fazlası. DriveCraft onları çevrimiçi silmedi. Geri almak için Tam yeniden eşitleme'yi kullanın.
+@plural	{n} file is restored.|{n} files are restored.	{n} dosya geri yüklendi.|{n} dosya geri yüklendi.

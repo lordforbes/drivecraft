@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Del en fil…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Bare en fil i en saksmappe i firmaets dokumenter kan deles med en klient.
 	Cannot open the file selection: {error}	Kan ikke åpne valget av fil: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	«{file}» havner i papirkurven. Du kan gjenopprette den derfra.
+	A name cannot have these characters: {characters}	Et navn kan ikke ha disse tegnene: {characters}
+	All matters	Alle saker
+	All projects	Alle prosjekter
+	Ask Legwork about it	Spør Legwork om den
+	Cannot delete {file}: {error}	Kan ikke slette {file}: {error}
+	Cannot move the deleted files to the recycle bin	Kan ikke flytte de slettede filene til papirkurven
+	Cannot restore {file}: {error}	Kan ikke gjenopprette {file}: {error}
+	Clear the search	Tøm søket
+	Create	Opprett
+	Delete	Slett
+	Delete this file?	Slette denne filen?
+	Deleted by {name}	Slettet av {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft sletter «{file}» på denne datamaskinen, og på nett ved neste synkronisering.
+	DriveCraft does not delete this folder.	DriveCraft sletter ikke denne mappen.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft finner navn, og bare i mappene du har åpnet. Bruk søket i Deskwork for å søke i innholdet i alle dokumenter.
+	DriveCraft gets the list…	DriveCraft henter listen…
+	DriveCraft has a question	DriveCraft har et spørsmål
+	Edit in {app}	Rediger i {app}
+	Find a file	Finn en fil
+	Find a matter or file	Finn en sak eller fil
+	Find a project or file	Finn et prosjekt eller en fil
+	Here	Her
+	Keep on this computer	Behold på denne datamaskinen
+	Matters	Saker
+	My documents	Mine dokumenter
+	New	Ny
+	New document	Nytt dokument
+	New folder	Ny mappe
+	New spreadsheet	Nytt regneark
+	Nothing found.	Ingenting funnet.
+	On this computer and online	På denne datamaskinen og på nett
+	Online	På nett
+	Only online. It downloads when you open it.	Bare på nett. Den lastes ned når du åpner den.
+	Open the matter	Åpne saken
+	Open the project	Åpne prosjektet
+	Other storage	Annen lagring
+	Pin	Fest
+	Projects	Prosjekter
+	Recent files	Nylige filer
+	Recycle bin	Papirkurv
+	Refresh	Oppdater
+	Restore	Gjenopprett
+	Restricted matters keep their files in Paperwork, so they do not show here.	Filer i begrensede saker ligger i Paperwork og vises derfor ikke her.
+	Select a file to see what you can do with it.	Velg en fil for å se hva du kan gjøre med den.
+	Sending	Sender
+	Share with the client	Del med klienten
+	Show in {file_manager}	Vis i {file_manager}
+	Some here	Delvis her
+	Sync settings	Synkronisering
+	Syncing	Synkroniserer
+	Team documents	Teamets dokumenter
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Firmaets dokumenter er ikke på denne datamaskinen. Slå dem på i mappene til denne kontoen.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Filene er fortsatt på nett. Vil du flytte dem til papirkurven? Du kan gjenopprette dem derfra.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Filene som du eller kollegene dine har slettet. Firmaets papirkurv er for alle i firmaet, og papirkurven for dokumentene dine er bare for deg.
+	The recycle bin is empty.	Papirkurven er tom.
+	The sync does not work	Synkroniseringen virker ikke
+	This folder has no files.	Denne mappen har ingen filer.
+	This folder has no page in Deskwork.	Denne mappen har ingen side i Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Denne mappen er ikke på denne datamaskinen. Noen kan ha flyttet eller slettet den.
+	This name exists already. Type a different name.	Dette navnet finnes allerede. Skriv et annet navn.
+	This name is not possible. Type a different name.	Dette navnet er ikke mulig. Skriv et annet navn.
+	To send	Skal sendes
+	Today {time}	I dag {time}
+	Type a name.	Skriv et navn.
+	Unpin	Løsne
+	Your last change is not online yet.	Den siste endringen din er ikke på nett ennå.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} slettet fil er i papirkurven.|{n} slettede filer er i papirkurven.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	{n} fil mangler på denne datamaskinen, mer enn halvparten av filene. DriveCraft har ikke slettet den på nett. Bruk Full resynkronisering for å få den tilbake.|{n} filer mangler på denne datamaskinen, mer enn halvparten av filene. DriveCraft har ikke slettet dem på nett. Bruk Full resynkronisering for å få dem tilbake.
+@plural	{n} file is restored.|{n} files are restored.	{n} fil er gjenopprettet.|{n} filer er gjenopprettet.

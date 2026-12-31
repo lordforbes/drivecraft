@@ -10,7 +10,9 @@ mod autostart;
 mod bidi;
 #[cfg(target_os = "linux")]
 mod bundled;
+mod craft;
 mod file_type;
+mod files;
 #[cfg(target_os = "macos")]
 mod finder_progress;
 mod gpu;
@@ -200,6 +202,8 @@ fn wgpu_options(backends: Option<eframe::wgpu::Backends>) -> eframe::WgpuConfigu
 
 #[derive(Clone, PartialEq, Eq)]
 enum Page {
+    /// The files of the matters and accounts (`files.rs`).
+    Files,
     Overview,
     Activity,
     Settings,
@@ -436,6 +440,9 @@ struct App {
     app_icon: Option<egui::TextureHandle>,
 
     page: Page,
+    files: files::Files,
+    /// The last drives that the Files view found, for its sidebar.
+    files_drives: Option<drivecraft_core::browse::Drives>,
     account_tab: AccountTab,
     appearance: Appearance,
 
@@ -548,6 +555,7 @@ impl App {
 
         let (tray_tx, tray_rx) = channel();
         let mut app = App::from_parts(engine, None, tray_rx, appearance);
+        app.files.load_pins(stored.get("pinned-matters"));
         app.tray_tx = Some(tray_tx);
         app.autostart = autostart;
         app.show_request = show_request;
@@ -638,6 +646,8 @@ impl App {
             dock_icon: None,
             app_icon: None,
             page: Page::Overview,
+            files: Default::default(),
+            files_drives: None,
             account_tab: AccountTab::Folders,
             appearance,
             fatal: None,
@@ -697,6 +707,11 @@ impl App {
             .as_ref()
             .map(|s| s.accounts.as_slice())
             .unwrap_or_default()
+    }
+
+    /// The firm works in projects, not in matters (`Settings::projects`).
+    fn has_projects(&self) -> bool {
+        self.settings.as_ref().is_some_and(|s| s.projects)
     }
 
     fn account(&self, id: &str) -> Option<&Account> {
@@ -947,7 +962,12 @@ impl App {
             Event::OpenUrl(url) => open_url(&url),
             // The downloaded file opens with its default program; a
             // folder opens in the file manager.
-            Event::PlaceholderOpened { path, .. } => open_in_file_manager(&path),
+            Event::PlaceholderOpened { account, path } => {
+                if !self.opened_in_view(&account, &path) {
+                    open_in_file_manager(&path);
+                }
+            }
+            Event::DeletedFiles { result, .. } => self.files.bin = Some(result),
             Event::Downloads(list) => {
                 self.downloads = list;
                 #[cfg(target_os = "macos")]
@@ -1010,6 +1030,10 @@ impl App {
         if first {
             self.prefs = Prefs::from_settings(&s);
             self.reset_numbers();
+            // The files come first, when an account syncs already.
+            if added.is_none() && s.accounts.iter().any(|a| !a.awaiting_selection) {
+                self.page = Page::Files;
+            }
         }
         // Forget the state of removed accounts.
         let ids: HashSet<String> = s.accounts.iter().map(|a| a.id.clone()).collect();
@@ -1397,6 +1421,7 @@ impl eframe::App for App {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.handle_events();
         self.handle_dialogs();
+        self.sync_edits(ctx);
         self.handle_tray(ctx);
         // A second start of DriveCraft asks this one to show its window.
         if self.show_request.is_some() {
@@ -1446,6 +1471,7 @@ impl eframe::App for App {
     fn save(&mut self, storage: &mut dyn eframe::Storage) {
         storage.set_string("appearance", self.appearance.key().to_string());
         storage.set_string("language", i18n::selected());
+        storage.set_string("pinned-matters", self.files.stored_pins());
     }
 
     fn on_exit(&mut self) {
@@ -1733,7 +1759,7 @@ mod preview {
         ]
     }
 
-    fn demo_app(page: Page) -> App {
+    pub fn demo_app(page: Page) -> App {
         let (engine, _events) = EngineHandle::detached();
         let (_tx, rx) = channel();
         let mut app = App::from_parts(engine, None, rx, Appearance::System);
@@ -1893,7 +1919,7 @@ mod preview {
     }
 
     /// The tests draw in English, also on a computer in a different language.
-    fn english() {
+    pub fn english() {
         i18n::set_thread_language(Some("en"));
     }
 
@@ -2427,6 +2453,14 @@ mod preview {
     #[ignore = "writes PNG files; run on demand"]
     fn screenshots() {
         english();
+        for dark in [false, true] {
+            for (name, app) in files::tests::demos() {
+                shoot(name, app, dark);
+            }
+            for (name, app) in files::tests::demos().into_iter().take(3) {
+                shoot_sized(&format!("{name}-narrow"), app, dark, 780.0);
+            }
+        }
         let personal = || Page::Account("onedrive".into());
         for dark in [false, true] {
             shoot("overview", demo_synced(Page::Overview), dark);
@@ -2772,6 +2806,12 @@ mod preview {
                 render_at(app, false, size, "screenshots/languages", &file);
             };
             for width in [1080.0, 780.0] {
+                for (name, app) in files::tests::demos() {
+                    shoot(name, app, width);
+                }
+                if std::env::var_os("SCREENSHOT_FILES_ONLY").is_some() {
+                    continue;
+                }
                 shoot("overview", demo_app(Page::Overview), width);
                 shoot("overview-synced", demo_synced(Page::Overview), width);
                 let mut account = demo_app(personal());

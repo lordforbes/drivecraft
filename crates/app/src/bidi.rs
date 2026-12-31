@@ -50,6 +50,15 @@ pub fn sidebar(id: &str, ui: &Ui) -> eframe::egui::Panel {
     }
 }
 
+/// A panel at the end edge, on the other side of the sidebar.
+pub fn end_panel(id: &str, ui: &Ui) -> eframe::egui::Panel {
+    if rtl(ui) {
+        eframe::egui::Panel::left(id)
+    } else {
+        eframe::egui::Panel::right(id)
+    }
+}
+
 /// A row that places its items from the end edge (the right edge in a
 /// left-to-right language), for actions at the end of a row.
 pub fn end_layout(ui: &Ui, align: Align) -> Layout {

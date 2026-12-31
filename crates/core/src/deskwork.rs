@@ -145,6 +145,25 @@ pub fn share_url(
     Some(format!("{hub}/#/share?path={enc}"))
 }
 
+/// The number of the matter whose folder has `path` (in the account):
+/// "M-1042" for `<drive>/Matters/M-1042 Harper/a.docx`, and for the folder.
+pub fn matter_of(path: &str) -> Option<&str> {
+    let mut parts = path.split('/');
+    let (drive, matters, folder) = (parts.next()?, parts.next()?, parts.next()?);
+    let number = crate::browse::matter_name(folder).0;
+    (drive.contains('@') && matters == crate::browse::MATTERS && !number.is_empty())
+        .then_some(number)
+}
+
+/// The page of a matter in the hub, or the page of Legwork (the assistant)
+/// for the documents of that matter.
+pub fn matter_url(hub: &str, number: &str, legwork: bool) -> String {
+    match legwork {
+        true => format!("{hub}/#/legwork/legal/{number}"),
+        false => format!("{hub}/#/matter/{number}"),
+    }
+}
+
 /// A clear reason for an error of the check at the sign-in, in English
 /// (the caller translates it). None for an error that DriveCraft does not
 /// know: then the caller shows the error of rclone.
@@ -209,6 +228,30 @@ mod tests {
         assert!(url.is_some());
         let closed = root.join("documents@firm.test/Matters/M-1042 Harper.drivecraft");
         assert_eq!(share_url("https://hub.example", root, &closed), None);
+    }
+
+    #[test]
+    fn a_path_gives_its_matter() {
+        let m = "documents@firm.test/Matters/M-1042 Harper";
+        assert_eq!(matter_of(m), Some("M-1042"));
+        assert_eq!(matter_of(&format!("{m}/Drafts/a.docx")), Some("M-1042"));
+        for other in [
+            "documents@firm.test/Matters",
+            "documents@firm.test/Team/M-1042 x/a",
+            "documents@firm.test/Matters/Old/a",
+            "Docs/Matters/M-1042/a",
+        ] {
+            assert_eq!(matter_of(other), None, "{other}");
+        }
+        let hub = "https://deskwork.x";
+        assert_eq!(
+            matter_url(hub, "M-1042", false),
+            "https://deskwork.x/#/matter/M-1042"
+        );
+        assert_eq!(
+            matter_url(hub, "M-1042", true),
+            "https://deskwork.x/#/legwork/legal/M-1042"
+        );
     }
 
     #[test]

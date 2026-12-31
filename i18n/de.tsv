@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Datei teilen…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Nur eine Datei in einem Aktenordner der Kanzleidokumente kann mit einem Mandanten geteilt werden.
 	Cannot open the file selection: {error}	Die Dateiauswahl kann nicht geöffnet werden: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	„{file}“ kommt in den Papierkorb. Sie können die Datei dort wiederherstellen.
+	A name cannot have these characters: {characters}	Ein Name darf diese Zeichen nicht enthalten: {characters}
+	All matters	Alle Akten
+	All projects	Alle Projekte
+	Ask Legwork about it	Legwork dazu fragen
+	Cannot delete {file}: {error}	{file} kann nicht gelöscht werden: {error}
+	Cannot move the deleted files to the recycle bin	Die gelöschten Dateien können nicht in den Papierkorb verschoben werden
+	Cannot restore {file}: {error}	{file} kann nicht wiederhergestellt werden: {error}
+	Clear the search	Suche löschen
+	Create	Erstellen
+	Delete	Löschen
+	Delete this file?	Diese Datei löschen?
+	Deleted by {name}	Gelöscht von {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft löscht „{file}“ auf diesem Computer und bei der nächsten Synchronisierung auch online.
+	DriveCraft does not delete this folder.	DriveCraft löscht diesen Ordner nicht.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft findet Namen, und nur in den Ordnern, die Sie geöffnet haben. Den Inhalt aller Dokumente durchsuchen Sie mit der Suche in Deskwork.
+	DriveCraft gets the list…	DriveCraft ruft die Liste ab…
+	DriveCraft has a question	DriveCraft hat eine Frage
+	Edit in {app}	In {app} bearbeiten
+	Find a file	Datei suchen
+	Find a matter or file	Akte oder Datei suchen
+	Find a project or file	Projekt oder Datei suchen
+	Here	Hier
+	Keep on this computer	Auf diesem Computer behalten
+	Matters	Akten
+	My documents	Meine Dokumente
+	New	Neu
+	New document	Neues Dokument
+	New folder	Neuer Ordner
+	New spreadsheet	Neue Tabelle
+	Nothing found.	Nichts gefunden.
+	On this computer and online	Auf diesem Computer und online
+	Online	Online
+	Only online. It downloads when you open it.	Nur online. Die Datei wird beim Öffnen heruntergeladen.
+	Open the matter	Akte öffnen
+	Open the project	Projekt öffnen
+	Other storage	Anderer Speicher
+	Pin	Anheften
+	Projects	Projekte
+	Recent files	Letzte Dateien
+	Recycle bin	Papierkorb
+	Refresh	Aktualisieren
+	Restore	Wiederherstellen
+	Restricted matters keep their files in Paperwork, so they do not show here.	Dateien geschützter Akten liegen in Paperwork und erscheinen daher nicht hier.
+	Select a file to see what you can do with it.	Wählen Sie eine Datei aus, um die möglichen Aktionen zu sehen.
+	Sending	Wird gesendet
+	Share with the client	Mit dem Mandanten teilen
+	Show in {file_manager}	In {file_manager} anzeigen
+	Some here	Teils hier
+	Sync settings	Synchronisierung
+	Syncing	Synchronisiert
+	Team documents	Teamdokumente
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Die Dokumente der Kanzlei sind nicht auf diesem Computer. Schalten Sie sie in den Ordnern dieses Kontos ein.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Die Dateien sind noch online. Möchten Sie sie in den Papierkorb verschieben? Sie können sie dort wiederherstellen.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Die Dateien, die Sie oder Ihre Kollegen gelöscht haben. Den Papierkorb der Kanzlei sehen alle Mitarbeiter, den Papierkorb Ihrer Dokumente nur Sie.
+	The recycle bin is empty.	Der Papierkorb ist leer.
+	The sync does not work	Synchronisierung gestört
+	This folder has no files.	Dieser Ordner enthält keine Dateien.
+	This folder has no page in Deskwork.	Dieser Ordner hat keine Seite in Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Dieser Ordner ist nicht auf diesem Computer. Möglicherweise hat ihn jemand verschoben oder gelöscht.
+	This name exists already. Type a different name.	Dieser Name ist schon vorhanden. Geben Sie einen anderen Namen ein.
+	This name is not possible. Type a different name.	Dieser Name ist nicht möglich. Geben Sie einen anderen Namen ein.
+	To send	Zu senden
+	Today {time}	Heute {time}
+	Type a name.	Geben Sie einen Namen ein.
+	Unpin	Lösen
+	Your last change is not online yet.	Ihre letzte Änderung ist noch nicht online.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} gelöschte Datei ist im Papierkorb.|{n} gelöschte Dateien sind im Papierkorb.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	{n} Datei fehlt auf diesem Computer, mehr als die Hälfte der Dateien. DriveCraft hat sie online nicht gelöscht. Um sie zurückzuholen, verwenden Sie „Vollständige Neusynchronisierung“.|{n} Dateien fehlen auf diesem Computer, mehr als die Hälfte der Dateien. DriveCraft hat sie online nicht gelöscht. Um sie zurückzuholen, verwenden Sie „Vollständige Neusynchronisierung“.
+@plural	{n} file is restored.|{n} files are restored.	{n} Datei wurde wiederhergestellt.|{n} Dateien wurden wiederhergestellt.

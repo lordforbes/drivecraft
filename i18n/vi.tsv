@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Chia sẻ tệp…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Chỉ có thể chia sẻ với khách hàng tệp nằm trong thư mục hồ sơ thuộc tài liệu của công ty.
 	Cannot open the file selection: {error}	Không thể mở hộp chọn tệp: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	"{file}" sẽ vào thùng rác. Bạn có thể khôi phục từ đó.
+	A name cannot have these characters: {characters}	Tên không được có các ký tự này: {characters}
+	All matters	Tất cả vụ việc
+	All projects	Tất cả dự án
+	Ask Legwork about it	Hỏi Legwork về tệp này
+	Cannot delete {file}: {error}	Không thể xóa {file}: {error}
+	Cannot move the deleted files to the recycle bin	Không thể chuyển các tệp đã xóa vào thùng rác
+	Cannot restore {file}: {error}	Không thể khôi phục {file}: {error}
+	Clear the search	Xóa nội dung tìm kiếm
+	Create	Tạo
+	Delete	Xóa
+	Delete this file?	Xóa tệp này?
+	Deleted by {name}	Người xóa: {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft xóa "{file}" trên máy tính này, và xóa trực tuyến ở lần đồng bộ tiếp theo.
+	DriveCraft does not delete this folder.	DriveCraft không xóa thư mục này.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft chỉ tìm theo tên, và chỉ trong các thư mục bạn đã mở. Để tìm trong nội dung của mọi tài liệu, hãy dùng tìm kiếm trong Deskwork.
+	DriveCraft gets the list…	DriveCraft đang lấy danh sách…
+	DriveCraft has a question	DriveCraft có một câu hỏi
+	Edit in {app}	Chỉnh sửa trong {app}
+	Find a file	Tìm tệp
+	Find a matter or file	Tìm vụ việc hoặc tệp
+	Find a project or file	Tìm dự án hoặc tệp
+	Here	Ở đây
+	Keep on this computer	Giữ trên máy tính này
+	Matters	Vụ việc
+	My documents	Tài liệu của tôi
+	New	Mới
+	New document	Tài liệu mới
+	New folder	Thư mục mới
+	New spreadsheet	Bảng tính mới
+	Nothing found.	Không tìm thấy gì.
+	On this computer and online	Trên máy tính này và trực tuyến
+	Online	Trực tuyến
+	Only online. It downloads when you open it.	Chỉ trực tuyến. Tệp được tải xuống khi bạn mở.
+	Open the matter	Mở vụ việc
+	Open the project	Mở dự án
+	Other storage	Lưu trữ khác
+	Pin	Ghim
+	Projects	Dự án
+	Recent files	Tệp gần đây
+	Recycle bin	Thùng rác
+	Refresh	Làm mới
+	Restore	Khôi phục
+	Restricted matters keep their files in Paperwork, so they do not show here.	Tệp của các vụ việc bị hạn chế nằm trong Paperwork nên không hiện ở đây.
+	Select a file to see what you can do with it.	Chọn một tệp để xem bạn có thể làm gì với nó.
+	Sending	Đang gửi
+	Share with the client	Chia sẻ với khách hàng
+	Show in {file_manager}	Hiện trong {file_manager}
+	Some here	Một phần ở đây
+	Sync settings	Đồng bộ
+	Syncing	Đang đồng bộ
+	Team documents	Tài liệu của nhóm
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Tài liệu của công ty không có trên máy tính này. Hãy bật chúng trong phần thư mục của tài khoản này.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Các tệp vẫn còn trực tuyến. Bạn có muốn chuyển chúng vào thùng rác không? Bạn có thể khôi phục từ đó.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Các tệp mà bạn hoặc đồng nghiệp đã xóa. Thùng rác của công ty dành cho mọi người trong công ty, còn thùng rác tài liệu của bạn chỉ dành cho bạn.
+	The recycle bin is empty.	Thùng rác trống.
+	The sync does not work	Đồng bộ không hoạt động
+	This folder has no files.	Thư mục này không có tệp nào.
+	This folder has no page in Deskwork.	Thư mục này không có trang trong Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Thư mục này không có trên máy tính này. Có thể ai đó đã di chuyển hoặc xóa nó.
+	This name exists already. Type a different name.	Tên này đã tồn tại. Hãy nhập tên khác.
+	This name is not possible. Type a different name.	Không thể dùng tên này. Hãy nhập tên khác.
+	To send	Chờ gửi
+	Today {time}	Hôm nay {time}
+	Type a name.	Hãy nhập tên.
+	Unpin	Bỏ ghim
+	Your last change is not online yet.	Thay đổi gần nhất của bạn chưa có trực tuyến.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} tệp đã xóa nằm trong thùng rác.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	Thiếu {n} tệp trên máy tính này, hơn một nửa số tệp. DriveCraft không xóa chúng trực tuyến. Để lấy lại, hãy dùng Đồng bộ lại toàn bộ.
+@plural	{n} file is restored.|{n} files are restored.	Đã khôi phục {n} tệp.

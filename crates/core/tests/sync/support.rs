@@ -30,6 +30,9 @@ pub enum Online {
     /// As `OneDrive`, but the provider is `synology`: a NAS has system
     /// folders and no online trash that DriveCraft knows.
     Synology,
+    /// As `OneDrive`, but the provider is `deskwork`: no trash online, and
+    /// DriveCraft makes a bin in each drive (`recycle.rs`).
+    Deskwork,
 }
 
 impl Online {
@@ -39,6 +42,7 @@ impl Online {
             Online::Mega => "mega",
             Online::Sftp => "sftp",
             Online::Synology => "synology",
+            Online::Deskwork => "deskwork",
         }
     }
 }
@@ -310,6 +314,8 @@ impl Drive {
             let text = |name: &String| (nfc(name), remote.read(name));
             files = names.iter().map(text).collect();
         }
+        // The scenarios look at the files that sync.
+        files.retain(|path, _| !drivecraft_core::recycle::in_bin(&self.account.provider, path));
         files
     }
 
@@ -644,7 +650,7 @@ struct Server {
 impl Server {
     fn start(kind: Online, root: &Path, online: &Path) -> Option<Server> {
         let protocol = match kind {
-            Online::OneDrive | Online::Synology => return None,
+            Online::OneDrive | Online::Synology | Online::Deskwork => return None,
             Online::Mega => "webdav",
             Online::Sftp => "sftp",
         };

@@ -162,6 +162,29 @@ pub enum Command {
     SyncAccount(String),
     /// Reads the used and total storage of all accounts.
     RefreshAbout,
+    /// Lists the files in the recycle bins of an account (`recycle`). The
+    /// answer is `Event::DeletedFiles`.
+    ListDeleted(String),
+    /// Deletes files (paths in the account) that the user selected in the
+    /// Files view: a real file goes to the Trash of this computer, and the
+    /// next sync does the same online as for a delete in the file manager.
+    DeleteFiles {
+        account: String,
+        files: Vec<String>,
+    },
+    /// Opens the page of the matter of `path` in the Deskwork hub, or with
+    /// `legwork` the assistant for the documents of the matter.
+    OpenMatter {
+        account: String,
+        path: String,
+        legwork: bool,
+    },
+    /// Moves files from a bin back to their folders, and syncs. `files` are
+    /// paths in a bin (`recycle::Deleted::in_bin`).
+    RestoreDeleted {
+        account: String,
+        files: Vec<String>,
+    },
     /// Makes the next sync of an account a full resync. Use this after a
     /// sync error.
     ForceResync(String),
@@ -371,6 +394,12 @@ pub enum Event {
     UpdateAvailable(crate::update::Update),
     /// A page to open in the browser (the hub's Share form).
     OpenUrl(String),
+    /// The files in the recycle bins of an account, the last deleted first
+    /// (`Command::ListDeleted`).
+    DeletedFiles {
+        account: String,
+        result: Result<Vec<crate::recycle::Deleted>, String>,
+    },
     /// A placeholder is open (`Command::OpenPlaceholder`): `path` is the
     /// downloaded file or the new folder. The UI opens it with the default
     /// program, or in the file manager.
@@ -1100,6 +1129,29 @@ impl Engine {
                 }
             }
             Command::RefreshAbout => self.refresh_about_all(),
+            Command::ListDeleted(account) => {
+                let result = self.list_deleted(&account).map_err(|e| format!("{e:#}"));
+                self.emit.send(Event::DeletedFiles { account, result });
+            }
+            Command::DeleteFiles { account, files } => self.delete_files(&account, &files),
+            Command::OpenMatter {
+                account,
+                path,
+                legwork,
+            } => {
+                let number = crate::deskwork::matter_of(&path);
+                match self.hub(&account).zip(number) {
+                    Some((hub, number)) => {
+                        let url = crate::deskwork::matter_url(&hub, number, legwork);
+                        self.emit.send(Event::OpenUrl(url));
+                    }
+                    None => self.error(
+                        Some(&account),
+                        t("This folder has no page in Deskwork.").to_string(),
+                    ),
+                }
+            }
+            Command::RestoreDeleted { account, files } => self.restore_deleted(&account, &files),
             Command::ShareFile { account, file } => {
                 let Some(a) = self
                     .settings
@@ -1109,22 +1161,7 @@ impl Engine {
                     return;
                 };
                 let local = a.local_dir.clone();
-                let url = self
-                    .rc
-                    .call("config/get", json!({ "name": account }))
-                    .ok()
-                    .and_then(|v| v["url"].as_str().map(String::from));
-                let server = url.as_deref().map(|u| {
-                    u.trim_end_matches('/')
-                        .trim_end_matches("/dav/file")
-                        .to_string()
-                });
-                let hub = server.as_deref().and_then(|s| {
-                    crate::deskwork::hub_for(
-                        s,
-                        std::env::var("DRIVECRAFT_DESKWORK_HUB").ok().as_deref(),
-                    )
-                });
+                let hub = self.hub(&account);
                 match hub.and_then(|h| crate::deskwork::share_url(&h, &local, &file)) {
                     Some(u) => {
                         self.emit.send(Event::OpenUrl(u));
@@ -4284,6 +4321,9 @@ impl Engine {
                 a.iter()
                     .filter_map(|e| e["Name"].as_str().map(String::from))
                     .filter(|name| !private.contains(&name.as_str()))
+                    .filter(|name| {
+                        !crate::recycle::in_bin(&account.provider, &join_path(path, name))
+                    })
                     .collect()
             })
             .unwrap_or_default();
@@ -4351,6 +4391,9 @@ impl Engine {
                         })
                     })
                     .filter(|e: &Listed| !crate::nas::in_system_folder(&a.provider, &e.name))
+                    .filter(|e: &Listed| {
+                        !crate::recycle::in_bin(&a.provider, &join_path(folder, &e.name))
+                    })
                     .collect()
             })
             .unwrap_or_default())
@@ -5134,7 +5177,7 @@ impl Engine {
             return Ok(());
         }
         let backend = crate::providers::provider(&a.provider).map_or("", |p| p.backend);
-        let asks = !ondemand::has_online_trash(backend);
+        let asks = !(crate::recycle::recycles(&a.provider) || ondemand::has_online_trash(backend));
         let gone: Vec<&String> = folders.iter().filter(|f| missing(f)).collect();
         crate::listings::remove_lines_where(&dir, &session, |p| {
             let path = p.strip_suffix('/').unwrap_or(p);
@@ -5950,7 +5993,7 @@ impl Engine {
         }
         let backend = crate::providers::provider(&a.provider).map_or("", |p| p.backend);
         let ask = ask
-            || !ondemand::has_online_trash(backend)
+            || !(crate::recycle::recycles(&a.provider) || ondemand::has_online_trash(backend))
             || !a.pending_deletes.is_empty()
             || deletes.len() > DELETE_LIMIT
             || deletes.iter().any(|(_, folder)| *folder);
@@ -5980,16 +6023,24 @@ impl Engine {
     /// Deletes a file or folder online, and forgets it. An error keeps it:
     /// its placeholder comes back at the next sync.
     fn delete_online(&mut self, a: &Account, state: &mut OnDemand, path: &str, folder: bool) {
-        let (call, online) = if folder {
-            ("operations/purge", path.to_string())
+        let deleted = if crate::recycle::recycles(&a.provider) {
+            let online = match folder {
+                true => path.to_string(),
+                false => self.file_online(a, path),
+            };
+            self.recycle(a, &online, folder)
         } else {
-            ("operations/deletefile", self.file_online(a, path))
+            let (call, online) = if folder {
+                ("operations/purge", path.to_string())
+            } else {
+                ("operations/deletefile", self.file_online(a, path))
+            };
+            self.rc
+                .call(call, json!({ "fs": a.remote_fs(), "remote": online }))
+                .map(|_| ())
         };
-        match self
-            .rc
-            .call(call, json!({ "fs": a.remote_fs(), "remote": online }))
-        {
-            Ok(_) => {
+        match deleted {
+            Ok(()) => {
                 state.forget(path);
                 let _ = ondemand::remove_placeholders_under(&a.local_dir, path);
                 self.log(
@@ -6004,6 +6055,287 @@ impl Engine {
                     &[("file", path), ("error", &format!("{e:#}"))],
                 ),
             ),
+        }
+    }
+
+    /// The folder in the bins for the files that the user deletes now.
+    fn recycle_stamp(&self, a: &Account) -> String {
+        let remote = self.rc.call("config/get", json!({ "name": a.id })).ok();
+        let user = remote.as_ref().and_then(|v| v["user"].as_str());
+        crate::recycle::stamp(jiff::Timestamp::now(), user.unwrap_or_default())
+    }
+
+    /// Moves a file or folder online to the bin of its drive (`recycle`).
+    fn recycle(&self, a: &Account, path: &str, folder: bool) -> Result<()> {
+        let Some(bin) = crate::recycle::path_in_bin(path, &self.recycle_stamp(a)) else {
+            bail!(t("DriveCraft does not delete this folder."));
+        };
+        if folder {
+            self.rc.call(
+                "sync/move",
+                json!({
+                    "srcFs": Self::remote_path(a, path),
+                    "dstFs": Self::remote_path(a, &bin),
+                    "createEmptySrcDirs": true,
+                    "deleteEmptySrcDirs": true,
+                }),
+            )?;
+        } else {
+            self.rc.call(
+                "operations/movefile",
+                json!({
+                    "srcFs": a.remote_fs(),
+                    "srcRemote": path,
+                    "dstFs": a.remote_fs(),
+                    "dstRemote": bin,
+                }),
+            )?;
+        }
+        Ok(())
+    }
+
+    /// Before bisync: the files that the user deleted in the folders that are
+    /// on go to the bin (`recycle`), because bisync deletes for ever. The
+    /// files on demand had `delete_without_bisync`. A file that changed online
+    /// stays for bisync, which downloads it. A rename stays for bisync too.
+    /// An error stops the sync, so bisync deletes nothing.
+    fn recycle_deletes(&mut self, a: &Account) -> Result<()> {
+        if !crate::recycle::recycles(&a.provider) {
+            return Ok(());
+        }
+        let [listed_here, listed] = listed_files(a);
+        let last: HashSet<&String> = listed_here
+            .keys()
+            .filter(|p| !a.is_on_demand_file(p) && self.has_line(a, p))
+            .collect();
+        let here = take_files(a).files;
+        let here: HashSet<String> = here.keys().map(|p| nfc(p)).collect();
+        let new = || here.iter().filter(|p| !listed_here.contains_key(*p));
+        let new_names: HashSet<String> = new().map(|p| fold(p)).collect();
+        let mut new_versions: Vec<SizeTime> = new()
+            .filter_map(|p| ondemand::stamp(&a.local_dir, p)?.version())
+            .collect();
+        let mut gone: Vec<&String> = last
+            .iter()
+            .copied()
+            .filter(|p| !here.contains(*p) && !new_names.contains(&fold(p)))
+            .collect();
+        gone.retain(|p| {
+            let at = new_versions
+                .iter()
+                .position(|v| Some(v) == listed_here.get(*p));
+            let renamed = at.map(|at| new_versions.swap_remove(at)).is_some();
+            !renamed && ondemand::local_kind(&a.local_dir, p) == Local::Missing
+        });
+        if gone.is_empty() {
+            return Ok(());
+        }
+        let online = self.stat_online(a, gone.iter().copied())?;
+        let deleted: BTreeMap<&String, &String> = gone
+            .into_iter()
+            .filter_map(|p| {
+                let (name, version) = online.get(p)?;
+                let known = *listed.get(p)?;
+                let last = last_versions(Some(known), Some(known));
+                let now = size_time(version)?;
+                (reconcile::decide(Here::Missing, Some(now), last, abilities(a))
+                    == Action::DeleteOnline)
+                    .then_some((p, name))
+            })
+            .collect();
+        // bisync stops at many deletes, and it would not see these.
+        if many_changes(deleted.len(), last.len()) {
+            bail!(tn(
+                deleted.len(),
+                "{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.",
+                "{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.",
+            ));
+        }
+        let stamp = self.recycle_stamp(a);
+        // One call for each drive: rclone moves some files at the same time.
+        let mut drives: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for name in deleted.values() {
+            let (drive, rest) = crate::recycle::split_drive(name);
+            let rules = ondemand::file_rules(rest);
+            drives.entry(drive.to_string()).or_default().extend(rules);
+        }
+        for (drive, rules) in drives {
+            let bin = format!("{drive}{}/{stamp}", crate::recycle::BIN);
+            self.rc
+                .call(
+                    "sync/move",
+                    json!({
+                        "srcFs": Self::remote_path(a, &drive),
+                        "dstFs": Self::remote_path(a, &bin),
+                        "_filter": { "IncludeRule": rules },
+                    }),
+                )
+                .with_context(|| t("Cannot move the deleted files to the recycle bin"))?;
+        }
+        remove_from_listings(a, deleted.keys().copied())?;
+        self.log(
+            Some(&a.id),
+            tn(
+                deleted.len(),
+                "{n} deleted file is in the recycle bin.",
+                "{n} deleted files are in the recycle bin.",
+            ),
+        );
+        Ok(())
+    }
+
+    /// The address of the Deskwork hub of an account.
+    fn hub(&self, id: &str) -> Option<String> {
+        self.settings
+            .account(id)
+            .filter(|a| a.provider == "deskwork")?;
+        let remote = self.rc.call("config/get", json!({ "name": id })).ok()?;
+        let server = remote["url"].as_str()?.trim_end_matches('/');
+        crate::deskwork::hub_for(
+            server.trim_end_matches("/dav/file"),
+            std::env::var("DRIVECRAFT_DESKWORK_HUB").ok().as_deref(),
+        )
+    }
+
+    /// `Command::DeleteFiles`. A placeholder has no content, so it goes at
+    /// once. A real file can have a change that no sync sent, so it goes to
+    /// the Trash.
+    fn delete_files(&mut self, id: &str, files: &[String]) {
+        let Some(a) = self.settings.account(id).cloned() else {
+            return;
+        };
+        let mut done = false;
+        for path in files.iter().filter(|p| is_safe_relative(p)) {
+            let placeholder = format!("{path}{}", ondemand::SUFFIX);
+            let deleted = if ondemand::local_kind(&a.local_dir, path) == Local::File {
+                move_to_trash(&ondemand::disk_path(&a.local_dir, path))
+            } else if ondemand::local_kind(&a.local_dir, &placeholder) == Local::Placeholder {
+                ondemand::remove_placeholder(&a.local_dir, path).map_err(Into::into)
+            } else {
+                continue;
+            };
+            match deleted {
+                Ok(()) => done = true,
+                Err(e) => self.error(
+                    Some(id),
+                    tf(
+                        "Cannot delete {file}: {error}",
+                        &[("file", path), ("error", &format!("{e:#}"))],
+                    ),
+                ),
+            }
+        }
+        if done {
+            if let Some(r) = self.runtimes.get_mut(id) {
+                r.requested = true;
+            }
+            self.mark_due(id);
+        }
+    }
+
+    /// The files in the bins of an account, the last deleted first.
+    fn list_deleted(&self, id: &str) -> Result<Vec<crate::recycle::Deleted>> {
+        let Some(a) = self.settings.account(id) else {
+            bail!(t("This account does not exist any more."));
+        };
+        if !crate::recycle::recycles(&a.provider) {
+            return Ok(Vec::new());
+        }
+        let list = |path: &str, opt: Value| {
+            self.rc.call(
+                "operations/list",
+                json!({ "fs": a.remote_fs(), "remote": path, "opt": opt }),
+            )
+        };
+        let root = list("", json!({ "dirsOnly": true }))?;
+        let names = root["list"].as_array().into_iter().flatten();
+        let mut bins: Vec<String> = names
+            .filter_map(|e| e["Name"].as_str())
+            .filter_map(|name| match name {
+                crate::recycle::BIN => Some(name.to_string()),
+                drive if drive.contains('@') => Some(format!("{drive}/{}", crate::recycle::BIN)),
+                _ => None,
+            })
+            .collect();
+        bins.sort();
+        let mut deleted = Vec::new();
+        for bin in bins {
+            let found = match list(&bin, json!({ "recurse": true, "filesOnly": true })) {
+                Ok(found) => found,
+                // No file was deleted in this drive.
+                Err(e) if format!("{e:#}").contains("not found") => continue,
+                Err(e) => return Err(e),
+            };
+            let files = found["list"].as_array().into_iter().flatten();
+            deleted.extend(files.filter_map(|e| {
+                crate::recycle::parse(e["Path"].as_str()?, e["Size"].as_u64().unwrap_or(0))
+            }));
+        }
+        deleted.sort_by(|a, b| b.deleted.cmp(&a.deleted).then(a.path.cmp(&b.path)));
+        Ok(deleted)
+    }
+
+    /// Moves files from a bin back to their folders. A name that is not free
+    /// gets "(restored)". The next sync brings the files here.
+    fn restore_deleted(&mut self, id: &str, files: &[String]) {
+        let Some(a) = self.settings.account(id).cloned() else {
+            return;
+        };
+        let mut restored = 0;
+        for file in files {
+            let Some(deleted) = crate::recycle::parse(file, 0)
+                .filter(|d| is_safe_relative(&d.path) && crate::recycle::recycles(&a.provider))
+            else {
+                continue;
+            };
+            let names = std::iter::once(deleted.path.clone())
+                .chain((1..=9).map(|n| crate::recycle::restored_name(&deleted.path, n)));
+            // An error counts as "exists", so no file is replaced.
+            let free = names.into_iter().find(|name| !self.exists_online(&a, name));
+            let moved = match free {
+                Some(to) => self
+                    .rc
+                    .call(
+                        "operations/movefile",
+                        json!({
+                            "srcFs": a.remote_fs(),
+                            "srcRemote": file,
+                            "dstFs": a.remote_fs(),
+                            "dstRemote": to,
+                        }),
+                    )
+                    .map_err(|e| format!("{e:#}")),
+                None => Err(t("This name exists already. Type a different name.").to_string()),
+            };
+            match moved {
+                Ok(_) => {
+                    restored += 1;
+                    // The folders that are empty now. A folder with files stays.
+                    if let Some(top) = crate::recycle::stamp_folder(file) {
+                        let _ = self.rc.call(
+                            "operations/rmdirs",
+                            json!({ "fs": a.remote_fs(), "remote": top }),
+                        );
+                    }
+                }
+                Err(e) => self.error(
+                    Some(id),
+                    tf(
+                        "Cannot restore {file}: {error}",
+                        &[("file", &deleted.path), ("error", &e)],
+                    ),
+                ),
+            }
+        }
+        if restored > 0 {
+            self.log(
+                Some(id),
+                tn(restored, "{n} file is restored.", "{n} files are restored."),
+            );
+            if let Some(r) = self.runtimes.get_mut(id) {
+                r.requested = true;
+            }
+            self.mark_due(id);
         }
     }
 
@@ -7334,6 +7666,9 @@ impl Engine {
             // The files that are only online now: they are no deletes.
             let state = OnDemand::load(&OnDemand::file(&id))?;
             remove_from_listings(&a, state.online_files.iter().chain(&a.pending_changes))?;
+            if !resync {
+                self.recycle_deletes(&a)?;
+            }
         }
         let resync = resync || no_history();
         let mut files_before = take_files(&a);
@@ -8635,6 +8970,14 @@ fn lock_expired(lock: &Path) -> bool {
     let v = serde_json::from_str::<Value>(&text).unwrap_or_default();
     let expires = v["TimeExpires"].as_str().and_then(|t| t.parse().ok());
     expires.is_some_and(|t: jiff::Timestamp| t < jiff::Timestamp::now())
+}
+
+/// The path of `name` in `folder`, where "" is the root.
+fn join_path(folder: &str, name: &str) -> String {
+    match folder {
+        "" => name.to_string(),
+        folder => format!("{folder}/{name}"),
+    }
 }
 
 /// More than `DELETE_LIMIT` files, and more than half of them: a program can
