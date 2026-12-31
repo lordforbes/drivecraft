@@ -93,6 +93,11 @@
         <ul>
           <li>This build of lordforbes/drivecraft has all changes of DriveCraft 0.35.2: files on demand, the conflict window, speed limits, Koofr, Arabic, and repairs that protect your files.</li>
           <li>It keeps the changes of this fork: Deskwork, Synology NAS, and QNAP NAS accounts, the port of an SFTP server, and the reason of a failed Sign in again.</li>
+          <li>Files: a new page shows the files of each matter. Find a file, open it in WordCraft, GridCraft, DeckCraft, or PdfCraft, make a new one, or rename it. A file that you open there syncs a few seconds after you save it.</li>
+          <li>Deskwork: a deleted file goes to a recycle bin on the server, and you can restore it. The server can remove files that are older than 90 days.</li>
+          <li>Deskwork: DriveCraft shows who has a file of the firm open, and asks before you edit it. It gets a newer version from the server before it opens the file.</li>
+          <li>Deskwork: install this version on all computers at the same time. Version 0.22.0 deletes files for ever, and syncs the files of the warning as usual files.</li>
+          <li>Windows: Share with the client opens the browser, and Show in File Explorer selects the file.</li>
           <li>Deskwork: a file that you edit again after each sync does not get conflict copies any more, and an uploaded file does not download again.</li>
           <li>Synology and QNAP: files on demand does not show the Recycle Bin and the other system folders of the NAS.</li>
         </ul>
