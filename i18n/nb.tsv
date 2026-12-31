@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Apppassord
+	Cannot connect the account. Check the server address and the port.	Kan ikke koble til kontoen. Kontroller serveradressen og porten.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Kan ikke koble til kontoen. Kontroller serveradressen, porten og den delte mappen.
+	Cannot connect the account. Check the server address.	Kan ikke koble til kontoen. Kontroller serveradressen.
+	Cannot restore the old port: {error}	Kan ikke gjenopprette den gamle porten: {error}
+	DriveCraft keeps the password on this computer	DriveCraft lagrer passordet på denne datamaskinen
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synkroniserer bare denne delte mappen, eller en mappe i den, for eksempel {example}. Hvis mappen i den ikke finnes, oppretter DriveCraft den.
+	Email address	E-postadresse
+	New port (only if the server moved)	Ny port (bare hvis serveren er flyttet)
+	Port (only if it is not the default)	Port (bare hvis den ikke er standard)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB har ingen påloggingsøkt, så rclone trenger passordet ved hver synkronisering. Det blir i rclone-filen til DriveCraft, og bare brukerkontoen din kan lese den. DriveCraft har ingen server, så ingenting går til DriveCraft.
+	Shared folder	Delt mappe
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork-serveren godtar ikke apppassordet. Synkroniseringen av denne kontoen venter til du logger på igjen.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Deskwork-serveren til "{name}" godtar ikke apppassordet. Logg på igjen for å fortsette synkroniseringen.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS-en godtar ikke passordet. Synkroniseringen av denne kontoen venter til du logger på igjen.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS-en til "{name}" godtar ikke passordet. Logg på igjen for å fortsette synkroniseringen.
+	The address of the Deskwork mail server, for example mail.firm.example.	Adressen til Deskwork-e-postserveren, for eksempel mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Adressen til SFTP-serveren din, for eksempel sftp.example.com eller 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Navnet eller IP-adressen til NAS-en din, for eksempel nas.local eller 192.168.1.20.
+	The port is not valid.	Porten er ikke gyldig.
+	Type a port from 1 to 65535.	Skriv inn en port fra 1 til 65535.
+	Type the user name and the password.	Skriv inn brukernavnet og passordet.
+	Type your email address and the app password.	Skriv inn e-postadressen din og apppassordet.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Bruk en bruker på NAS-en med tilgang til den delte mappen. SMB må være slått på: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Bruk en bruker på NAS-en med tilgang til den delte mappen. SMB må være slått på: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Bruk jobb-e-postadressen din og et apppassord fra Deskwork-serveren. Denne datamaskinen må nå serveren, for eksempel gjennom firmaets VPN.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV har ingen påloggingsøkt, så rclone trenger apppassordet for hver synkronisering. Det blir i DriveCrafts rclone-fil, og bare brukerkontoen din kan lese det. Slett apppassordet på Deskwork-serveren for å stoppe tilgangen til denne datamaskinen.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	ingen forbindelse til NAS-en. Kontroller adressen og porten, og at SMB er slått på i innstillingene til NAS-en
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	ingen forbindelse til serveren. Kontroller serveradressen, og at denne datamaskinen kan nå den (for eksempel gjennom firmaets VPN)
+	the NAS did not accept the user name or the password	NAS-en godtok ikke brukernavnet eller passordet
+	the NAS was not found. Check the server address	fant ikke NAS-en. Kontroller serveradressen
+	the server did not accept the email address or the app password	serveren godtok ikke e-postadressen eller apppassordet
+	the server was not found. Check the server address	fant ikke serveren. Kontroller serveradressen
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	den delte mappen finnes ikke på NAS-en. Skriv inn navnet på en delt mappe, for eksempel home eller photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	denne adressen har ingen Deskwork-filer. Skriv inn adressen til Deskwork-e-postserveren, for eksempel mail.firm.example
+	this user has no permission to read the shared folder	denne brukeren har ikke tillatelse til å lese den delte mappen
+	{provider} does not use a shared folder.	{provider} bruker ikke en delt mappe.
 @id	language.name	Norsk
 	"{folder}" is now only online.	"{folder}" er nå bare på nett.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	"{name}" er en ny mappe på denne datamaskinen. Den synkroniseres ikke før du velger den i Oversikt.
@@ -31,12 +68,10 @@
 	Appearance	Utseende
 	Apple ID	Apple-ID
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple viser en kode på iPhone, iPad eller Mac. Skriv inn koden her. Hvis du ikke har en enhet, skriver du sms for å få koden i en tekstmelding.
-	Apply	Bruk
 	Bucket, and a folder in it if you want	Bucket, og en mappe i den om du vil
 	Cancel	Avbryt
 	Cannot change the start at login: {error}	Kan ikke endre start ved pålogging: {error}
-	Cannot connect the account. Check the server address and the port.	Kan ikke koble til kontoen. Kontroller serveradressen og porten.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Kan ikke koble til kontoen. Kontroller serveradressen, porten og den delte mappen.
+	Cannot open the folder selection: {error}	Kan ikke åpne valget av mappe: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Kan ikke koble til kontoen. Kontroller serveradressen, regionen og bucketen.
 	Cannot connect the account. The folder on the server is not valid.	Kan ikke koble til kontoen. Mappen på serveren er ikke gyldig.
 	Cannot connect the account. The server address is not valid.	Kan ikke koble til kontoen. Serveradressen er ikke gyldig.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Kan ikke kopiere "{file}": {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Kan ikke begrense tilgangen til rclone-filen {file}: {error}
 	Cannot restore the old keys: {error}	Kan ikke gjenopprette de gamle nøklene: {error}
-	Cannot restore the old port: {error}	Kan ikke gjenopprette den gamle porten: {error}
+	Cannot set the speed limit: {error}	Kan ikke angi hastighetsgrensen: {error}
 	Client ID	Klient-ID
 	Client secret	Klienthemmelighet
+	Download limit	Nedlastingsgrense
 	DriveCraft keeps the client secret on this computer	DriveCraft lagrer klienthemmeligheten på denne datamaskinen
 	DriveCraft keeps the key on this computer	DriveCraft lagrer nøkkelen på denne datamaskinen
 	DriveCraft keeps the keys on this computer	DriveCraft lagrer nøklene på denne datamaskinen
-	DriveCraft keeps the password on this computer	DriveCraft lagrer passordet på denne datamaskinen
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft logger på med din egen Google-app. Lag appen én gang i Google Cloud med disse trinnene. Bare du bruker appen, så Google gjennomgår den ikke.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synkroniserer bare denne mappen. Hvis mappen ikke finnes, oppretter DriveCraft den. Skriv inn en mappe i hjemmemappen din, for eksempel Documents, eller en full bane som starter med /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synkroniserer bare denne delte mappen, eller en mappe i den, for eksempel {example}. Hvis mappen i den ikke finnes, oppretter DriveCraft den.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synkroniserer filsystemet til pixeldrain. Det krever Prepaid-planen eller et Pro-abonnement. Lag en API-nøkkel på nettstedet til pixeldrain, og lim den inn her.
 	Folder on the server	Mappe på serveren
 	How to make a Google app	Slik lager du en Google-app
 	Make a new project in Google Cloud, for example "DriveCraft".	Lag et nytt prosjekt i Google Cloud, for eksempel «DriveCraft».
 	Make an API key	Lag en API-nøkkel
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Lag en OAuth-klient av typen «Skrivebordsapp». Kopier klient-ID-en og klienthemmeligheten.
-	New port (only if the server moved)	Ny port (bare hvis serveren er flyttet)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	ingen forbindelse til NAS-en. Kontroller adressen og porten, og at SMB er slått på i innstillingene til NAS-en
+	MB/s	MB/s
 	Open the page	Åpne siden
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Lim dem inn nedenfor, og klikk på Logg på. Google viser at den ikke har bekreftet appen: dette er riktig, fordi du laget den. Klikk på «Avansert», og deretter på navnet på appen din.
-	Port (only if it is not the default)	Port (bare hvis den ikke er standard)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Publiser appen. Hvis du ikke publiserer den, avslutter Google påloggingen etter 7 dager.
 	Region (only if your provider needs it)	Region (bare hvis leverandøren trenger den)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 har ingen påloggingsøkt, så rclone trenger nøklene ved hver synkronisering. De blir i rclone-filen til DriveCraft, og bare brukerkontoen din kan lese den. DriveCraft har ingen server, så ingenting går til DriveCraft.
 	Secret access key	Hemmelig tilgangsnøkkel
 	Select the new project at the top of the page. Then enable the Google Drive API.	Velg det nye prosjektet øverst på siden. Aktiver deretter Google Drive API.
-	Shared folder	Delt mappe
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB har ingen påloggingsøkt, så rclone trenger passordet ved hver synkronisering. Det blir i rclone-filen til DriveCraft, og bare brukerkontoen din kan lese den. DriveCraft har ingen server, så ingenting går til DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Start Google Auth Platform. Skriv inn et appnavn og e-posten din, og velg «Ekstern» som målgruppe.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Adressen til SFTP-serveren din, for eksempel sftp.example.com eller 192.168.1.20.
+	Sync only this account now	Synkroniser bare denne kontoen nå
+	Syncs only this account. The other accounts sync at the interval in Settings.	Synkroniserer bare denne kontoen. De andre kontoene synkroniseres med intervallet i Innstillinger.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	API-nøkkelen virker ikke. Synkroniseringen av denne kontoen venter til du logger på igjen med en ny nøkkel.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	API-nøkkelen til "{name}" virker ikke. Logg på igjen med en ny nøkkel for å fortsette synkroniseringen.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Tilgangsnøkkelen virker ikke. Synkroniseringen av denne kontoen venter til du logger på igjen med en ny nøkkel.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Tilgangsnøkkelen til "{name}" virker ikke. Logg på igjen med en ny nøkkel for å fortsette synkroniseringen.
 	The client ID or the client secret is not valid.	Klient-ID-en eller klienthemmeligheten er ikke gyldig.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Navnet eller IP-adressen til NAS-en din, for eksempel nas.local eller 192.168.1.20.
-	the NAS did not accept the user name or the password	NAS-en godtok ikke brukernavnet eller passordet
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS-en godtar ikke passordet. Synkroniseringen av denne kontoen venter til du logger på igjen.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS-en til "{name}" godtar ikke passordet. Logg på igjen for å fortsette synkroniseringen.
-	the NAS was not found. Check the server address	fant ikke NAS-en. Kontroller serveradressen
-	The port is not valid.	Porten er ikke gyldig.
+	The highest download speed in MB/s, for all accounts together.	Den høyeste nedlastingshastigheten i MB/s for alle kontoer til sammen.
+	The highest upload speed in MB/s, for all accounts together.	Den høyeste opplastingshastigheten i MB/s for alle kontoer til sammen.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Serveren godtar ikke nøkkelen til denne datamaskinen. Synkroniseringen av denne kontoen venter til du logger på igjen.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Serveren til "{name}" godtar ikke nøkkelen til denne datamaskinen. Logg på igjen for å fortsette synkroniseringen.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	den delte mappen finnes ikke på NAS-en. Skriv inn navnet på en delt mappe, for eksempel home eller photo
+	The sync starts after the sync that runs now.	Synkroniseringen starter etter synkroniseringen som kjører nå.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Denne API-nøkkelen tilhører pixeldrain-brukeren "{user}", ikke "{old}". Logg på igjen med en nøkkel for "{old}". Legg til en ny konto for å synkronisere filene til "{user}".
-	this user has no permission to read the shared folder	denne brukeren har ikke tillatelse til å lese den delte mappen
 	This value is not valid.	Denne verdien er ikke gyldig.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Skriv inn klient-ID-en og klienthemmeligheten for å bruke en annen Google-app. La begge feltene være tomme for å beholde Google-appen din.
 	Type a new API key.	Skriv inn en ny API-nøkkel.
 	Type a new access key. The server and the bucket stay the same.	Skriv inn en ny tilgangsnøkkel. Serveren og bucketen forblir de samme.
-	Type a port from 1 to 65535.	Skriv inn en port fra 1 til 65535.
 	Type the API key.	Skriv inn API-nøkkelen.
 	Type the access key ID and the secret access key.	Skriv inn tilgangsnøkkel-ID-en og den hemmelige tilgangsnøkkelen.
-	Type the user name and the password.	Skriv inn brukernavnet og passordet.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Bruk en bruker på NAS-en med tilgang til den delte mappen. SMB må være slått på: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Bruk en bruker på NAS-en med tilgang til den delte mappen. SMB må være slått på: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Opplastingsgrense
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Bruk lagring som fungerer med S3-protokollen, for eksempel Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner eller MinIO. Bucketen må finnes: DriveCraft lager ikke buckets.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	et annet program endrer .ssh/authorized_keys på serveren nå. Prøv igjen senere.
 	bucket/folder	bucket/mappe
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Hvis du endrer den, fyller neste synkronisering den nye mappen. Den gamle mappen blir som den er.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Hvis iPhone ber om tilgang til iCloud-dataene dine på nettet, velger du "Tillat" én gang. Vent deretter: Apple kan bruke et minutt.
 	In its settings, sign out, or unlink this computer.	Logg av i innstillingene til appen, eller fjern koblingen til denne datamaskinen.
-	Included	Inkludert
 	Its first sync starts after you choose the folders for this computer.	Den første synkroniseringen starter når du har valgt mappene for denne datamaskinen.
 	kDrive did not give the list of your drives: {error}	kDrive ga ikke listen over stasjonene dine: {error}
 	Keep the folder on this computer	Behold mappen på denne datamaskinen
@@ -235,7 +257,6 @@
 	Nothing yet.	Ingenting ennå.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Én gang om dagen spør DriveCraft GitHub om en ny versjon. Den sender ingen data om deg. Homebrew, Scoop, Flatpak og AUR oppdaterer DriveCraft selv.
 	Only on this computer. This folder does not sync.	Bare på denne datamaskinen. Denne mappen synkroniseres ikke.
-	Only online	Bare på nett
 	Open	Åpne
 	Open DriveCraft	Åpne DriveCraft
 	Open DriveCraft folder	Åpne DriveCraft-mappen
@@ -287,10 +308,7 @@
 	Sync now	Synkroniser nå
 	Sync problem	Synkroniseringsproblem
 	Sync problem in {name}	Synkroniseringsproblem i {name}
-	Sync to this computer	Synkroniser til denne datamaskinen
-	Sync {name} to this computer	Synkroniser {name} til denne datamaskinen
 	Sync, appearance, and language, for all accounts.	Synkronisering, utseende og språk for alle kontoer.
-	Synced	Synkronisert
 	Syncing {name}	Synkroniserer {name}
 	Syncing {name} now	Synkroniserer {name} nå
 	Syncing · {status}	Synkroniserer · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	programfilen til DriveCraft har ingen mappe
 	The folder of this account is now {folder}.	Mappen til denne kontoen er nå {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	Mappen {folder} mangler. Hvis du flyttet eller ga den nytt navn, velger du den på nytt i innstillingene for denne kontoen. DriveCraft synkroniserer den ikke før da.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} er en lenke. DriveCraft synkroniserer ikke denne kontoen før det er en ekte mappe der igjen.
 	The installation is not complete. Install DriveCraft again.	Installasjonen er ikke fullstendig. Installer DriveCraft på nytt.
 	the kDrive token is not valid	kDrive-tokenet er ikke gyldig
 	The name in DriveCraft. It does not change the folder.	Navnet i DriveCraft. Det endrer ikke mappen.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	påloggingen tok for lang tid. Prøv igjen.
 	The sync failed: {error}	Synkroniseringen mislyktes: {error}
 	The sync is complete. Nothing changed.	Synkroniseringen er ferdig. Ingenting ble endret.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Synkroniseringsreglene er endret, så denne synkroniseringen sammenligner alle filer på nytt. Den sletter ingenting.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	Synkroniseringen stoppet ved filer som DriveCraft ikke kan synkronisere. DriveCraft starter den på nytt og hopper over disse filene.
 	The sync stopped: {reason}	Synkroniseringen stoppet: {reason}
 	Theme	Tema
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Bruker rclone {version}
 	View all	Vis alle
 	Wait until the app shows that your files are up to date.	Vent til appen viser at filene dine er oppdatert.
+	Answer the question about the changed files in Overview, then change the folder.	Svar først på spørsmålet om de endrede filene i Oversikt, og endre deretter mappen.
 	Wait until the sync is complete, then change the folder.	Vent til synkroniseringen er ferdig, og endre deretter mappen.
 	Wait until the sync is complete, then sign in again.	Vent til synkroniseringen er ferdig, og logg deretter på igjen.
 	Wait until the sync of this account is complete, then sign out.	Vent til synkroniseringen av denne kontoen er ferdig, og logg deretter av.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} lar ikke DriveCraft lese "{folder}", så synkroniseringen stopper. Mappen på denne datamaskinen inneholder filer. Flytt filene til en annen mappe for å stoppe synkroniseringen av denne mappen.
 	{provider} does not report the storage use.	{provider} oppgir ikke lagringsbruken.
 	{provider} does not use a password.	{provider} bruker ikke passord.
-	{provider} does not use a shared folder.	{provider} bruker ikke en delt mappe.
 	{provider} does not use an API key.	{provider} bruker ikke API-nøkkel.
 	{provider} does not use an access key.	{provider} bruker ikke tilgangsnøkkel.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} avsluttet påloggingen til "{name}". Logg på igjen for å fortsette synkroniseringen.
@@ -404,18 +422,117 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
-	App password	Apppassord
-	Cannot connect the account. Check the server address.	Kan ikke koble til kontoen. Kontroller serveradressen.
-	DriveCraft keeps the app password on this computer	DriveCraft lagrer apppassordet på denne datamaskinen
-	Email address	E-postadresse
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork-serveren godtar ikke apppassordet. Synkroniseringen av denne kontoen venter til du logger på igjen.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Deskwork-serveren til "{name}" godtar ikke apppassordet. Logg på igjen for å fortsette synkroniseringen.
-	The address of the Deskwork mail server, for example mail.firm.example.	Adressen til Deskwork-e-postserveren, for eksempel mail.firm.example.
-	Type your email address and the app password.	Skriv inn e-postadressen din og apppassordet.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Bruk jobb-e-postadressen din og et apppassord fra Deskwork-serveren. Denne datamaskinen må nå serveren, for eksempel gjennom firmaets VPN.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV har ingen påloggingsøkt, så rclone trenger apppassordet for hver synkronisering. Det blir i DriveCrafts rclone-fil, og bare brukerkontoen din kan lese det. Slett apppassordet på Deskwork-serveren for å stoppe tilgangen til denne datamaskinen.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	ingen forbindelse til serveren. Kontroller serveradressen, og at denne datamaskinen kan nå den (for eksempel gjennom firmaets VPN)
-	the server did not accept the email address or the app password	serveren godtok ikke e-postadressen eller apppassordet
-	the server was not found. Check the server address	fant ikke serveren. Kontroller serveradressen
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	denne adressen har ingen Deskwork-filer. Skriv inn adressen til Deskwork-e-postserveren, for eksempel mail.firm.example
-	{provider} does not use an app password.	{provider} bruker ikke apppassord.
+	"{file}" is now on this computer.	"{file}" er nå på denne datamaskinen.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	"{file}" er bare på nett, men en fil med dette navnet er på denne datamaskinen. DriveCraft gir den lokale filen et konfliktnavn og synkroniserer den.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" blir bare på nettet. Denne datamaskinen har allerede "{other}", og bare store og små bokstaver i de to navnene er forskjellige. Gi en av dem nytt navn på nettet for å synkronisere begge.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Kan ikke vise innholdet i "{folder}" på nett, så plassholderne forblir uendret: {error}
+	Cannot open {file}: {error}	Kan ikke åpne {file}: {error}
+	Cannot remove the placeholders of {folder}: {error}	Kan ikke fjerne plassholderne i {folder}: {error}
+	Cannot update the placeholder of {path}: {error}	Kan ikke oppdatere plassholderen for {path}: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft kjenner ikke denne plassholderen. Den neste synkroniseringen oppdaterer plassholderne.
+	cannot read the list of the files that are only online	kan ikke lese listen over filene som bare er på nett
+	this file is not in the folder of an account	denne filen er ikke i mappen til en konto
+	this is not a placeholder of DriveCraft	dette er ikke en plassholder fra DriveCraft
+	On demand	Ved behov
+	A parent folder has files on demand, so this folder has them too	En overordnet mappe har filer ved behov, så denne mappen har dem også
+	The files show as placeholders. A file downloads when you open its placeholder.	Filene vises som plassholdere. En fil lastes ned når du åpner plassholderen.
+	"{file}" is deleted online too.	"{file}" er også slettet på nett.
+	"{file}" is now "{target}" online too.	"{file}" heter nå også "{target}" på nett.
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	"{file}" blir på denne datamaskinen, fordi DriveCraft ikke kan sammenligne den med filen på nett: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Etter neste synkronisering blir filene som er like som på nett, plassholdere igjen.
+	All files of the folder are on this computer.	Alle filene i mappen er på denne datamaskinen.
+	Cannot delete the files online: {error}	Kan ikke slette filene på nett: {error}
+	Cannot delete {file} online: {error}	Kan ikke slette {file} på nett: {error}
+	Cannot download {file}: {error}	Kan ikke laste ned {file}: {error}
+	Cannot free the space of {file}: {error}	Kan ikke frigjøre plassen til {file}: {error}
+	Cannot free up space: {error}	Kan ikke frigjøre plass: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Kan ikke flytte {file} til {target} på nett, fordi {target} finnes på nett.
+	Cannot move {file} to {target} online: {error}	Kan ikke flytte {file} til {target} på nett: {error}
+	Delete online	Slett på nett
+	Downloading "{file}"…	Laster ned "{file}" …
+	Keep online	Behold på nett
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	Filene er fortsatt på nett. Vil du slette dem på nett også? {provider} har ingen papirkurv: du kan ikke få filene tilbake.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	Filene er fortsatt på nett. Vil du slette dem på nett også? {provider} beholder slettede filer i papirkurven i noen dager.
+	The files stay online. Their placeholders come back at the next sync.	Filene blir på nett. Plassholderne deres kommer tilbake ved neste synkronisering.
+	The folder is not on this computer.	Mappen er ikke på denne datamaskinen.
+	The placeholders come back at the next sync.	Plassholderne kommer tilbake ved neste synkronisering.
+	the provider gave no modification time	leverandøren ga ingen endringstid
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	leverandøren har ingen hash og ingen endringstid for denne filen, så DriveCraft kan ikke sammenligne den
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	Plassen til {n} fil er frigjort. Filen er nå bare på nett.|Plassen til {n} filer er frigjort. Filene er nå bare på nett.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Du slettet {n} element. DriveCraft spør før det slettes på nett.|Du slettet {n} elementer. DriveCraft spør før de slettes på nett.
+@plural	and {n} more|and {n} more	og {n} til|og {n} til
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} fil blir på denne datamaskinen, fordi den ikke er lik filen på nett.|{n} filer blir på denne datamaskinen, fordi de ikke er like filene på nett.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{n} element slettet i {name}|{n} elementer slettet i {name}
+	A folder in this folder syncs. Set that folder to Off first.	En mappe i denne mappen synkroniseres. Sett først den mappen til Av.
+	Frees space at next sync	Frigjøres ved neste synk
+	Off	Av
+	On	På
+	You can select this after the next sync.	Du kan velge dette etter neste synkronisering.
+	{name}: {state}	{name}: {state}
+	Files in the root	Filer i rotmappen
+	The files in the root of the account sync to this computer.	Filene i kontoens rotmappe synkroniseres til denne datamaskinen.
+	The file opens when the download is complete.	Filen åpnes når nedlastingen er ferdig.
+	{done} of {total}	{done} av {total}
+@plural	Downloading {n} file|Downloading {n} files	Laster ned {n} fil|Laster ned {n} filer
+	Freeing up space…	Frigjør plass …
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Frigjør plass: {done} av {n} fil|Frigjør plass: {done} av {n} filer
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	"{file}" blir på denne datamaskinen, fordi mappen ikke har filer ved behov. Sett først mappen til Ved behov.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	"{folder}" er en mappe. Sett den til På i DriveCraft for å laste ned alle filene.
+	Keep only online	Behold bare på nett
+	Keep the files of {name} only online	Behold filene i {name} bare på nett
+	A file with the original name is on this computer. Move it, then try again.	Det finnes en fil med det opprinnelige navnet på denne datamaskinen. Flytt den, og prøv igjen.
+	Cannot keep the version of "{file}": {error}	Kan ikke beholde versjonen av "{file}": {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft beholder alle versjonene av "{file}".
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft beholder én versjon av "{file}". De andre versjonene er i papirkurven. Den neste synkroniseringen sender endringen til nettet.
+	This version is not on this computer any more.	Denne versjonen er ikke lenger på denne datamaskinen.
+	Choose the version to keep	Velg versjonen du vil beholde
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Disse filene ble endret på denne datamaskinen og i {provider} mellom to synkroniseringer. DriveCraft flytter de andre versjonene til papirkurven, og den neste synkroniseringen sletter dem på nett.
+	Close	Lukk
+	Keep all	Behold alle
+	All versions stay, each with its own name.	Alle versjonene blir værende, hver med sitt eget navn.
+	From this computer	Fra denne datamaskinen
+	From {provider}	Fra {provider}
+	Version	Versjon
+	Changed {time}	Endret {time}
+	Keep this version	Behold denne versjonen
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} konflikt i {name}|{n} konflikter i {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Disse filene ble endret på denne datamaskinen og på nett. DriveCraft beholder alle versjonene til du velger én.
+	Resolve conflicts	Løs konflikter
+	Folder for new accounts	Mappe for nye kontoer
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Hver ny konto får en mappe i den. Mappene til de nåværende kontoene blir der de er.
+	Use default	Bruk standard
+	New accounts get a folder in {folder}.	Nye kontoer får en mappe i {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	En konto synkroniserer {folder}. Velg en mappe som ikke ligger i mappen til en konto.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	{folder} finnes ikke. Koble til disken, eller velg en annen mappe for nye kontoer i Innstillinger.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft trenger et eget passord, ikke passordet til Koofr-kontoen din. Lag det på nettstedet til Koofr, og lim det inn her.
+	Make an app password	Lag et app-passord
+	App password (not your account password)	App-passord (ikke kontopassordet ditt)
+	Type a new app password for {user}.	Skriv inn et nytt app-passord for {user}.
+	DriveCraft keeps the app password on this computer	DriveCraft lagrer app-passordet på denne datamaskinen
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} har ingen påloggingsøkt, så rclone trenger app-passordet ved hver synkronisering. Det blir i rclone-filen til DriveCraft, og bare brukerkontoen din kan lese den. Du kan når som helst trekke det tilbake på nettstedet til {provider}.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	App-passordet virker ikke. Synkroniseringen av denne kontoen venter til du logger på igjen med et nytt app-passord.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	App-passordet til "{name}" virker ikke. Logg på igjen med et nytt app-passord for å fortsette synkroniseringen.
+	{provider} does not use an app password.	{provider} bruker ikke app-passord.
+	Type the email and the app password.	Skriv inn e-postadressen og app-passordet.
+	Koofr does not accept this email or app password	Koofr godtar ikke denne e-postadressen eller dette app-passordet
+	no connection to Koofr	ingen tilkobling til Koofr
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr lar ikke apper laste ned "{file}", fordi filtypen kan være farlig. DriveCraft hopper over den. Den blir i Koofr.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	"{file}" er ikke lik på denne datamaskinen og i Koofr, og Koofr lar ikke apper laste den ned. DriveCraft synkroniserer den ikke. Gi filen et nytt navn på denne datamaskinen, eller slett den i Koofr, for å synkronisere den.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	"{folder}" blir på denne datamaskinen, fordi "{file}" ikke synkroniseres og ikke er lik filen på nett. Flytt denne filen til en annen mappe, og slå deretter av mappen igjen.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft logget ikke av "{name}", fordi "{file}" ikke synkroniseres og ikke er lik filen på nett. Flytt denne filen til en annen mappe, og logg deretter av igjen.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} fil blir på denne datamaskinen, fordi Koofr ikke lar apper laste ned denne filtypen.|{n} filer blir på denne datamaskinen, fordi Koofr ikke lar apper laste ned denne filtypen.
+	Cannot move "{file}" to the Trash: {error}	Kan ikke flytte "{file}" til papirkurven: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} fil ble endret samtidig. DriveCraft spør før den synkroniseres.|{n} filer ble endret samtidig. DriveCraft spør før de synkroniseres.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} av filene dine ble endret eller slettet samtidig i {name}|{n} av filene dine ble endret eller slettet samtidig i {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Hvis du har gjort disse endringene, kan du synkronisere dem. Hvis ikke, kan et program ha skadet filene dine: se på dem først. Nye filer og alle andre filer synkroniseres som vanlig.
+	I made these changes: sync them	Jeg har gjort disse endringene: synkroniser dem
+	About DriveCraft	Om DriveCraft
+	About	Om
+	Contributors	Bidragsytere
+	Licenses	Lisenser
+	An open source client for your cloud storage, written in Rust.	En klient med åpen kildekode for skylagringen din, skrevet i Rust.
+	Website	Nettsted
+	Report a problem	Rapporter et problem
+	Sponsor	Støtt prosjektet
+	All contributors on GitHub	Alle bidragsytere på GitHub
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	Færre sikkerhetskontroller virker med {provider} enn med andre skytjenester. Ta vare på en sikkerhetskopi av filene dine.

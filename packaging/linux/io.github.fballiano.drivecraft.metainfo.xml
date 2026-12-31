@@ -16,7 +16,7 @@
     </p>
     <p>
       DriveCraft keeps real copies of your cloud files in a folder on your computer, and syncs them in both directions.
-      You select the folders that sync. The other folders stay only online.
+      You select the folders that sync. The other folders stay only online, or show a placeholder for each file that downloads when you open it.
     </p>
     <p>It works with these clouds:</p>
     <ul>
@@ -34,11 +34,12 @@
       <li>SFTP servers</li>
       <li>S3 storage</li>
       <li>pixeldrain</li>
+      <li>Koofr</li>
     </ul>
     <p>Highlights:</p>
     <ul>
       <li>More than one account at a time. Each account syncs to a folder of its own in ~/DriveCraft.</li>
-      <li>A switch for each folder: on, it syncs to this computer; off, it stays only online.</li>
+      <li>Three choices for each folder: On, it syncs to this computer; Off, it stays only online; On demand, it shows placeholders, and a file downloads when you open it.</li>
       <li>After a sign-in, nothing downloads until you select the folders and start the first sync.</li>
       <li>A missing folder stops the sync, so it cannot delete your files online.</li>
       <li>A file that changed on both sides keeps both versions.</li>
@@ -59,7 +60,7 @@
       <image>https://drivecraft.fabrizioballiano.com/screenshots/add-account.png</image>
     </screenshot>
     <screenshot>
-      <caption>Select the folders that sync to this computer</caption>
+      <caption>Select the folders that sync, stay only online, or have files on demand</caption>
       <image>https://drivecraft.fabrizioballiano.com/screenshots/account-folders.png</image>
     </screenshot>
     <screenshot>
@@ -87,20 +88,168 @@
     <control>keyboard</control>
   </supports>
   <releases>
-    <release version="0.22.0" date="2026-12-18">
+    <release version="0.36.0" date="2026-12-31">
       <description>
         <ul>
-          <li>New: Deskwork. Type the address of the Deskwork server, your email address, and an app password. Your own drive and the shared drives that you can open show as folders. Select the folders to sync.</li>
-          <li>Sign in again: when the sign-in fails, the Sign in again card on the account page shows the reason.</li>
+          <li>This build of lordforbes/drivecraft has all changes of DriveCraft 0.35.2: files on demand, the conflict window, speed limits, Koofr, Arabic, and repairs that protect your files.</li>
+          <li>It keeps the changes of this fork: Deskwork, Synology NAS, and QNAP NAS accounts, the port of an SFTP server, and the reason of a failed Sign in again.</li>
         </ul>
       </description>
     </release>
-    <release version="0.21.0" date="2026-12-05">
+    <release version="0.35.2" date="2026-12-30">
       <description>
         <ul>
-          <li>New: Synology NAS and QNAP NAS, over SMB. Type the address of the NAS, the port if it is not 445, the shared folder, a user, and its password. The Recycle Bin, the snapshots, and the thumbnail folders of the NAS never sync.</li>
-          <li>SFTP: the sign-in form has a Port field, and IPv6 addresses work. Sign in again can change the port when the server moves.</li>
-          <li>This build of lordforbes/drivecraft checks its own releases for updates.</li>
+          <li>Settings: the upload limit and the download limit each have a switch. The number field, in MB/s, shows only while the limit is on.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.35.1" date="2026-12-30">
+      <description>
+        <ul>
+          <li>Settings: DriveCraft saves the sync interval and the speed limits directly. The Apply and Cancel buttons are gone. Press Enter or leave the field to save the number, or press Escape to keep the old one.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.35.0" date="2026-12-30">
+      <description>
+        <ul>
+          <li>Speed limits: Settings has an upload limit and a download limit, for all accounts together. A change applies at once, also to a sync that runs. The default is no limit.</li>
+          <li>Settings: the Apply button shows directly under the field that you change, without a large empty space.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.34.1" date="2026-12-26">
+      <description>
+        <ul>
+          <li>Dropbox: the sync does not stop any more when Dropbox refuses an upload because a different device or app writes at the same time. DriveCraft tries the upload again. Many small files can upload more slowly.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.34.0" date="2026-12-26">
+      <description>
+        <ul>
+          <li>Dropbox: a system file that Dropbox refuses, for example the file ".dropbox" of the old Dropbox app, does not stop the sync any more. DriveCraft skips these files, and they stay on this computer.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.33.0" date="2026-12-25">
+      <description>
+        <ul>
+          <li>MEGA: when MEGA refuses to delete the old version of a file that you changed, the old version does not replace your change any more.</li>
+          <li>MEGA: the sign-in page tells you to keep a backup, because fewer safety checks work with MEGA than with other clouds.</li>
+          <li>When DriveCraft cannot read a complete answer from rclone, it shows an error. Before, it continued with an empty list of files. Lists of more than about 40,000 files work now.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.32.0" date="2026-12-25">
+      <description>
+        <ul>
+          <li>New packages for Linux: .deb for Debian 12, Ubuntu 22.04, and newer versions, and .rpm for Fedora and openSUSE. Both are available for x64 and Arm.</li>
+          <li>A new About dialog shows the version, the contributors, and the licenses. Open it from Settings, from the tray menu, or from the application menu on macOS.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.31.0" date="2026-12-24">
+      <description>
+        <ul>
+          <li>New provider: Koofr. You sign in with an app password that you make on the Koofr website.</li>
+          <li>Files on demand: when you delete a downloaded file, DriveCraft deletes it online too. If the provider has no online trash, DriveCraft asks first.</li>
+          <li>Files on demand: the sync does not stop any more when most of the downloaded files change. DriveCraft asks before it syncs many changes or deletes at the same time.</li>
+          <li>When a file changes on both sides, both versions stay in more cases, also after a full resync.</li>
+          <li>MEGA: a sync does not overwrite a newer file online because of an old file list.</li>
+          <li>Two online files whose names differ only in the letter case do not overwrite each other any more. One of them syncs, and DriveCraft shows a message about the other one.</li>
+          <li>"Sign in again" always keeps the drive of the account, also after a cancel or a crash.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.30.0" date="2026-12-21">
+      <description>
+        <ul>
+          <li>Settings has a folder for new accounts, for example on a second disk. The folders of the current accounts stay where they are.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.29.0" date="2026-12-20">
+      <description>
+        <ul>
+          <li>On Windows, DriveCraft starts also on a computer without the Visual C++ Redistributable.</li>
+          <li>"Craft" in the app name is lilac, as in the other Craft apps.</li>
+          <li>With Scoop, an update keeps the start at login and the right-click items.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.28.0" date="2026-12-20">
+      <description>
+        <ul>
+          <li>The app icon is a pelican, like the animals of the other Craft apps.</li>
+          <li>On Windows and Linux, the app icon fills its tile, as in the other Craft apps.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.27.1" date="2026-12-20">
+      <description>
+        <ul>
+          <li>Each release has a disk image (.dmg) for macOS, with the signed and notarized app.</li>
+          <li>Each release has a SHA256SUMS.txt file, and copies of the Windows zip files and the AppImages with the names that ArtCraft Launcher reads.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.27.0" date="2026-12-17">
+      <description>
+        <ul>
+          <li>DriveCraft is available in Arabic. In Arabic, the interface runs from right to left: the sidebar is on the right, and each row starts at the right.</li>
+          <li>DriveCraft uses the text engine of the Craft apps. It shows Arabic letters and words in the correct order.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.26.0" date="2026-12-17">
+      <description>
+        <ul>
+          <li>Linux with Wayland: closing the window removes it, and DriveCraft continues to sync in the tray, with no icon in the dock or the taskbar. A click on the tray icon opens the window again.</li>
+          <li>Linux with Wayland: after a start at login, DriveCraft opens no window. Before, the window started minimized.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.25.0" date="2026-12-15">
+      <description>
+        <ul>
+          <li>New: a conflict window. When a file changed on this computer and online between two syncs, Overview shows a conflict card. "Resolve conflicts" shows each version with its origin, the time of the change, and the size. Keep one version: the other versions go to the Trash, and the next sync deletes them online. Or keep all versions.</li>
+          <li>Activity no longer shows the conflict names that a sync gives to files as uploads.</li>
+          <li>A long card title wraps in the card.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.24.0" date="2026-12-15">
+      <description>
+        <ul>
+          <li>New: files on demand. Each folder has three choices: Off, On demand, and On. A folder that is On demand shows a placeholder for each file, and a file downloads when you open its placeholder. "Keep only online" frees the space of files that are the same as online. The files in the root of an account can be on demand too.</li>
+          <li>Renames, moves, and deletes of placeholders happen online too. DriveCraft asks before it deletes many files, a folder, or files on a provider without an online trash.</li>
+          <li>Overview shows each download with its progress. On macOS, Finder shows the progress on the icon of the placeholder.</li>
+          <li>macOS and Windows: the right-click menu of the file manager has "Download" and "Keep only online".</li>
+          <li>The folder list has one control for each folder, in place of the switch.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.23.0" date="2026-12-08">
+      <description>
+        <ul>
+          <li>DriveCraft trusts the same certificates as your system. A Nextcloud server with a self-signed certificate, or with a certificate from your own certificate authority, works when you install that certificate on your system.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.22.0" date="2026-12-06">
+      <description>
+        <ul>
+          <li>Safer files: DriveCraft writes its settings, the file lists, and the sync rules in a safe way. A crash or a power loss no longer leaves an empty file.</li>
+          <li>The folder window of "Change…" on the Account tab no longer stops DriveCraft while it is open. On macOS, this window could make DriveCraft stop.</li>
+          <li>Updated libraries, also the libraries of the window (egui 0.38) and of the tray icon.</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.21.0" date="2026-12-06">
+      <description>
+        <ul>
+          <li>New: Sync now for one account. Each account on Overview and its Account tab have a Sync now button. That account syncs next, after the sync that runs now. The other accounts sync at their interval.</li>
         </ul>
       </description>
     </release>

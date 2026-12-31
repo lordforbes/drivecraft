@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	App-wachtwoord
+	Cannot connect the account. Check the server address and the port.	Kan het account niet verbinden. Controleer het serveradres en de poort.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Kan het account niet verbinden. Controleer het serveradres, de poort en de gedeelde map.
+	Cannot connect the account. Check the server address.	Kan het account niet verbinden. Controleer het serveradres.
+	Cannot restore the old port: {error}	Kan de oude poort niet herstellen: {error}
+	DriveCraft keeps the password on this computer	DriveCraft bewaart het wachtwoord op deze computer
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchroniseert alleen deze gedeelde map, of een map daarin, bijvoorbeeld {example}. Als de map daarin niet bestaat, maakt DriveCraft hem aan.
+	Email address	E-mailadres
+	New port (only if the server moved)	Nieuwe poort (alleen als de server is verhuisd)
+	Port (only if it is not the default)	Poort (alleen als het niet de standaardpoort is)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB heeft geen aanmeldsessie, dus rclone heeft het wachtwoord bij elke synchronisatie nodig. Het blijft in het rclone-bestand van DriveCraft, en alleen je gebruikersaccount kan het lezen. DriveCraft heeft geen server, dus er gaat niets naar DriveCraft.
+	Shared folder	Gedeelde map
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	De Deskwork-server accepteert het app-wachtwoord niet. De synchronisatie van dit account wacht tot je opnieuw aanmeldt.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	De Deskwork-server van "{name}" accepteert het app-wachtwoord niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	De NAS accepteert het wachtwoord niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	De NAS van "{name}" accepteert het wachtwoord niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
+	The address of the Deskwork mail server, for example mail.firm.example.	Het adres van de Deskwork-mailserver, bijvoorbeeld mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Het adres van je SFTP-server, bijvoorbeeld sftp.example.com of 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	De naam of het IP-adres van je NAS, bijvoorbeeld nas.local of 192.168.1.20.
+	The port is not valid.	De poort is niet geldig.
+	Type a port from 1 to 65535.	Typ een poort van 1 tot 65535.
+	Type the user name and the password.	Typ de gebruikersnaam en het wachtwoord.
+	Type your email address and the app password.	Typ je e-mailadres en het app-wachtwoord.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Gebruik een gebruiker van de NAS met toegang tot de gedeelde map. SMB moet aan staan: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Gebruik een gebruiker van de NAS met toegang tot de gedeelde map. SMB moet aan staan: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Gebruik je zakelijke e-mailadres en een app-wachtwoord van de Deskwork-server. Deze computer moet de server kunnen bereiken, bijvoorbeeld via de VPN van het kantoor.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV heeft geen aanmeldsessie, dus rclone heeft het app-wachtwoord nodig voor elke synchronisatie. Het blijft in het rclone-bestand van DriveCraft, en alleen jouw gebruikersaccount kan het lezen. Verwijder het app-wachtwoord op de Deskwork-server om de toegang van deze computer te stoppen.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	geen verbinding met de NAS. Controleer het adres en de poort, en of SMB aan staat in de instellingen van de NAS
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	geen verbinding met de server. Controleer het serveradres, en of deze computer de server kan bereiken (bijvoorbeeld via de VPN van het kantoor)
+	the NAS did not accept the user name or the password	de NAS accepteerde de gebruikersnaam of het wachtwoord niet
+	the NAS was not found. Check the server address	de NAS is niet gevonden. Controleer het serveradres
+	the server did not accept the email address or the app password	de server accepteerde het e-mailadres of het app-wachtwoord niet
+	the server was not found. Check the server address	de server is niet gevonden. Controleer het serveradres
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	de gedeelde map bestaat niet op de NAS. Typ de naam van een gedeelde map, bijvoorbeeld home of photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	dit adres heeft geen Deskwork-bestanden. Typ het adres van de Deskwork-mailserver, bijvoorbeeld mail.firm.example
+	this user has no permission to read the shared folder	deze gebruiker mag de gedeelde map niet lezen
+	{provider} does not use a shared folder.	{provider} gebruikt geen gedeelde map.
 @id	language.name	Nederlands
 	"{folder}" is now only online.	"{folder}" staat nu alleen online.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	"{name}" is een nieuwe map op deze computer. De map wordt pas gesynchroniseerd als je hem selecteert in Overzicht.
@@ -31,12 +68,10 @@
 	Appearance	Weergave
 	Apple ID	Apple ID
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple toont een code op je iPhone, iPad of Mac. Typ de code hier. Heb je geen apparaat, typ dan sms om de code via een sms te krijgen.
-	Apply	Toepassen
 	Bucket, and a folder in it if you want	Bucket, en eventueel een map daarin
 	Cancel	Annuleren
 	Cannot change the start at login: {error}	Kan "Starten bij aanmelden" niet wijzigen: {error}
-	Cannot connect the account. Check the server address and the port.	Kan het account niet verbinden. Controleer het serveradres en de poort.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Kan het account niet verbinden. Controleer het serveradres, de poort en de gedeelde map.
+	Cannot open the folder selection: {error}	Kan de mapkeuze niet openen: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Kan het account niet verbinden. Controleer het serveradres, de regio en de bucket.
 	Cannot connect the account. The folder on the server is not valid.	Kan het account niet verbinden. De map op de server is niet geldig.
 	Cannot connect the account. The server address is not valid.	Kan het account niet verbinden. Het serveradres is niet geldig.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Kan "{file}" niet kopiëren: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Kan de toegang tot het rclone-bestand {file} niet beperken: {error}
 	Cannot restore the old keys: {error}	Kan de oude sleutels niet herstellen: {error}
-	Cannot restore the old port: {error}	Kan de oude poort niet herstellen: {error}
+	Cannot set the speed limit: {error}	Kan de snelheidslimiet niet instellen: {error}
 	Client ID	Client-ID
 	Client secret	Clientgeheim
+	Download limit	Downloadlimiet
 	DriveCraft keeps the client secret on this computer	DriveCraft bewaart het clientgeheim op deze computer
 	DriveCraft keeps the key on this computer	DriveCraft bewaart de sleutel op deze computer
 	DriveCraft keeps the keys on this computer	DriveCraft bewaart de sleutels op deze computer
-	DriveCraft keeps the password on this computer	DriveCraft bewaart het wachtwoord op deze computer
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft meldt zich aan met een eigen Google-app. Maak de app één keer in Google Cloud, met deze stappen. Alleen u gebruikt de app, dus Google controleert hem niet.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synchroniseert alleen deze map. Als de map niet bestaat, maakt DriveCraft hem aan. Typ een map in je thuismap, bijvoorbeeld Documents, of een volledig pad dat begint met /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synchroniseert alleen deze gedeelde map, of een map daarin, bijvoorbeeld {example}. Als de map daarin niet bestaat, maakt DriveCraft hem aan.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synchroniseert het bestandssysteem van pixeldrain. Dat vereist het Prepaid-abonnement of een Pro-abonnement. Maak een API-sleutel op de website van pixeldrain en plak die hier.
 	Folder on the server	Map op de server
 	How to make a Google app	Zo maakt u een Google-app
 	Make a new project in Google Cloud, for example "DriveCraft".	Maak een nieuw project in Google Cloud, bijvoorbeeld "DriveCraft".
 	Make an API key	Een API-sleutel maken
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Maak een OAuth-client van het type "Desktop-app". Kopieer de client-ID en het clientgeheim.
-	New port (only if the server moved)	Nieuwe poort (alleen als de server is verhuisd)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	geen verbinding met de NAS. Controleer het adres en de poort, en of SMB aan staat in de instellingen van de NAS
+	MB/s	MB/s
 	Open the page	De pagina openen
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Plak ze hieronder, en klik op Aanmelden. Google toont dat het de app niet heeft geverifieerd: dat klopt, want u hebt hem gemaakt. Klik op "Geavanceerd" en daarna op de naam van uw app.
-	Port (only if it is not the default)	Poort (alleen als het niet de standaardpoort is)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Publiceer de app. Als u hem niet publiceert, beëindigt Google de aanmelding na 7 dagen.
 	Region (only if your provider needs it)	Regio (alleen als uw provider die nodig heeft)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 heeft geen aanmeldsessie, dus rclone heeft de sleutels bij elke synchronisatie nodig. Ze blijven in het rclone-bestand van DriveCraft, en alleen uw gebruikersaccount kan het lezen. DriveCraft heeft geen server, dus er gaat niets naar DriveCraft.
 	Secret access key	Geheime toegangssleutel
 	Select the new project at the top of the page. Then enable the Google Drive API.	Selecteer het nieuwe project boven aan de pagina. Schakel daarna de Google Drive API in.
-	Shared folder	Gedeelde map
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB heeft geen aanmeldsessie, dus rclone heeft het wachtwoord bij elke synchronisatie nodig. Het blijft in het rclone-bestand van DriveCraft, en alleen je gebruikersaccount kan het lezen. DriveCraft heeft geen server, dus er gaat niets naar DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Start Google Auth Platform. Typ een app-naam en uw e-mailadres, en selecteer "Extern" als doelgroep.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Het adres van je SFTP-server, bijvoorbeeld sftp.example.com of 192.168.1.20.
+	Sync only this account now	Alleen dit account nu synchroniseren
+	Syncs only this account. The other accounts sync at the interval in Settings.	Synchroniseert alleen dit account. De andere accounts synchroniseren met de interval uit Instellingen.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	De API-sleutel werkt niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt met een nieuwe sleutel.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	De API-sleutel van "{name}" werkt niet. Meld je opnieuw aan met een nieuwe sleutel om de synchronisatie voort te zetten.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	De toegangssleutel werkt niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt met een nieuwe sleutel.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	De toegangssleutel van "{name}" werkt niet. Meld je opnieuw aan met een nieuwe sleutel om de synchronisatie voort te zetten.
 	The client ID or the client secret is not valid.	De client-ID of het clientgeheim is niet geldig.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	De naam of het IP-adres van je NAS, bijvoorbeeld nas.local of 192.168.1.20.
-	the NAS did not accept the user name or the password	de NAS accepteerde de gebruikersnaam of het wachtwoord niet
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	De NAS accepteert het wachtwoord niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	De NAS van "{name}" accepteert het wachtwoord niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
-	the NAS was not found. Check the server address	de NAS is niet gevonden. Controleer het serveradres
-	The port is not valid.	De poort is niet geldig.
+	The highest download speed in MB/s, for all accounts together.	De hoogste downloadsnelheid in MB/s voor alle accounts samen.
+	The highest upload speed in MB/s, for all accounts together.	De hoogste uploadsnelheid in MB/s voor alle accounts samen.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	De server accepteert de sleutel van deze computer niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	De server van "{name}" accepteert de sleutel van deze computer niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	de gedeelde map bestaat niet op de NAS. Typ de naam van een gedeelde map, bijvoorbeeld home of photo
+	The sync starts after the sync that runs now.	De synchronisatie start na de synchronisatie die nu loopt.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Deze API-sleutel is van de pixeldrain-gebruiker "{user}", niet van "{old}". Meld je opnieuw aan met een sleutel van "{old}". Voeg een nieuw account toe om de bestanden van "{user}" te synchroniseren.
-	this user has no permission to read the shared folder	deze gebruiker mag de gedeelde map niet lezen
 	This value is not valid.	Deze waarde is niet geldig.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Typ de client-ID en het clientgeheim van een andere Google-app om die te gebruiken. Laat beide velden leeg om uw Google-app te houden.
 	Type a new API key.	Typ een nieuwe API-sleutel.
 	Type a new access key. The server and the bucket stay the same.	Typ een nieuwe toegangssleutel. De server en de bucket blijven hetzelfde.
-	Type a port from 1 to 65535.	Typ een poort van 1 tot 65535.
 	Type the API key.	Typ de API-sleutel.
 	Type the access key ID and the secret access key.	Typ de toegangssleutel-ID en de geheime toegangssleutel.
-	Type the user name and the password.	Typ de gebruikersnaam en het wachtwoord.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Gebruik een gebruiker van de NAS met toegang tot de gedeelde map. SMB moet aan staan: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Gebruik een gebruiker van de NAS met toegang tot de gedeelde map. SMB moet aan staan: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Uploadlimiet
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Gebruik opslag die met het S3-protocol werkt, bijvoorbeeld Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner of MinIO. De bucket moet bestaan: DriveCraft maakt geen buckets.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	een ander programma wijzigt nu .ssh/authorized_keys op de server. Probeer het later opnieuw.
 	bucket/folder	bucket/map
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Als je de map wijzigt, vult de volgende synchronisatie de nieuwe map. De oude map blijft zoals hij is.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Als je iPhone om toegang tot je iCloud-gegevens op het web vraagt, kies dan één keer "Sta toe". Wacht daarna: Apple kan een minuut nodig hebben.
 	In its settings, sign out, or unlink this computer.	Meld je af in de instellingen van de app, of ontkoppel deze computer.
-	Included	Inbegrepen
 	Its first sync starts after you choose the folders for this computer.	De eerste synchronisatie start nadat je de mappen voor deze computer hebt gekozen.
 	kDrive did not give the list of your drives: {error}	kDrive gaf de lijst van je schijven niet: {error}
 	Keep the folder on this computer	Map op deze computer houden
@@ -235,7 +257,6 @@
 	Nothing yet.	Nog niets.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Eén keer per dag vraagt DriveCraft GitHub om een nieuwe versie. Het stuurt geen gegevens over jou. Homebrew, Scoop, Flatpak en de AUR werken DriveCraft zelf bij.
 	Only on this computer. This folder does not sync.	Alleen op deze computer. Deze map wordt niet gesynchroniseerd.
-	Only online	Alleen online
 	Open	Openen
 	Open DriveCraft	DriveCraft openen
 	Open DriveCraft folder	DriveCraft-map openen
@@ -287,10 +308,7 @@
 	Sync now	Nu synchroniseren
 	Sync problem	Synchronisatieprobleem
 	Sync problem in {name}	Synchronisatieprobleem in {name}
-	Sync to this computer	Naar deze computer synchroniseren
-	Sync {name} to this computer	{name} naar deze computer synchroniseren
 	Sync, appearance, and language, for all accounts.	Synchronisatie, weergave en taal, voor alle accounts.
-	Synced	Gesynchroniseerd
 	Syncing {name}	{name} wordt gesynchroniseerd
 	Syncing {name} now	{name} wordt nu gesynchroniseerd
 	Syncing · {status}	Synchroniseren · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	het programmabestand van DriveCraft heeft geen map
 	The folder of this account is now {folder}.	De map van dit account is nu {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	De map {folder} ontbreekt. Heb je hem verplaatst of hernoemd? Selecteer hem dan opnieuw in de instellingen van dit account. Tot dan synchroniseert DriveCraft hem niet.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} is een koppeling. DriveCraft synchroniseert dit account pas weer als daar een echte map staat.
 	The installation is not complete. Install DriveCraft again.	De installatie is niet volledig. Installeer DriveCraft opnieuw.
 	the kDrive token is not valid	het kDrive-token is niet geldig
 	The name in DriveCraft. It does not change the folder.	De naam in DriveCraft. Deze verandert de map niet.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	het aanmelden duurde te lang. Probeer het opnieuw.
 	The sync failed: {error}	De synchronisatie is mislukt: {error}
 	The sync is complete. Nothing changed.	De synchronisatie is voltooid. Er is niets gewijzigd.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	De synchronisatieregels zijn gewijzigd, dus deze synchronisatie vergelijkt alle bestanden opnieuw. Er wordt niets verwijderd.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	De synchronisatie stopte bij bestanden die DriveCraft niet kan synchroniseren. DriveCraft start de synchronisatie opnieuw en slaat deze bestanden over.
 	The sync stopped: {reason}	De synchronisatie is gestopt: {reason}
 	Theme	Thema
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Gebruikt rclone {version}
 	View all	Alles bekijken
 	Wait until the app shows that your files are up to date.	Wacht tot de app toont dat je bestanden bijgewerkt zijn.
+	Answer the question about the changed files in Overview, then change the folder.	Beantwoord eerst de vraag over de gewijzigde bestanden in Overzicht. Wijzig daarna de map.
 	Wait until the sync is complete, then change the folder.	Wacht tot de synchronisatie voltooid is. Wijzig daarna de map.
 	Wait until the sync is complete, then sign in again.	Wacht tot de synchronisatie voltooid is. Meld je daarna opnieuw aan.
 	Wait until the sync of this account is complete, then sign out.	Wacht tot de synchronisatie van dit account voltooid is. Meld je daarna af.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} laat DriveCraft "{folder}" niet lezen, dus de synchronisatie stopt. De map op deze computer bevat bestanden. Verplaats de bestanden naar een andere map om de synchronisatie van deze map te stoppen.
 	{provider} does not report the storage use.	{provider} meldt het opslaggebruik niet.
 	{provider} does not use a password.	{provider} gebruikt geen wachtwoord.
-	{provider} does not use a shared folder.	{provider} gebruikt geen gedeelde map.
 	{provider} does not use an API key.	{provider} gebruikt geen API-sleutel.
 	{provider} does not use an access key.	{provider} gebruikt geen toegangssleutel.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} heeft de aanmelding van "{name}" beëindigd. Meld je opnieuw aan om de synchronisatie voort te zetten.
@@ -404,18 +422,117 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
-	App password	App-wachtwoord
-	Cannot connect the account. Check the server address.	Kan het account niet verbinden. Controleer het serveradres.
+	"{file}" is now on this computer.	"{file}" staat nu op deze computer.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	"{file}" staat alleen online, maar op deze computer staat een bestand met deze naam. DriveCraft geeft het lokale bestand een conflictnaam en synchroniseert het.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" blijft alleen online. Deze computer heeft al "{other}", en alleen de hoofdletters en kleine letters van de twee namen verschillen. Hernoem een van de twee online om beide te synchroniseren.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Kan "{folder}" online niet weergeven, dus de tijdelijke aanduidingen blijven zoals ze zijn: {error}
+	Cannot open {file}: {error}	Kan {file} niet openen: {error}
+	Cannot remove the placeholders of {folder}: {error}	Kan de tijdelijke aanduidingen van {folder} niet verwijderen: {error}
+	Cannot update the placeholder of {path}: {error}	Kan de tijdelijke aanduiding van {path} niet bijwerken: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft kent deze tijdelijke aanduiding niet. De volgende synchronisatie werkt de tijdelijke aanduidingen bij.
+	cannot read the list of the files that are only online	kan de lijst van de bestanden die alleen online staan niet lezen
+	this file is not in the folder of an account	dit bestand staat niet in de map van een account
+	this is not a placeholder of DriveCraft	dit is geen tijdelijke aanduiding van DriveCraft
+	On demand	Op aanvraag
+	A parent folder has files on demand, so this folder has them too	Een bovenliggende map heeft bestanden op aanvraag, dus deze map ook
+	The files show as placeholders. A file downloads when you open its placeholder.	De bestanden verschijnen als tijdelijke aanduidingen. Een bestand wordt gedownload als je de tijdelijke aanduiding opent.
+	"{file}" is deleted online too.	"{file}" is ook online verwijderd.
+	"{file}" is now "{target}" online too.	"{file}" is nu ook online "{target}".
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	"{file}" blijft op deze computer, omdat DriveCraft het niet met het onlinebestand kan vergelijken: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Na de volgende synchronisatie worden de bestanden die gelijk zijn aan online weer tijdelijke aanduidingen.
+	All files of the folder are on this computer.	Alle bestanden van de map staan op deze computer.
+	Cannot delete the files online: {error}	Kan de bestanden online niet verwijderen: {error}
+	Cannot delete {file} online: {error}	Kan {file} online niet verwijderen: {error}
+	Cannot download {file}: {error}	Kan {file} niet downloaden: {error}
+	Cannot free the space of {file}: {error}	Kan de ruimte van {file} niet vrijmaken: {error}
+	Cannot free up space: {error}	Kan geen ruimte vrijmaken: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Kan {file} online niet naar {target} verplaatsen, omdat {target} online bestaat.
+	Cannot move {file} to {target} online: {error}	Kan {file} online niet naar {target} verplaatsen: {error}
+	Delete online	Online verwijderen
+	Downloading "{file}"…	"{file}" wordt gedownload…
+	Keep online	Online houden
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	De bestanden staan nog online. Wil je ze ook online verwijderen? {provider} heeft geen prullenbak: je kunt de bestanden niet terugkrijgen.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	De bestanden staan nog online. Wil je ze ook online verwijderen? {provider} bewaart verwijderde bestanden enkele dagen in de prullenbak.
+	The files stay online. Their placeholders come back at the next sync.	De bestanden blijven online. Hun tijdelijke aanduidingen komen terug bij de volgende synchronisatie.
+	The folder is not on this computer.	De map staat niet op deze computer.
+	The placeholders come back at the next sync.	De tijdelijke aanduidingen komen terug bij de volgende synchronisatie.
+	the provider gave no modification time	de provider gaf geen wijzigingstijd
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	de provider heeft geen hash en geen wijzigingstijd voor dit bestand, dus DriveCraft kan het niet vergelijken
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	De ruimte van {n} bestand is vrij. Het bestand staat nu alleen online.|De ruimte van {n} bestanden is vrij. De bestanden staan nu alleen online.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Je hebt {n} item verwijderd. DriveCraft vraagt het eerst voordat het dit online verwijdert.|Je hebt {n} items verwijderd. DriveCraft vraagt het eerst voordat het deze online verwijdert.
+@plural	and {n} more|and {n} more	en nog {n}|en nog {n}
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} bestand blijft op deze computer, omdat het niet gelijk is aan het onlinebestand.|{n} bestanden blijven op deze computer, omdat ze niet gelijk zijn aan de onlinebestanden.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{n} item verwijderd in {name}|{n} items verwijderd in {name}
+	A folder in this folder syncs. Set that folder to Off first.	Een map in deze map wordt gesynchroniseerd. Zet die map eerst op Uit.
+	Frees space at next sync	Vrijmaken gepland
+	Off	Uit
+	On	Aan
+	You can select this after the next sync.	Je kunt dit kiezen na de volgende synchronisatie.
+	{name}: {state}	{name}: {state}
+	Files in the root	Bestanden in de hoofdmap
+	The files in the root of the account sync to this computer.	De bestanden in de hoofdmap van het account worden met deze computer gesynchroniseerd.
+	The file opens when the download is complete.	Het bestand wordt geopend als de download klaar is.
+	{done} of {total}	{done} van {total}
+@plural	Downloading {n} file|Downloading {n} files	{n} bestand wordt gedownload|{n} bestanden worden gedownload
+	Freeing up space…	Ruimte vrijmaken…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Ruimte vrijmaken: {done} van {n} bestand|Ruimte vrijmaken: {done} van {n} bestanden
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	"{file}" blijft op deze computer, omdat de map geen bestanden op aanvraag heeft. Zet de map eerst op Op aanvraag.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	"{folder}" is een map. Zet de map in DriveCraft op Aan om alle bestanden te downloaden.
+	Keep only online	Alleen online houden
+	Keep the files of {name} only online	De bestanden van {name} alleen online houden
+	A file with the original name is on this computer. Move it, then try again.	Er staat een bestand met de oorspronkelijke naam op deze computer. Verplaats het en probeer het opnieuw.
+	Cannot keep the version of "{file}": {error}	Kan de versie van "{file}" niet houden: {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft houdt alle versies van "{file}".
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft houdt één versie van "{file}". De andere versies staan in de prullenbak. De volgende synchronisatie stuurt de wijziging online.
+	This version is not on this computer any more.	Deze versie staat niet meer op deze computer.
+	Choose the version to keep	Kies de versie die u wilt houden
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Deze bestanden zijn tussen twee synchronisaties gewijzigd op deze computer en in {provider}. DriveCraft verplaatst de andere versies naar de prullenbak, en de volgende synchronisatie verwijdert ze online.
+	Close	Sluiten
+	Keep all	Alle houden
+	All versions stay, each with its own name.	Alle versies blijven, elk met een eigen naam.
+	From this computer	Van deze computer
+	From {provider}	Van {provider}
+	Version	Versie
+	Changed {time}	Gewijzigd op {time}
+	Keep this version	Deze versie houden
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} conflict in {name}|{n} conflicten in {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Deze bestanden zijn gewijzigd op deze computer en online. DriveCraft houdt alle versies tot u er één kiest.
+	Resolve conflicts	Conflicten oplossen
+	Folder for new accounts	Map voor nieuwe accounts
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Elk nieuw account krijgt een map daarin. De mappen van de huidige accounts blijven waar ze zijn.
+	Use default	Standaard gebruiken
+	New accounts get a folder in {folder}.	Nieuwe accounts krijgen een map in {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	Een account synchroniseert {folder}. Kies een map die niet in de map van een account staat.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	{folder} bestaat niet. Sluit de schijf aan, of kies in Instellingen een andere map voor nieuwe accounts.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft heeft een apart wachtwoord nodig, niet het wachtwoord van je Koofr-account. Maak het op de website van Koofr en plak het hier.
+	Make an app password	Een app-wachtwoord maken
+	App password (not your account password)	App-wachtwoord (niet je accountwachtwoord)
+	Type a new app password for {user}.	Typ een nieuw app-wachtwoord voor {user}.
 	DriveCraft keeps the app password on this computer	DriveCraft bewaart het app-wachtwoord op deze computer
-	Email address	E-mailadres
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	De Deskwork-server accepteert het app-wachtwoord niet. De synchronisatie van dit account wacht tot je opnieuw aanmeldt.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	De Deskwork-server van "{name}" accepteert het app-wachtwoord niet. Meld je opnieuw aan om de synchronisatie voort te zetten.
-	The address of the Deskwork mail server, for example mail.firm.example.	Het adres van de Deskwork-mailserver, bijvoorbeeld mail.firm.example.
-	Type your email address and the app password.	Typ je e-mailadres en het app-wachtwoord.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Gebruik je zakelijke e-mailadres en een app-wachtwoord van de Deskwork-server. Deze computer moet de server kunnen bereiken, bijvoorbeeld via de VPN van het kantoor.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV heeft geen aanmeldsessie, dus rclone heeft het app-wachtwoord nodig voor elke synchronisatie. Het blijft in het rclone-bestand van DriveCraft, en alleen jouw gebruikersaccount kan het lezen. Verwijder het app-wachtwoord op de Deskwork-server om de toegang van deze computer te stoppen.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	geen verbinding met de server. Controleer het serveradres, en of deze computer de server kan bereiken (bijvoorbeeld via de VPN van het kantoor)
-	the server did not accept the email address or the app password	de server accepteerde het e-mailadres of het app-wachtwoord niet
-	the server was not found. Check the server address	de server is niet gevonden. Controleer het serveradres
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	dit adres heeft geen Deskwork-bestanden. Typ het adres van de Deskwork-mailserver, bijvoorbeeld mail.firm.example
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} heeft geen aanmeldsessie, dus rclone heeft het app-wachtwoord bij elke synchronisatie nodig. Het blijft in het rclone-bestand van DriveCraft, en alleen je gebruikersaccount kan het lezen. Je kunt het op elk moment intrekken op de website van {provider}.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	Het app-wachtwoord werkt niet. De synchronisatie van dit account wacht tot je je opnieuw aanmeldt met een nieuw app-wachtwoord.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	Het app-wachtwoord van "{name}" werkt niet. Meld je opnieuw aan met een nieuw app-wachtwoord om de synchronisatie voort te zetten.
 	{provider} does not use an app password.	{provider} gebruikt geen app-wachtwoord.
+	Type the email and the app password.	Typ het e-mailadres en het app-wachtwoord.
+	Koofr does not accept this email or app password	Koofr accepteert dit e-mailadres of app-wachtwoord niet
+	no connection to Koofr	geen verbinding met Koofr
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr laat apps "{file}" niet downloaden, omdat het bestandstype gevaarlijk kan zijn. DriveCraft slaat het over. Het blijft in Koofr.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	"{file}" is niet gelijk op deze computer en in Koofr, en Koofr laat apps het niet downloaden. DriveCraft synchroniseert het niet. Wijzig de naam van het bestand op deze computer of verwijder het in Koofr om het te synchroniseren.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	"{folder}" blijft op deze computer, omdat "{file}" niet synchroniseert en niet gelijk is aan het onlinebestand. Verplaats dit bestand naar een andere map en schakel de map daarna opnieuw uit.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft heeft zich niet afgemeld bij "{name}", omdat "{file}" niet synchroniseert en niet gelijk is aan het onlinebestand. Verplaats dit bestand naar een andere map en meld je daarna opnieuw af.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} bestand blijft op deze computer, omdat Koofr apps dit bestandstype niet laat downloaden.|{n} bestanden blijven op deze computer, omdat Koofr apps dit bestandstype niet laat downloaden.
+	Cannot move "{file}" to the Trash: {error}	Kan "{file}" niet naar de prullenbak verplaatsen: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} bestand is tegelijk gewijzigd. DriveCraft vraagt het je voordat het dit bestand synchroniseert.|{n} bestanden zijn tegelijk gewijzigd. DriveCraft vraagt het je voordat het deze bestanden synchroniseert.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} van je bestanden is tegelijk gewijzigd of verwijderd in {name}|{n} van je bestanden zijn tegelijk gewijzigd of verwijderd in {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Heb je deze wijzigingen zelf gemaakt? Synchroniseer ze dan. Zo niet, dan kan een programma je bestanden hebben beschadigd: bekijk ze eerst. Nieuwe bestanden en alle andere bestanden synchroniseren zoals altijd.
+	I made these changes: sync them	Ik heb deze wijzigingen gemaakt: synchroniseren
+	About DriveCraft	Over DriveCraft
+	About	Over
+	Contributors	Bijdragers
+	Licenses	Licenties
+	An open source client for your cloud storage, written in Rust.	Een opensource-client voor je cloudopslag, geschreven in Rust.
+	Website	Website
+	Report a problem	Een probleem melden
+	Sponsor	Sponsoren
+	All contributors on GitHub	Alle bijdragers op GitHub
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	Met {provider} werken minder veiligheidscontroles dan met andere clouds. Bewaar een back-up van je bestanden.

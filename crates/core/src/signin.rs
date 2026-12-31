@@ -87,6 +87,7 @@ impl SignInStep {
 ///   one file is not a sign-in problem.
 /// - pixeldrain: the API key does not exist any more
 ///   (`pixeldrain::AUTH_FAILED`).
+/// - Koofr: the user revoked the app password (`koofr::AUTH_FAILED`).
 /// - Google Drive: the Google app of the user does not exist any more
 ///   (`invalid_client`), the token comes from a different app
 ///   (`unauthorized_client`), or the app is in the "Testing" state and its
@@ -120,6 +121,7 @@ pub fn expired(error: &str) -> bool {
         "api error invalidaccesskeyid",
         "api error signaturedoesnotmatch",
         crate::pixeldrain::AUTH_FAILED,
+        crate::koofr::AUTH_FAILED,
         "the attempted logon is invalid",
         crate::deskwork::REFUSED,
     ]
@@ -197,6 +199,7 @@ mod tests {
              AccessDenied: Access Denied.",
             "failed to get user data: pd api: authentication failed",
             "about failed: failed to read user info: pd api: authentication failed",
+            "Invalid response status! Got 401, expected [200]; headers: map[], content: ",
             "couldn't fetch token: invalid_client: maybe token expired? - try refreshing with \
              \"rclone config reconnect drive:\"",
             "oauth2: \"invalid_client\" \"The OAuth client was not found.\"",
@@ -217,6 +220,7 @@ mod tests {
              AccessDenied: Access Denied.",
             "accessDenied: Access denied",
             "pd api: node already exists",
+            "Invalid response status! Got 404, expected [200]; headers: map[], content: ",
             "couldn't connect SMB: dial tcp 192.168.1.20:445: connect: connection refused",
         ] {
             assert!(!expired(e), "{e}");

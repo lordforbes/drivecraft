@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Mật khẩu ứng dụng
+	Cannot connect the account. Check the server address and the port.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ và cổng.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ, cổng và thư mục chia sẻ.
+	Cannot connect the account. Check the server address.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ.
+	Cannot restore the old port: {error}	Không thể khôi phục cổng cũ: {error}
+	DriveCraft keeps the password on this computer	DriveCraft giữ mật khẩu trên máy tính này
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft chỉ đồng bộ thư mục chia sẻ này, hoặc một thư mục bên trong nó, ví dụ {example}. Nếu thư mục bên trong chưa có, DriveCraft sẽ tạo nó.
+	Email address	Địa chỉ email
+	New port (only if the server moved)	Cổng mới (chỉ khi máy chủ đã chuyển)
+	Port (only if it is not the default)	Cổng (chỉ khi không phải cổng mặc định)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB không có phiên đăng nhập, nên rclone cần mật khẩu cho mỗi lần đồng bộ. Mật khẩu nằm trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn đọc được tệp này. DriveCraft không có máy chủ, nên không có gì được gửi đến DriveCraft.
+	Shared folder	Thư mục chia sẻ
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Máy chủ Deskwork không chấp nhận mật khẩu ứng dụng. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Máy chủ Deskwork của "{name}" không chấp nhận mật khẩu ứng dụng. Đăng nhập lại để tiếp tục đồng bộ.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS không chấp nhận mật khẩu. Việc đồng bộ tài khoản này sẽ chờ đến khi bạn đăng nhập lại.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS của "{name}" không chấp nhận mật khẩu. Đăng nhập lại để tiếp tục đồng bộ.
+	The address of the Deskwork mail server, for example mail.firm.example.	Địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Địa chỉ máy chủ SFTP của bạn, ví dụ sftp.example.com hoặc 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Tên hoặc địa chỉ IP của NAS, ví dụ nas.local hoặc 192.168.1.20.
+	The port is not valid.	Cổng không hợp lệ.
+	Type a port from 1 to 65535.	Nhập một cổng từ 1 đến 65535.
+	Type the user name and the password.	Nhập tên người dùng và mật khẩu.
+	Type your email address and the app password.	Nhập địa chỉ email của bạn và mật khẩu ứng dụng.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Dùng một người dùng của NAS có quyền truy cập thư mục chia sẻ. SMB phải được bật: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Dùng một người dùng của NAS có quyền truy cập thư mục chia sẻ. SMB phải được bật: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Dùng địa chỉ email công việc của bạn và một mật khẩu ứng dụng của máy chủ Deskwork. Máy tính này phải kết nối được tới máy chủ, ví dụ qua VPN của văn phòng.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV không có phiên đăng nhập, vì vậy rclone cần mật khẩu ứng dụng cho mỗi lần đồng bộ. Mật khẩu ở trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn đọc được. Để dừng quyền truy cập của máy tính này, hãy xóa mật khẩu ứng dụng trên máy chủ Deskwork.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	không kết nối được với NAS. Hãy kiểm tra địa chỉ và cổng, và SMB đã được bật trong cài đặt của NAS
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	không có kết nối tới máy chủ. Hãy kiểm tra địa chỉ máy chủ và máy tính này có kết nối được tới máy chủ không (ví dụ qua VPN của văn phòng)
+	the NAS did not accept the user name or the password	NAS không chấp nhận tên người dùng hoặc mật khẩu
+	the NAS was not found. Check the server address	không tìm thấy NAS. Hãy kiểm tra địa chỉ máy chủ
+	the server did not accept the email address or the app password	máy chủ không chấp nhận địa chỉ email hoặc mật khẩu ứng dụng
+	the server was not found. Check the server address	không tìm thấy máy chủ. Hãy kiểm tra địa chỉ máy chủ
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	thư mục chia sẻ không có trên NAS. Hãy nhập tên một thư mục chia sẻ, ví dụ home hoặc photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	địa chỉ này không có tệp Deskwork. Hãy nhập địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example
+	this user has no permission to read the shared folder	người dùng này không có quyền đọc thư mục chia sẻ
+	{provider} does not use a shared folder.	{provider} không dùng thư mục chia sẻ.
 @id	language.name	Tiếng Việt
 	"{folder}" is now only online.	"{folder}" giờ chỉ trực tuyến.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	"{name}" là thư mục mới trên máy tính này. Thư mục chưa đồng bộ cho đến khi bạn chọn nó trong Tổng quan.
@@ -31,12 +68,10 @@
 	Appearance	Giao diện
 	Apple ID	ID Apple
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple hiển thị một mã trên iPhone, iPad hoặc máy Mac của bạn. Nhập mã vào đây. Nếu bạn không có thiết bị, hãy nhập sms để nhận mã qua tin nhắn.
-	Apply	Áp dụng
 	Bucket, and a folder in it if you want	Bucket, và một thư mục trong đó nếu bạn muốn
 	Cancel	Hủy
 	Cannot change the start at login: {error}	Không thể thay đổi việc khởi động khi đăng nhập: {error}
-	Cannot connect the account. Check the server address and the port.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ và cổng.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ, cổng và thư mục chia sẻ.
+	Cannot open the folder selection: {error}	Không thể mở hộp chọn thư mục: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ, vùng và bucket.
 	Cannot connect the account. The folder on the server is not valid.	Không thể kết nối tài khoản. Thư mục trên máy chủ không hợp lệ.
 	Cannot connect the account. The server address is not valid.	Không thể kết nối tài khoản. Địa chỉ máy chủ không hợp lệ.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Không thể sao chép "{file}": {reason}
 	Cannot limit the access to the rclone file {file}: {error}	Không thể giới hạn quyền truy cập vào tệp rclone {file}: {error}
 	Cannot restore the old keys: {error}	Không thể khôi phục các khóa cũ: {error}
-	Cannot restore the old port: {error}	Không thể khôi phục cổng cũ: {error}
+	Cannot set the speed limit: {error}	Không thể đặt giới hạn tốc độ: {error}
 	Client ID	ID ứng dụng khách
 	Client secret	Mã bí mật ứng dụng khách
+	Download limit	Giới hạn tải xuống
 	DriveCraft keeps the client secret on this computer	DriveCraft giữ mã bí mật ứng dụng khách trên máy tính này
 	DriveCraft keeps the key on this computer	DriveCraft giữ khóa trên máy tính này
 	DriveCraft keeps the keys on this computer	DriveCraft giữ các khóa trên máy tính này
-	DriveCraft keeps the password on this computer	DriveCraft giữ mật khẩu trên máy tính này
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft đăng nhập bằng ứng dụng Google của riêng bạn. Hãy tạo ứng dụng một lần trong Google Cloud theo các bước này. Chỉ bạn dùng ứng dụng, nên Google không xem xét nó.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft chỉ đồng bộ thư mục này. Nếu thư mục chưa tồn tại, DriveCraft sẽ tạo nó. Nhập một thư mục trong thư mục chính của bạn, ví dụ Documents, hoặc một đường dẫn đầy đủ bắt đầu bằng /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft chỉ đồng bộ thư mục chia sẻ này, hoặc một thư mục bên trong nó, ví dụ {example}. Nếu thư mục bên trong chưa có, DriveCraft sẽ tạo nó.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft đồng bộ hệ thống tệp của pixeldrain. Hệ thống này cần gói Prepaid hoặc gói đăng ký Pro. Tạo một khóa API trên trang web của pixeldrain, rồi dán vào đây.
 	Folder on the server	Thư mục trên máy chủ
 	How to make a Google app	Cách tạo ứng dụng Google
 	Make a new project in Google Cloud, for example "DriveCraft".	Tạo một dự án mới trong Google Cloud, ví dụ "DriveCraft".
 	Make an API key	Tạo khóa API
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Tạo một ứng dụng khách OAuth thuộc loại "Ứng dụng dành cho máy tính". Sao chép ID ứng dụng khách và mã bí mật ứng dụng khách.
-	New port (only if the server moved)	Cổng mới (chỉ khi máy chủ đã chuyển)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	không kết nối được với NAS. Hãy kiểm tra địa chỉ và cổng, và SMB đã được bật trong cài đặt của NAS
+	MB/s	MB/s
 	Open the page	Mở trang
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Dán chúng vào bên dưới, rồi nhấp vào Đăng nhập. Google cho thấy họ chưa xác minh ứng dụng: điều này đúng, vì bạn đã tạo ứng dụng. Nhấp vào "Nâng cao", rồi nhấp vào tên ứng dụng của bạn.
-	Port (only if it is not the default)	Cổng (chỉ khi không phải cổng mặc định)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Xuất bản ứng dụng. Nếu bạn không xuất bản, Google sẽ kết thúc phiên đăng nhập sau 7 ngày.
 	Region (only if your provider needs it)	Vùng (chỉ khi nhà cung cấp của bạn yêu cầu)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3 không có phiên đăng nhập, nên rclone cần các khóa cho mỗi lần đồng bộ. Các khóa nằm trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn mới đọc được tệp đó. DriveCraft không có máy chủ, nên không có gì được gửi đến DriveCraft.
 	Secret access key	Khóa truy cập bí mật
 	Select the new project at the top of the page. Then enable the Google Drive API.	Chọn dự án mới ở đầu trang. Sau đó bật Google Drive API.
-	Shared folder	Thư mục chia sẻ
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB không có phiên đăng nhập, nên rclone cần mật khẩu cho mỗi lần đồng bộ. Mật khẩu nằm trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn đọc được tệp này. DriveCraft không có máy chủ, nên không có gì được gửi đến DriveCraft.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Bắt đầu Google Auth Platform. Nhập tên ứng dụng và email của bạn, rồi chọn "Bên ngoài" làm đối tượng.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	Địa chỉ máy chủ SFTP của bạn, ví dụ sftp.example.com hoặc 192.168.1.20.
+	Sync only this account now	Chỉ đồng bộ tài khoản này ngay
+	Syncs only this account. The other accounts sync at the interval in Settings.	Chỉ đồng bộ tài khoản này. Các tài khoản khác đồng bộ theo khoảng thời gian trong Cài đặt.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	Khóa API không hoạt động. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại bằng một khóa mới.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Khóa API của "{name}" không hoạt động. Đăng nhập lại bằng một khóa mới để tiếp tục đồng bộ.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Khóa truy cập không hoạt động. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại bằng một khóa mới.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Khóa truy cập của "{name}" không hoạt động. Đăng nhập lại bằng một khóa mới để tiếp tục đồng bộ.
 	The client ID or the client secret is not valid.	ID ứng dụng khách hoặc mã bí mật ứng dụng khách không hợp lệ.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	Tên hoặc địa chỉ IP của NAS, ví dụ nas.local hoặc 192.168.1.20.
-	the NAS did not accept the user name or the password	NAS không chấp nhận tên người dùng hoặc mật khẩu
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS không chấp nhận mật khẩu. Việc đồng bộ tài khoản này sẽ chờ đến khi bạn đăng nhập lại.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	NAS của "{name}" không chấp nhận mật khẩu. Đăng nhập lại để tiếp tục đồng bộ.
-	the NAS was not found. Check the server address	không tìm thấy NAS. Hãy kiểm tra địa chỉ máy chủ
-	The port is not valid.	Cổng không hợp lệ.
+	The highest download speed in MB/s, for all accounts together.	Tốc độ tải xuống cao nhất (MB/s) cho tất cả tài khoản cộng lại.
+	The highest upload speed in MB/s, for all accounts together.	Tốc độ tải lên cao nhất (MB/s) cho tất cả tài khoản cộng lại.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Máy chủ không chấp nhận khóa của máy tính này. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Máy chủ của "{name}" không chấp nhận khóa của máy tính này. Đăng nhập lại để tiếp tục đồng bộ.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	thư mục chia sẻ không có trên NAS. Hãy nhập tên một thư mục chia sẻ, ví dụ home hoặc photo
+	The sync starts after the sync that runs now.	Lần đồng bộ bắt đầu sau lần đồng bộ đang chạy.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Khóa API này thuộc người dùng pixeldrain "{user}", không phải "{old}". Đăng nhập lại bằng một khóa của "{old}". Để đồng bộ các tệp của "{user}", hãy thêm một tài khoản mới.
-	this user has no permission to read the shared folder	người dùng này không có quyền đọc thư mục chia sẻ
 	This value is not valid.	Giá trị này không hợp lệ.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Để dùng một ứng dụng Google khác, hãy nhập ID ứng dụng khách và mã bí mật ứng dụng khách của ứng dụng đó. Để giữ ứng dụng Google của bạn, hãy để trống cả hai trường.
 	Type a new API key.	Nhập một khóa API mới.
 	Type a new access key. The server and the bucket stay the same.	Nhập một khóa truy cập mới. Máy chủ và bucket giữ nguyên.
-	Type a port from 1 to 65535.	Nhập một cổng từ 1 đến 65535.
 	Type the API key.	Nhập khóa API.
 	Type the access key ID and the secret access key.	Nhập ID khóa truy cập và khóa truy cập bí mật.
-	Type the user name and the password.	Nhập tên người dùng và mật khẩu.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Dùng một người dùng của NAS có quyền truy cập thư mục chia sẻ. SMB phải được bật: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Dùng một người dùng của NAS có quyền truy cập thư mục chia sẻ. SMB phải được bật: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Giới hạn tải lên
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Dùng bộ nhớ hoạt động với giao thức S3, ví dụ Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner hoặc MinIO. Bucket phải tồn tại: DriveCraft không tạo bucket.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	một chương trình khác đang thay đổi .ssh/authorized_keys trên máy chủ. Hãy thử lại sau.
 	bucket/folder	bucket/thư mục
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Nếu bạn thay đổi, lần đồng bộ tiếp theo sẽ lấp đầy thư mục mới. Thư mục cũ vẫn giữ nguyên.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Nếu iPhone của bạn hỏi quyền truy cập dữ liệu iCloud của bạn trên web, hãy chọn "Cho phép" một lần. Sau đó chờ: Apple có thể mất một phút.
 	In its settings, sign out, or unlink this computer.	Trong phần cài đặt của ứng dụng đó, hãy đăng xuất, hoặc hủy liên kết máy tính này.
-	Included	Đã bao gồm
 	Its first sync starts after you choose the folders for this computer.	Lần đồng bộ đầu tiên của tài khoản này bắt đầu sau khi bạn chọn thư mục cho máy tính này.
 	kDrive did not give the list of your drives: {error}	kDrive không cung cấp danh sách ổ đĩa của bạn: {error}
 	Keep the folder on this computer	Giữ thư mục trên máy tính này
@@ -235,7 +257,6 @@
 	Nothing yet.	Chưa có gì.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Mỗi ngày một lần, DriveCraft hỏi GitHub về phiên bản mới. DriveCraft không gửi dữ liệu nào về bạn. Homebrew, Scoop, Flatpak và AUR tự cập nhật DriveCraft.
 	Only on this computer. This folder does not sync.	Chỉ trên máy tính này. Thư mục này không đồng bộ.
-	Only online	Chỉ trực tuyến
 	Open	Mở
 	Open DriveCraft	Mở DriveCraft
 	Open DriveCraft folder	Mở thư mục DriveCraft
@@ -287,10 +308,7 @@
 	Sync now	Đồng bộ ngay
 	Sync problem	Sự cố đồng bộ
 	Sync problem in {name}	Sự cố đồng bộ trong {name}
-	Sync to this computer	Đồng bộ về máy tính này
-	Sync {name} to this computer	Đồng bộ {name} về máy tính này
 	Sync, appearance, and language, for all accounts.	Đồng bộ, giao diện và ngôn ngữ, cho mọi tài khoản.
-	Synced	Đã đồng bộ
 	Syncing {name}	Đang đồng bộ {name}
 	Syncing {name} now	Đang đồng bộ {name} ngay bây giờ
 	Syncing · {status}	Đang đồng bộ · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	tệp nhị phân DriveCraft không có thư mục
 	The folder of this account is now {folder}.	Thư mục của tài khoản này giờ là {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	Thư mục {folder} bị thiếu. Nếu bạn đã di chuyển hoặc đổi tên thư mục, hãy chọn lại thư mục trong cài đặt của tài khoản này. DriveCraft không đồng bộ thư mục cho đến lúc đó.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} là một liên kết. DriveCraft không đồng bộ tài khoản này cho đến khi có lại một thư mục thật ở đó.
 	The installation is not complete. Install DriveCraft again.	Quá trình cài đặt chưa hoàn tất. Cài đặt lại DriveCraft.
 	the kDrive token is not valid	mã thông báo kDrive không hợp lệ
 	The name in DriveCraft. It does not change the folder.	Tên trong DriveCraft. Tên này không thay đổi thư mục.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	việc đăng nhập mất quá lâu. Thử lại.
 	The sync failed: {error}	Đồng bộ không thành công: {error}
 	The sync is complete. Nothing changed.	Đồng bộ đã hoàn tất. Không có gì thay đổi.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Quy tắc đồng bộ đã thay đổi, nên lần đồng bộ này so sánh lại mọi tệp. Lần đồng bộ này không xóa gì.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	Quá trình đồng bộ dừng ở các tệp mà DriveCraft không thể đồng bộ. DriveCraft khởi động lại quá trình và bỏ qua các tệp này.
 	The sync stopped: {reason}	Quá trình đồng bộ đã dừng: {reason}
 	Theme	Chủ đề
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Dùng rclone {version}
 	View all	Xem tất cả
 	Wait until the app shows that your files are up to date.	Đợi đến khi ứng dụng cho thấy các tệp của bạn đã được đồng bộ đầy đủ.
+	Answer the question about the changed files in Overview, then change the folder.	Trước tiên, hãy trả lời câu hỏi về các tệp đã thay đổi trong Tổng quan, rồi đổi thư mục.
 	Wait until the sync is complete, then change the folder.	Đợi đến khi đồng bộ xong, rồi đổi thư mục.
 	Wait until the sync is complete, then sign in again.	Đợi đến khi đồng bộ xong, rồi đăng nhập lại.
 	Wait until the sync of this account is complete, then sign out.	Đợi đến khi đồng bộ của tài khoản này xong, rồi đăng xuất.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} không cho phép DriveCraft đọc "{folder}", nên quá trình đồng bộ dừng lại. Thư mục trên máy tính này có tệp. Để dừng đồng bộ thư mục này, hãy chuyển các tệp sang một thư mục khác.
 	{provider} does not report the storage use.	{provider} không báo cáo mức dùng dung lượng lưu trữ.
 	{provider} does not use a password.	{provider} không dùng mật khẩu.
-	{provider} does not use a shared folder.	{provider} không dùng thư mục chia sẻ.
 	{provider} does not use an API key.	{provider} không dùng khóa API.
 	{provider} does not use an access key.	{provider} không dùng khóa truy cập.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} đã kết thúc phiên đăng nhập của "{name}". Đăng nhập lại để tiếp tục đồng bộ.
@@ -404,18 +422,117 @@ unit	{n} GB	{n} GB
 unit	{n} KB	{n} KB
 unit	{n} MB	{n} MB
 unit	{n} TB	{n} TB
-	App password	Mật khẩu ứng dụng
-	Cannot connect the account. Check the server address.	Không thể kết nối tài khoản. Hãy kiểm tra địa chỉ máy chủ.
+	"{file}" is now on this computer.	"{file}" giờ đã có trên máy tính này.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	"{file}" chỉ có trực tuyến, nhưng trên máy tính này có một tệp cùng tên. DriveCraft đặt cho tệp cục bộ một tên xung đột và đồng bộ tệp đó.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" chỉ được giữ trực tuyến. Máy tính này đã có "{other}", và hai tên chỉ khác nhau ở chữ hoa và chữ thường. Để đồng bộ cả hai, hãy đổi tên một mục trên mạng.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Không thể liệt kê "{folder}" trực tuyến, nên các tệp giữ chỗ của thư mục vẫn giữ nguyên: {error}
+	Cannot open {file}: {error}	Không thể mở {file}: {error}
+	Cannot remove the placeholders of {folder}: {error}	Không thể xóa các tệp giữ chỗ của {folder}: {error}
+	Cannot update the placeholder of {path}: {error}	Không thể cập nhật tệp giữ chỗ của {path}: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft không biết tệp giữ chỗ này. Lần đồng bộ tiếp theo sẽ cập nhật các tệp giữ chỗ.
+	cannot read the list of the files that are only online	không thể đọc danh sách các tệp chỉ có trực tuyến
+	this file is not in the folder of an account	tệp này không nằm trong thư mục của tài khoản nào
+	this is not a placeholder of DriveCraft	đây không phải là tệp giữ chỗ của DriveCraft
+	On demand	Theo yêu cầu
+	A parent folder has files on demand, so this folder has them too	Thư mục cha có tệp theo yêu cầu, nên thư mục này cũng vậy
+	The files show as placeholders. A file downloads when you open its placeholder.	Các tệp hiển thị dưới dạng tệp giữ chỗ. Một tệp được tải xuống khi bạn mở tệp giữ chỗ của nó.
+	"{file}" is deleted online too.	"{file}" cũng đã bị xóa trực tuyến.
+	"{file}" is now "{target}" online too.	"{file}" giờ cũng là "{target}" trực tuyến.
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	"{file}" vẫn ở trên máy tính này, vì DriveCraft không thể so sánh nó với tệp trực tuyến: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Sau lần đồng bộ tiếp theo, các tệp giống với bản trực tuyến sẽ lại thành tệp giữ chỗ.
+	All files of the folder are on this computer.	Tất cả tệp của thư mục đều có trên máy tính này.
+	Cannot delete the files online: {error}	Không thể xóa các tệp trực tuyến: {error}
+	Cannot delete {file} online: {error}	Không thể xóa {file} trực tuyến: {error}
+	Cannot download {file}: {error}	Không thể tải xuống {file}: {error}
+	Cannot free the space of {file}: {error}	Không thể giải phóng dung lượng của {file}: {error}
+	Cannot free up space: {error}	Không thể giải phóng dung lượng: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Không thể di chuyển {file} đến {target} trực tuyến, vì {target} đã có trực tuyến.
+	Cannot move {file} to {target} online: {error}	Không thể di chuyển {file} đến {target} trực tuyến: {error}
+	Delete online	Xóa trực tuyến
+	Downloading "{file}"…	Đang tải xuống "{file}"…
+	Keep online	Giữ trực tuyến
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	Các tệp vẫn còn trực tuyến. Bạn có muốn xóa chúng trực tuyến không? {provider} không có thùng rác: bạn không thể lấy lại các tệp.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	Các tệp vẫn còn trực tuyến. Bạn có muốn xóa chúng trực tuyến không? {provider} giữ các tệp đã xóa trong thùng rác vài ngày.
+	The files stay online. Their placeholders come back at the next sync.	Các tệp vẫn ở trực tuyến. Các tệp giữ chỗ của chúng sẽ trở lại ở lần đồng bộ tiếp theo.
+	The folder is not on this computer.	Thư mục không có trên máy tính này.
+	The placeholders come back at the next sync.	Các tệp giữ chỗ sẽ trở lại ở lần đồng bộ tiếp theo.
+	the provider gave no modification time	nhà cung cấp không đưa ra thời gian sửa đổi
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	nhà cung cấp không có hàm băm và thời gian sửa đổi cho tệp này, nên DriveCraft không thể so sánh nó
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	Dung lượng của {n} tệp đã được giải phóng. Các tệp giờ chỉ có trực tuyến.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Bạn đã xóa {n} mục. DriveCraft sẽ hỏi trước khi xóa các mục này trực tuyến.
+@plural	and {n} more|and {n} more	và {n} mục khác
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} tệp vẫn ở trên máy tính này, vì chúng không giống với tệp trực tuyến.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	Đã xóa {n} mục trong {name}
+	A folder in this folder syncs. Set that folder to Off first.	Một thư mục trong thư mục này đang được đồng bộ. Hãy đặt thư mục đó thành Tắt trước.
+	Frees space at next sync	Sẽ giải phóng ở lần đồng bộ sau
+	Off	Tắt
+	On	Bật
+	You can select this after the next sync.	Bạn có thể chọn mục này sau lần đồng bộ tiếp theo.
+	{name}: {state}	{name}: {state}
+	Files in the root	Tệp ở thư mục gốc
+	The files in the root of the account sync to this computer.	Các tệp ở thư mục gốc của tài khoản được đồng bộ với máy tính này.
+	The file opens when the download is complete.	Tệp sẽ mở khi tải xuống xong.
+	{done} of {total}	{done} / {total}
+@plural	Downloading {n} file|Downloading {n} files	Đang tải xuống {n} tệp
+	Freeing up space…	Đang giải phóng dung lượng…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Đang giải phóng dung lượng: {done}/{n} tệp
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	"{file}" vẫn ở trên máy tính này, vì thư mục của nó không có tệp theo yêu cầu. Hãy đặt thư mục thành Theo yêu cầu trước.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	"{folder}" là một thư mục. Để tải xuống tất cả tệp của nó, hãy đặt nó thành Bật trong DriveCraft.
+	Keep only online	Chỉ giữ trực tuyến
+	Keep the files of {name} only online	Chỉ giữ trực tuyến các tệp của {name}
+	A file with the original name is on this computer. Move it, then try again.	Có một tệp mang tên gốc trên máy tính này. Hãy di chuyển tệp đó, rồi thử lại.
+	Cannot keep the version of "{file}": {error}	Không thể giữ phiên bản của "{file}": {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft giữ tất cả các phiên bản của "{file}".
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft giữ một phiên bản của "{file}". Các phiên bản khác nằm trong Thùng rác. Lần đồng bộ tiếp theo gửi thay đổi lên trực tuyến.
+	This version is not on this computer any more.	Phiên bản này không còn trên máy tính này.
+	Choose the version to keep	Chọn phiên bản để giữ
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Các tệp này đã thay đổi trên máy tính này và trong {provider} giữa hai lần đồng bộ. DriveCraft chuyển các phiên bản khác vào Thùng rác, và lần đồng bộ tiếp theo xóa chúng trực tuyến.
+	Close	Đóng
+	Keep all	Giữ tất cả
+	All versions stay, each with its own name.	Tất cả các phiên bản được giữ lại, mỗi bản có tên riêng.
+	From this computer	Từ máy tính này
+	From {provider}	Từ {provider}
+	Version	Phiên bản
+	Changed {time}	Đã thay đổi {time}
+	Keep this version	Giữ phiên bản này
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} xung đột trong {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Các tệp này đã thay đổi trên máy tính này và trực tuyến. DriveCraft giữ tất cả các phiên bản cho đến khi bạn chọn một bản.
+	Resolve conflicts	Giải quyết xung đột
+	Folder for new accounts	Thư mục cho tài khoản mới
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Mỗi tài khoản mới nhận một thư mục bên trong nó. Thư mục của các tài khoản hiện có vẫn ở nguyên chỗ.
+	Use default	Dùng mặc định
+	New accounts get a folder in {folder}.	Tài khoản mới nhận một thư mục trong {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	Một tài khoản đang đồng bộ {folder}. Chọn một thư mục không nằm trong thư mục của tài khoản.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	{folder} không tồn tại. Hãy kết nối ổ đĩa của nó, hoặc chọn thư mục khác cho tài khoản mới trong Cài đặt.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft cần một mật khẩu riêng, không phải mật khẩu tài khoản Koofr của bạn. Tạo mật khẩu đó trên trang web của Koofr, rồi dán vào đây.
+	Make an app password	Tạo mật khẩu ứng dụng
+	App password (not your account password)	Mật khẩu ứng dụng (không phải mật khẩu tài khoản)
+	Type a new app password for {user}.	Nhập một mật khẩu ứng dụng mới cho {user}.
 	DriveCraft keeps the app password on this computer	DriveCraft giữ mật khẩu ứng dụng trên máy tính này
-	Email address	Địa chỉ email
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Máy chủ Deskwork không chấp nhận mật khẩu ứng dụng. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Máy chủ Deskwork của "{name}" không chấp nhận mật khẩu ứng dụng. Đăng nhập lại để tiếp tục đồng bộ.
-	The address of the Deskwork mail server, for example mail.firm.example.	Địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example.
-	Type your email address and the app password.	Nhập địa chỉ email của bạn và mật khẩu ứng dụng.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Dùng địa chỉ email công việc của bạn và một mật khẩu ứng dụng của máy chủ Deskwork. Máy tính này phải kết nối được tới máy chủ, ví dụ qua VPN của văn phòng.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV không có phiên đăng nhập, vì vậy rclone cần mật khẩu ứng dụng cho mỗi lần đồng bộ. Mật khẩu ở trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn đọc được. Để dừng quyền truy cập của máy tính này, hãy xóa mật khẩu ứng dụng trên máy chủ Deskwork.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	không có kết nối tới máy chủ. Hãy kiểm tra địa chỉ máy chủ và máy tính này có kết nối được tới máy chủ không (ví dụ qua VPN của văn phòng)
-	the server did not accept the email address or the app password	máy chủ không chấp nhận địa chỉ email hoặc mật khẩu ứng dụng
-	the server was not found. Check the server address	không tìm thấy máy chủ. Hãy kiểm tra địa chỉ máy chủ
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	địa chỉ này không có tệp Deskwork. Hãy nhập địa chỉ của máy chủ thư Deskwork, ví dụ mail.firm.example
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	{provider} không có phiên đăng nhập, nên rclone cần mật khẩu ứng dụng cho mỗi lần đồng bộ. Mật khẩu nằm trong tệp rclone của DriveCraft, và chỉ tài khoản người dùng của bạn mới đọc được tệp đó. Bạn có thể thu hồi mật khẩu này trên trang web của {provider} bất cứ lúc nào.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	Mật khẩu ứng dụng không hoạt động. Việc đồng bộ tài khoản này sẽ chờ cho đến khi bạn đăng nhập lại bằng một mật khẩu ứng dụng mới.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	Mật khẩu ứng dụng của "{name}" không hoạt động. Đăng nhập lại bằng một mật khẩu ứng dụng mới để tiếp tục đồng bộ.
 	{provider} does not use an app password.	{provider} không dùng mật khẩu ứng dụng.
+	Type the email and the app password.	Nhập email và mật khẩu ứng dụng.
+	Koofr does not accept this email or app password	Koofr không chấp nhận email hoặc mật khẩu ứng dụng này
+	no connection to Koofr	không có kết nối tới Koofr
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr không cho phép ứng dụng tải xuống "{file}", vì loại tệp này có thể nguy hiểm. DriveCraft bỏ qua tệp này. Tệp vẫn ở trong Koofr.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	"{file}" trên máy tính này và trong Koofr không giống nhau, và Koofr không cho phép ứng dụng tải xuống tệp này. DriveCraft không đồng bộ tệp này. Để đồng bộ, hãy đổi tên tệp trên máy tính này hoặc xóa tệp trong Koofr.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	"{folder}" vẫn ở trên máy tính này, vì "{file}" không được đồng bộ và không giống với tệp trực tuyến. Hãy chuyển tệp này sang một thư mục khác, rồi tắt lại thư mục.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft chưa đăng xuất khỏi "{name}", vì "{file}" không được đồng bộ và không giống với tệp trực tuyến. Hãy chuyển tệp này sang một thư mục khác, rồi đăng xuất lại.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} tệp vẫn ở trên máy tính này, vì Koofr không cho phép ứng dụng tải xuống loại tệp này.
+	Cannot move "{file}" to the Trash: {error}	Không thể chuyển "{file}" vào Thùng rác: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} tệp đã thay đổi cùng lúc. DriveCraft hỏi trước khi đồng bộ.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} tệp của bạn đã bị thay đổi hoặc xóa cùng lúc trong {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Nếu bạn đã thực hiện các thay đổi này, hãy đồng bộ chúng. Nếu không, có thể một chương trình đã làm hỏng tệp của bạn: hãy xem chúng trước. Các tệp mới và mọi tệp khác vẫn đồng bộ như bình thường.
+	I made these changes: sync them	Tôi đã thực hiện các thay đổi này: đồng bộ chúng
+	About DriveCraft	Giới thiệu về DriveCraft
+	About	Giới thiệu
+	Contributors	Người đóng góp
+	Licenses	Giấy phép
+	An open source client for your cloud storage, written in Rust.	Ứng dụng khách mã nguồn mở cho bộ nhớ đám mây của bạn, viết bằng Rust.
+	Website	Trang web
+	Report a problem	Báo cáo sự cố
+	Sponsor	Tài trợ
+	All contributors on GitHub	Tất cả người đóng góp trên GitHub
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	Với {provider}, số kiểm tra an toàn hoạt động được ít hơn so với các đám mây khác. Hãy giữ một bản sao lưu các tệp của bạn.

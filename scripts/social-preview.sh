@@ -6,7 +6,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-cargo test -p drivecraft screenshots -- --ignored
+cargo test -p drivecraft preview::screenshots -- --ignored --exact
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 fonts=crates/app/assets/fonts
