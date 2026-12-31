@@ -88,6 +88,13 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.36.1" date="2026-12-31">
+      <description>
+        <ul>
+          <li>A slow start of rclone does not stop DriveCraft any more. On a busy computer, for example after an update or a sign-in, DriveCraft waits up to 60 seconds. Before, it showed "DriveCraft cannot start" after 15 seconds, and no file synced.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.36.0" date="2026-12-31">
       <description>
         <ul>

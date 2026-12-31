@@ -246,6 +246,11 @@ pub struct Rclone {
     stopped: bool,
 }
 
+/// The time that rclone has to answer after its start. It answers in less
+/// than a second, but a busy computer (a sign-in, or an update of more apps)
+/// needed 22 seconds. An rclone that stops is found at once.
+const START_LIMIT: Duration = Duration::from_secs(60);
+
 impl Rclone {
     /// Starts rclone with its own configuration file `config` and its own
     /// cache folder `cache_dir`, so that DriveCraft does not share accounts
@@ -315,7 +320,7 @@ impl Rclone {
             stopped: false,
         };
 
-        let deadline = Instant::now() + Duration::from_secs(15);
+        let deadline = Instant::now() + START_LIMIT;
         loop {
             if let Some(status) = rc.child.try_wait()? {
                 return Ok(Err(tf(
@@ -331,7 +336,7 @@ impl Rclone {
             }
             if Instant::now() > deadline {
                 bail!(tf(
-                    "rclone did not answer in 15 seconds. See {file}",
+                    "rclone did not answer in 60 seconds. See {file}",
                     &[("file", &log_file.display().to_string())]
                 ));
             }
@@ -509,6 +514,40 @@ mod tests {
         assert_eq!(mode, 0o600);
         fs::remove_file(&file).unwrap();
         make_private(&file).unwrap();
+    }
+
+    /// A busy computer starts rclone slowly: 22 seconds on a Windows PC, just
+    /// after an update of DriveCraft and other apps. DriveCraft gave up after
+    /// 15 seconds, and no file synced until the user opened it again.
+    #[cfg(unix)]
+    #[test]
+    fn a_slow_start_of_rclone_is_no_failure() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("drivecraft-slow-{}", random_token()));
+        fs::create_dir_all(&dir).unwrap();
+        let slow = dir.join("rclone");
+        let real = drivecraft_rclone_bundle::path();
+        fs::write(
+            &slow,
+            format!("#!/bin/sh\nsleep 20\nexec \"{}\" \"$@\"\n", real.display()),
+        )
+        .unwrap();
+        fs::set_permissions(&slow, fs::Permissions::from_mode(0o755)).unwrap();
+        let started = Rclone::start(
+            &slow,
+            &dir.join("rclone.conf"),
+            &dir.join("cache"),
+            &dir.join("rclone.log"),
+            &dir.join("session.json"),
+            &[],
+        );
+        let version = started.map(|mut rc| {
+            let version = rc.version();
+            rc.stop();
+            version
+        });
+        fs::remove_dir_all(&dir).unwrap();
+        assert!(version.unwrap().unwrap().starts_with('v'));
     }
 
     #[test]

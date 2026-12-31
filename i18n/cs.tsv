@@ -270,7 +270,7 @@
 	rclone could not finish the sign-in. The details are in {file}.	rclone nemohl dokončit přihlášení. Podrobnosti jsou v souboru {file}.
 	rclone did not return a job id	rclone nevrátil ID úlohy
 	rclone stopped at this error: "{error}". The details are in {file}.	rclone se zastavil na této chybě: „{error}“. Podrobnosti jsou v {file}.
-	rclone did not answer in 15 seconds. See {file}	rclone neodpověděl do 15 sekund. Viz {file}
+	rclone did not answer in 60 seconds. See {file}	rclone neodpověděl do 60 sekund. Viz {file}
 	rclone did not finish the sign-in.	rclone nedokončil přihlášení.
 	rclone stopped ({status}). DriveCraft starts it again. The details are in {file}.	rclone se zastavil ({status}). DriveCraft ho znovu spustí. Podrobnosti jsou v souboru {file}.
 	rclone stopped at start ({status}). See {file}	rclone se zastavil při spuštění ({status}). Viz {file}

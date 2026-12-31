@@ -270,7 +270,7 @@
 	rclone could not finish the sign-in. The details are in {file}.	rclone konnte die Anmeldung nicht abschließen. Die Details stehen in {file}.
 	rclone did not return a job id	rclone hat keine Auftrags-ID zurückgegeben
 	rclone stopped at this error: "{error}". The details are in {file}.	rclone hat bei diesem Fehler angehalten: „{error}“. Die Details stehen in {file}.
-	rclone did not answer in 15 seconds. See {file}	rclone hat in 15 Sekunden nicht geantwortet. Siehe {file}
+	rclone did not answer in 60 seconds. See {file}	rclone hat in 60 Sekunden nicht geantwortet. Siehe {file}
 	rclone did not finish the sign-in.	rclone hat die Anmeldung nicht abgeschlossen.
 	rclone stopped ({status}). DriveCraft starts it again. The details are in {file}.	rclone wurde beendet ({status}). DriveCraft startet es neu. Die Details stehen in {file}.
 	rclone stopped at start ({status}). See {file}	rclone wurde beim Start beendet ({status}). Siehe {file}

@@ -270,7 +270,7 @@
 	rclone could not finish the sign-in. The details are in {file}.	rclone kunne ikke fullføre påloggingen. Detaljene står i {file}.
 	rclone did not return a job id	rclone returnerte ikke en jobb-ID
 	rclone stopped at this error: "{error}". The details are in {file}.	rclone stoppet ved denne feilen: "{error}". Detaljene står i {file}.
-	rclone did not answer in 15 seconds. See {file}	rclone svarte ikke innen 15 sekunder. Se {file}
+	rclone did not answer in 60 seconds. See {file}	rclone svarte ikke innen 60 sekunder. Se {file}
 	rclone did not finish the sign-in.	rclone fullførte ikke påloggingen.
 	rclone stopped ({status}). DriveCraft starts it again. The details are in {file}.	rclone stoppet ({status}). DriveCraft starter den på nytt. Detaljene står i {file}.
 	rclone stopped at start ({status}). See {file}	rclone stoppet ved oppstart ({status}). Se {file}
