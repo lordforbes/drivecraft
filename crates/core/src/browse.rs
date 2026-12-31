@@ -516,6 +516,56 @@ pub fn new_document(a: &Account, folder: &str, name: &str, kind: NewKind) -> Res
     Ok(path)
 }
 
+/// The folder of the copies that people only read, outside the synced
+/// folders.
+fn copies() -> PathBuf {
+    crate::Settings::data_dir().join("copies to read")
+}
+
+/// Makes a copy of a file that a person can only read, because a colleague has
+/// the file open. `name` is the name of the copy. The next start of DriveCraft
+/// deletes it (`remove_copies`).
+pub fn copy_to_read(file: &Path, name: &str) -> Result<PathBuf> {
+    copy_to_read_in(&copies(), file, name)
+}
+
+fn copy_to_read_in(copies: &Path, file: &Path, name: &str) -> Result<PathBuf> {
+    // The last version, also when an old copy is still open.
+    let now = std::time::UNIX_EPOCH.elapsed().unwrap_or_default();
+    let folder = copies.join(now.as_nanos().to_string());
+    std::fs::create_dir_all(&folder)?;
+    let copy = folder.join(name);
+    std::fs::copy(file, &copy)?;
+    let mut rights = std::fs::metadata(&copy)?.permissions();
+    rights.set_readonly(true);
+    std::fs::set_permissions(&copy, rights)?;
+    Ok(copy)
+}
+
+/// Deletes the copies of `copy_to_read`. A copy that is open stays.
+pub fn remove_copies() {
+    remove_copies_in(&copies());
+}
+
+fn remove_copies_in(copies: &Path) {
+    let folders = std::fs::read_dir(copies).into_iter().flatten().flatten();
+    for folder in folders {
+        let files = std::fs::read_dir(folder.path()).into_iter().flatten();
+        for file in files.flatten() {
+            // Windows deletes no file that is read-only.
+            #[cfg(windows)]
+            if let Ok(meta) = file.metadata() {
+                let mut rights = meta.permissions();
+                #[allow(clippy::permissions_set_readonly_false)]
+                rights.set_readonly(false);
+                let _ = std::fs::set_permissions(file.path(), rights);
+            }
+            let _ = std::fs::remove_file(file.path());
+        }
+        let _ = std::fs::remove_dir(folder.path());
+    }
+}
+
 /// The files that the user opened from the view. A saved change syncs soon,
 /// not at the next interval.
 #[derive(Default)]
@@ -578,6 +628,22 @@ mod tests {
     use std::fs;
 
     const FIRM: &str = "documents@x.test";
+
+    #[test]
+    fn a_copy_to_read_is_no_file_to_edit() {
+        let dir = std::env::temp_dir().join(format!("copies-{}", std::process::id()));
+        let file = dir.join("Lease.docx");
+        fs::create_dir_all(&dir).unwrap();
+        fs::write(&file, "text").unwrap();
+        let copies = dir.join("copies");
+        let copy = copy_to_read_in(&copies, &file, "Lease (copy).docx").unwrap();
+        assert_eq!(fs::read_to_string(&copy).unwrap(), "text");
+        assert!(fs::metadata(&copy).unwrap().permissions().readonly());
+        assert!(!fs::metadata(&file).unwrap().permissions().readonly());
+        remove_copies_in(&copies);
+        assert!(!copy.exists() && file.exists());
+        fs::remove_dir_all(dir).unwrap();
+    }
 
     /// A Deskwork account in an empty folder, with these files on the disk.
     fn account(test: &str, files: &[&str]) -> Account {

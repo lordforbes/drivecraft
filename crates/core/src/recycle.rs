@@ -58,8 +58,9 @@ pub fn filter_rules(provider: &str) -> &'static [&'static str] {
     }
 }
 
-/// The name of the folder for the files that `user` deletes now.
-pub fn stamp(now: Timestamp, user: &str) -> String {
+/// The name of a person in a file name: the part of the address before the
+/// "@".
+pub fn who(user: &str) -> String {
     let who: String = user
         .split('@')
         .next()
@@ -67,8 +68,12 @@ pub fn stamp(now: Timestamp, user: &str) -> String {
         .chars()
         .filter(|c| c.is_alphanumeric() || matches!(c, '.' | '-' | '_'))
         .collect();
-    let who = if who.is_empty() { "user" } else { &who };
-    format!("{} {who}", now.strftime("%Y-%m-%d %H%M%S"))
+    if who.is_empty() { "user".into() } else { who }
+}
+
+/// The name of the folder for the files that `user` deletes now.
+pub fn stamp(now: Timestamp, user: &str) -> String {
+    format!("{} {}", now.strftime("%Y-%m-%d %H%M%S"), who(user))
 }
 
 /// The path in the bin for a file or folder that is deleted. None for a path

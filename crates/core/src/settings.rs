@@ -1212,6 +1212,7 @@ impl Account {
             || crate::snapshot::is_refused(&self.provider, rel)
             || crate::nas::in_system_folder(&self.provider, rel)
             || crate::recycle::in_bin(&self.provider, rel)
+            || crate::open_files::is_marker(&self.provider, rel)
         {
             return false;
         }
@@ -1248,7 +1249,11 @@ impl Account {
         for folder in crate::nas::system_folders(&self.provider) {
             out.push_str(&format!("- {}/**\n", escape_glob(folder)));
         }
-        for rule in crate::recycle::filter_rules(&self.provider) {
+        let markers = crate::open_files::filter_rules(&self.provider);
+        for rule in crate::recycle::filter_rules(&self.provider)
+            .iter()
+            .chain(markers)
+        {
             out.push_str(&format!("{rule}\n"));
         }
         let blocked = self

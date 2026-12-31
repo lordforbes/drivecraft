@@ -52,6 +52,8 @@ pub enum Cmd {
     SetFolder(String, PathBuf),
     SignInAgain(String),
     ListDeleted(String),
+    Hold(String, String),
+    Release(String, String),
     Restore(String, Vec<String>),
     Delete(String, Vec<String>),
     CancelSignIn,
@@ -66,6 +68,8 @@ impl From<Cmd> for Command {
             Cmd::Sync(id) => Command::SyncAccount(id),
             Cmd::SignInAgain(id) => Command::SignInAgain(id),
             Cmd::ListDeleted(id) => Command::ListDeleted(id),
+            Cmd::Hold(account, path) => Command::HoldFile { account, path },
+            Cmd::Release(account, path) => Command::ReleaseFile { account, path },
             Cmd::Delete(account, files) => Command::DeleteFiles { account, files },
             Cmd::Restore(account, files) => Command::RestoreDeleted { account, files },
             Cmd::CancelSignIn => Command::CancelSignIn,
@@ -133,6 +137,10 @@ pub enum Ev {
     Changed(Vec<(String, String)>),
     /// The files in the recycle bins: the path in the bin, and the first path.
     Deleted(Vec<(String, String)>),
+    /// The path that the test holds, and the files that others have open: the
+    /// key and the person.
+    /// At the end: the file of `Cmd::Hold` has another version online.
+    Open(Option<String>, Vec<(String, String)>, bool),
     /// The number of accounts after a change of the settings.
     Accounts(usize),
 }
@@ -152,6 +160,15 @@ fn event(ev: Event) -> Option<Ev> {
                 .map(|c| (format!("{:?}", c.kind), c.path))
                 .collect(),
         ),
+        Event::OpenFiles {
+            held,
+            open,
+            other_online,
+            ..
+        } => {
+            let open = open.into_iter().map(|o| (o.key, o.by)).collect();
+            Ev::Open(held, open, other_online)
+        }
         Event::DeletedFiles { result, .. } => Ev::Deleted(
             result
                 .unwrap()

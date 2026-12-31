@@ -2,7 +2,7 @@
 //! be another one, because the Craft installers do not change it.
 
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Child, Command};
 
 /// The Craft app that edits this kind of file.
 pub fn editor(name: &str) -> Option<&'static str> {
@@ -54,29 +54,35 @@ fn places(app: &str) -> Vec<PathBuf> {
         .collect()
 }
 
-/// Opens a file in its Craft app, or without it in the default program.
-pub fn open(file: &Path) {
+/// Opens a file in its Craft app, or without it in the default program. Gives
+/// the program to look at: it ends when the user closes the app (`holding`).
+pub fn open(file: &Path) -> Option<Child> {
+    if cfg!(test) {
+        return None; // A test starts no app on the computer.
+    }
     let name = file.file_name().unwrap_or_default().to_string_lossy();
     let started = editor(&name)
         .and_then(installed)
-        .is_some_and(|program| start(&program, file).is_ok());
-    if !started {
+        .and_then(|program| start(&program, file).ok());
+    if started.is_none() {
         crate::open_in_file_manager(file);
     }
+    started
 }
 
-fn start(program: &Path, file: &Path) -> std::io::Result<()> {
+fn start(program: &Path, file: &Path) -> std::io::Result<Child> {
     if cfg!(target_os = "macos") {
-        // `open` uses the app that runs already.
+        // `open` uses the app that runs already, and with `-W` it ends with
+        // the app.
         Command::new("open")
+            .arg("-W")
             .arg("-a")
             .arg(program)
             .arg(file)
-            .spawn()?;
+            .spawn()
     } else {
-        Command::new(program).arg(file).spawn()?;
+        Command::new(program).arg(file).spawn()
     }
-    Ok(())
 }
 
 /// Shows a file in the file manager, selected where the system can do it.

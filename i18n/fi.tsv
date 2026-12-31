@@ -554,6 +554,12 @@ unit	{n} TB	{n} Tt
 	Delete	Poista
 	Delete this file?	Poistetaanko tämä tiedosto?
 	Deleted by {name}	Poistaja: {name}
+	{name} has this open	Avannut: {name}
+	This file is open	Tämä tiedosto on avoinna
+	If two people save a file, DriveCraft keeps both versions as two files.	Jos kaksi henkilöä tallentaa tiedoston, DriveCraft säilyttää molemmat versiot kahtena tiedostona.
+	Edit anyway	Muokkaa silti
+	Open a copy to read	Avaa lukukopio
+	{name} (copy to read)	{name} (lukukopio)
 	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft poistaa tiedoston "{file}" tältä tietokoneelta ja verkosta seuraavassa synkronoinnissa.
 	DriveCraft does not delete this folder.	DriveCraft ei poista tätä kansiota.
 	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft löytää nimiä, ja vain avaamistasi kansioista. Hae kaikkien asiakirjojen sisällöstä Deskworkin haulla.

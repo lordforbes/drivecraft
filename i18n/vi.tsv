@@ -554,6 +554,12 @@ unit	{n} TB	{n} TB
 	Delete	Xóa
 	Delete this file?	Xóa tệp này?
 	Deleted by {name}	Người xóa: {name}
+	{name} has this open	{name} đang mở tệp này
+	This file is open	Tệp này đang mở
+	If two people save a file, DriveCraft keeps both versions as two files.	Nếu hai người lưu một tệp, DriveCraft giữ cả hai phiên bản thành hai tệp.
+	Edit anyway	Vẫn chỉnh sửa
+	Open a copy to read	Mở một bản sao để đọc
+	{name} (copy to read)	{name} (bản sao để đọc)
 	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft xóa "{file}" trên máy tính này, và xóa trực tuyến ở lần đồng bộ tiếp theo.
 	DriveCraft does not delete this folder.	DriveCraft không xóa thư mục này.
 	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft chỉ tìm theo tên, và chỉ trong các thư mục bạn đã mở. Để tìm trong nội dung của mọi tài liệu, hãy dùng tìm kiếm trong Deskwork.

@@ -554,6 +554,12 @@ unit	{n} TB	{n} To
 	Delete	Supprimer
 	Delete this file?	Supprimer ce fichier ?
 	Deleted by {name}	Supprimé par {name}
+	{name} has this open	{name} a ouvert ce fichier
+	This file is open	Ce fichier est ouvert
+	If two people save a file, DriveCraft keeps both versions as two files.	Si deux personnes enregistrent un fichier, DriveCraft garde les deux versions dans deux fichiers.
+	Edit anyway	Modifier quand même
+	Open a copy to read	Ouvrir une copie à lire
+	{name} (copy to read)	{name} (copie à lire)
 	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft supprime « {file} » sur cet ordinateur, puis en ligne à la prochaine synchronisation.
 	DriveCraft does not delete this folder.	DriveCraft ne supprime pas ce dossier.
 	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft cherche les noms, et seulement dans les dossiers que vous avez ouverts. Pour chercher dans le contenu de tous les documents, utilisez la recherche de Deskwork.

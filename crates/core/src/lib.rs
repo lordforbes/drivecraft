@@ -19,6 +19,7 @@ pub mod nas;
 pub mod nextcloud;
 pub mod ondemand;
 pub mod onedrive;
+pub mod open_files;
 pub mod other_clients;
 pub mod pixeldrain;
 pub mod providers;

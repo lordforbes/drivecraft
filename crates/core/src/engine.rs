@@ -25,6 +25,7 @@ use crate::nextcloud::Login;
 use crate::ondemand::{
     self, Change, Found, Listed, Local, OnDemand, Placeholder, SideChange, Version,
 };
+use crate::open_files::OpenFile;
 use crate::providers::{Provider, SignIn, provider_label, provider_of_remote};
 use crate::rclone::{
     Rclone, command as rclone_command, config_section, default_config_file, find_binary,
@@ -178,6 +179,24 @@ pub enum Command {
         account: String,
         path: String,
         legwork: bool,
+    },
+    /// The user opens a file to edit it: other people see that until
+    /// `ReleaseFile`. The answer is `Event::OpenFiles`, also without a
+    /// connection.
+    HoldFile {
+        account: String,
+        path: String,
+    },
+    /// The user closed the file.
+    ReleaseFile {
+        account: String,
+        path: String,
+    },
+    /// Asks which files of a drive other people have open. The answer is
+    /// `Event::OpenFiles`. `path` is a path in the drive.
+    LookOpenFiles {
+        account: String,
+        path: String,
     },
     /// Moves files from a bin back to their folders, and syncs. `files` are
     /// paths in a bin (`recycle::Deleted::in_bin`).
@@ -394,6 +413,17 @@ pub enum Event {
     UpdateAvailable(crate::update::Update),
     /// A page to open in the browser (the hub's Share form).
     OpenUrl(String),
+    /// The files that other people have open in a drive
+    /// (`Command::LookOpenFiles`). `held` is the path of
+    /// `Command::HoldFile`.
+    OpenFiles {
+        account: String,
+        held: Option<String>,
+        open: Vec<OpenFile>,
+        /// The version of `held` online is not the version here: a sync comes
+        /// first.
+        other_online: bool,
+    },
     /// The files in the recycle bins of an account, the last deleted first
     /// (`Command::ListDeleted`).
     DeletedFiles {
@@ -447,6 +477,12 @@ impl EngineHandle {
             let _ = t.join();
         }
     }
+}
+
+/// One try only, with short time limits: the engine waits for the answer, and
+/// a marker (`open_files`) is not important enough for a long wait.
+fn marker_limits() -> Value {
+    json!({ "LowLevelRetries": 1, "ConnectTimeout": "3s", "Timeout": "5s" })
 }
 
 /// Starts the engine thread. `notify` is called after each event,
@@ -688,6 +724,11 @@ struct Engine {
     /// The result of the test of each file type (`koofr::refusal`), by the
     /// account and the type (`koofr::type_key`). DriveCraft tests a type once after each start.
     refused_types: HashMap<(String, String), bool>,
+    /// The files that the user has open in a drive of more people: the
+    /// account and the path, and when their marker was written.
+    held: HashMap<(String, String), Instant>,
+    /// The time of the server of an account, and when it was right.
+    server_times: HashMap<String, (Instant, jiff::Timestamp)>,
     /// True when this install checks for updates (`update::wanted`).
     update_wanted: bool,
     last_update_check: Option<Instant>,
@@ -857,6 +898,8 @@ impl Engine {
             signing_in: None,
             rclone_exits: Vec::new(),
             refused_types: HashMap::new(),
+            held: HashMap::new(),
+            server_times: HashMap::new(),
             update_wanted: crate::update::wanted(),
             last_update_check: None,
         })
@@ -904,6 +947,12 @@ impl Engine {
         }
         if let Some(sync) = &self.sync {
             let _ = self.rc.call("job/stop", json!({ "jobid": sync.job }));
+        }
+        for (id, path) in self.held.keys() {
+            // Without a connection, the markers end by themselves.
+            if self.remove_marker(id, path).is_err() {
+                break;
+            }
         }
         // Dropping `self.rc` stops rclone.
     }
@@ -1134,6 +1183,30 @@ impl Engine {
                 self.emit.send(Event::DeletedFiles { account, result });
             }
             Command::DeleteFiles { account, files } => self.delete_files(&account, &files),
+            Command::HoldFile { account, path } => {
+                let open = self.hold_file(&account, &path);
+                let other_online = self.is_other_online(&account, &path);
+                let held = Some(path);
+                self.emit.send(Event::OpenFiles {
+                    account,
+                    held,
+                    open,
+                    other_online,
+                });
+            }
+            Command::ReleaseFile { account, path } => self.release_file(&account, &path),
+            Command::LookOpenFiles { account, path } => {
+                // Without an answer of the server, the last list stays.
+                if let Ok(open) = self.open_files(&account, &path) {
+                    let held = None;
+                    self.emit.send(Event::OpenFiles {
+                        account,
+                        held,
+                        open,
+                        other_online: false,
+                    });
+                }
+            }
             Command::OpenMatter {
                 account,
                 path,
@@ -3799,6 +3872,7 @@ impl Engine {
         self.remove_device_key(&account);
         self.settings.accounts.retain(|a| a.id != id);
         self.runtimes.remove(id);
+        self.held.retain(|(account, _), _| account != id);
         let filters = Settings::filters_file(id);
         let mut md5 = filters.clone().into_os_string();
         md5.push(".md5");
@@ -4322,7 +4396,9 @@ impl Engine {
                     .filter_map(|e| e["Name"].as_str().map(String::from))
                     .filter(|name| !private.contains(&name.as_str()))
                     .filter(|name| {
-                        !crate::recycle::in_bin(&account.provider, &join_path(path, name))
+                        let path = join_path(path, name);
+                        !crate::recycle::in_bin(&account.provider, &path)
+                            && !crate::open_files::is_marker(&account.provider, &path)
                     })
                     .collect()
             })
@@ -4392,7 +4468,9 @@ impl Engine {
                     })
                     .filter(|e: &Listed| !crate::nas::in_system_folder(&a.provider, &e.name))
                     .filter(|e: &Listed| {
-                        !crate::recycle::in_bin(&a.provider, &join_path(folder, &e.name))
+                        let path = join_path(folder, &e.name);
+                        !crate::recycle::in_bin(&a.provider, &path)
+                            && !crate::open_files::is_marker(&a.provider, &path)
                     })
                     .collect()
             })
@@ -6233,6 +6311,189 @@ impl Engine {
         }
     }
 
+    /// The account of a file, its drive, and the user, when other people can
+    /// open the file too.
+    fn shared<'a>(&self, id: &str, path: &'a str) -> Option<(&Account, &'a str, String)> {
+        let a = self.settings.account(id)?;
+        let remote = self.rc.call("config/get", json!({ "name": id })).ok()?;
+        let user = remote["user"].as_str().unwrap_or_default();
+        let drive = crate::open_files::shared_drive(&a.provider, path, user)?;
+        Some((a, drive, crate::recycle::who(user)))
+    }
+
+    /// Writes a file in the folder of the markers of a drive (`open_files`).
+    fn write_marker(&self, a: &Account, drive: &str, name: &str) -> Result<()> {
+        let folder = Settings::data_dir().join("open-files");
+        std::fs::create_dir_all(&folder)?;
+        // Other content each time: else the server keeps the time.
+        let now = std::time::UNIX_EPOCH.elapsed().unwrap_or_default();
+        let file = folder.join("marker");
+        std::fs::write(&file, now.as_nanos().to_string())?;
+        let mut config = marker_limits();
+        config["IgnoreTimes"] = json!(true);
+        self.rc.call(
+            "operations/copyfile",
+            json!({
+                "srcFs": folder,
+                "srcRemote": "marker",
+                "dstFs": a.remote_fs(),
+                "dstRemote": format!("{drive}/{}/{name}", crate::open_files::FOLDER),
+                "_config": config,
+            }),
+        )?;
+        Ok(())
+    }
+
+    /// The user opens a file. Gives the files that other people have open. The
+    /// marker comes first: of two people who open a file at one moment, at
+    /// least one sees the other one.
+    fn hold_file(&mut self, id: &str, path: &str) -> Vec<OpenFile> {
+        let written = match self.shared(id, path) {
+            Some((a, drive, who)) => {
+                self.write_marker(a, drive, &crate::open_files::marker(path, &who))
+            }
+            None => return Vec::new(),
+        };
+        // After an error, `renew_markers` tries again.
+        let key = (id.to_string(), path.to_string());
+        self.held.insert(key, Instant::now());
+        if written.is_err() {
+            return Vec::new();
+        }
+        self.open_files(id, path).unwrap_or_default()
+    }
+
+    /// True when a file has another version online than here. After a sync, the
+    /// size and the time are the same on both sides (`correct_upload_times`).
+    /// False without an answer.
+    fn is_other_online(&self, id: &str, path: &str) -> bool {
+        let Some((a, _, _)) = self.shared(id, path) else {
+            return false;
+        };
+        let file = ondemand::disk_path(&a.local_dir, path);
+        let Ok(here) = std::fs::metadata(file) else {
+            return false;
+        };
+        let found = self.rc.call(
+            "operations/stat",
+            json!({ "fs": a.remote_fs(), "remote": path, "_config": marker_limits() }),
+        );
+        let Some((size, time)) = found.ok().and_then(|v| {
+            let time: jiff::Timestamp = v["item"]["ModTime"].as_str()?.parse().ok()?;
+            Some((v["item"]["Size"].as_u64()?, time))
+        }) else {
+            return false;
+        };
+        let time_here = here.modified().ok();
+        let time_here = time_here.and_then(|t| jiff::Timestamp::try_from(t).ok());
+        let same_time = time_here.is_none_or(|t| (t.as_second() - time.as_second()).abs() <= 1);
+        size != here.len() || !same_time
+    }
+
+    fn release_file(&mut self, id: &str, path: &str) {
+        let held = self.held.remove(&(id.to_string(), path.to_string()));
+        if held.is_some() {
+            let _ = self.remove_marker(id, path);
+        }
+    }
+
+    fn remove_marker(&self, id: &str, path: &str) -> Result<()> {
+        let Some((a, drive, who)) = self.shared(id, path) else {
+            return Ok(());
+        };
+        self.delete_marker(a, drive, &crate::open_files::marker(path, &who))
+    }
+
+    fn delete_marker(&self, a: &Account, drive: &str, name: &str) -> Result<()> {
+        self.rc.call(
+            "operations/deletefile",
+            json!({
+                "fs": a.remote_fs(),
+                "remote": format!("{drive}/{}/{name}", crate::open_files::FOLDER),
+                "_config": marker_limits(),
+            }),
+        )?;
+        Ok(())
+    }
+
+    fn renew_markers(&mut self) {
+        let due: Vec<(String, String)> = self
+            .held
+            .iter()
+            .filter(|(_, written)| written.elapsed() >= crate::open_files::RENEW)
+            .map(|(file, _)| file.clone())
+            .collect();
+        let mut works = true;
+        for (id, path) in due {
+            // Without a connection, one try for all files is enough.
+            if works && let Some((a, drive, who)) = self.shared(&id, &path) {
+                let name = crate::open_files::marker(&path, &who);
+                works = self.write_marker(a, drive, &name).is_ok();
+            }
+            self.held.insert((id, path), Instant::now());
+        }
+    }
+
+    /// The files that other people have open in the drive of `path`.
+    fn open_files(&mut self, id: &str, path: &str) -> Result<Vec<OpenFile>> {
+        let Some((a, drive, who)) = self.shared(id, path) else {
+            return Ok(Vec::new());
+        };
+        let (a, drive) = (a.clone(), drive.to_string());
+        let others = crate::open_files::of_others(&self.list_markers(&a, &drive)?, &who);
+        if others.is_empty() {
+            return Ok(Vec::new());
+        }
+        let now = self.server_time(&a, &drive, &who)?;
+        for name in crate::open_files::left(&others, now) {
+            let _ = self.delete_marker(&a, &drive, &name);
+        }
+        Ok(crate::open_files::counting(&others, now))
+    }
+
+    fn list_markers(&self, a: &Account, drive: &str) -> Result<Vec<(String, jiff::Timestamp)>> {
+        let found = self.rc.call(
+            "operations/list",
+            json!({
+                "fs": a.remote_fs(),
+                "remote": format!("{drive}/{}", crate::open_files::FOLDER),
+                "opt": { "filesOnly": true, "noMimeType": true },
+                "_config": marker_limits(),
+            }),
+        );
+        let found = match found {
+            Ok(found) => found,
+            // Nobody opened a file in this drive.
+            Err(e) if format!("{e:#}").contains("not found") => return Ok(Vec::new()),
+            Err(e) => return Err(e),
+        };
+        let files = found["list"].as_array().into_iter().flatten();
+        Ok(files
+            .filter_map(|e| {
+                let time = e["ModTime"].as_str()?.parse().ok()?;
+                Some((e["Name"].as_str()?.to_string(), time))
+            })
+            .collect())
+    }
+
+    /// The time of the server: the time that it gives to a new file. The
+    /// clock of this computer can be wrong.
+    fn server_time(&mut self, a: &Account, drive: &str, who: &str) -> Result<jiff::Timestamp> {
+        if let Some((at, time)) = self.server_times.get(&a.id)
+            && at.elapsed() < Duration::from_secs(600)
+        {
+            return Ok(*time + at.elapsed());
+        }
+        let name = format!("{} {who}", crate::open_files::CLOCK);
+        self.write_marker(a, drive, &name)?;
+        let files = self.list_markers(a, drive)?;
+        let clock = files.into_iter().find(|(found, _)| *found == name);
+        let (_, time) = clock.context("the server shows no time")?;
+        self.server_times
+            .insert(a.id.clone(), (Instant::now(), time));
+        Ok(time)
+    }
+
     /// The files in the bins of an account, the last deleted first.
     fn list_deleted(&self, id: &str) -> Result<Vec<crate::recycle::Deleted>> {
         let Some(a) = self.settings.account(id) else {
@@ -7346,6 +7607,7 @@ impl Engine {
 
     fn tick(&mut self) {
         self.check_rclone();
+        self.renew_markers();
         self.check_update();
         if !self.downloads.is_empty() {
             self.poll_downloads();

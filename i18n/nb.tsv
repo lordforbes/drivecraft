@@ -554,6 +554,12 @@ unit	{n} TB	{n} TB
 	Delete	Slett
 	Delete this file?	Slette denne filen?
 	Deleted by {name}	Slettet av {name}
+	{name} has this open	{name} har denne filen åpen
+	This file is open	Denne filen er åpen
+	If two people save a file, DriveCraft keeps both versions as two files.	Hvis to personer lagrer en fil, beholder DriveCraft begge versjonene som to filer.
+	Edit anyway	Rediger likevel
+	Open a copy to read	Åpne en kopi for lesing
+	{name} (copy to read)	{name} (kopi for lesing)
 	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft sletter «{file}» på denne datamaskinen, og på nett ved neste synkronisering.
 	DriveCraft does not delete this folder.	DriveCraft sletter ikke denne mappen.
 	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft finner navn, og bare i mappene du har åpnet. Bruk søket i Deskwork for å søke i innholdet i alle dokumenter.
