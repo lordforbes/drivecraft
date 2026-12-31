@@ -270,7 +270,7 @@
 	rclone could not finish the sign-in. The details are in {file}.	rclone không hoàn tất được việc đăng nhập. Chi tiết có trong {file}.
 	rclone did not return a job id	rclone không trả về mã công việc
 	rclone stopped at this error: "{error}". The details are in {file}.	rclone dừng ở lỗi này: "{error}". Chi tiết có trong {file}.
-	rclone did not answer in 15 seconds. See {file}	rclone không trả lời trong 15 giây. Xem {file}
+	rclone did not answer in 60 seconds. See {file}	rclone không trả lời trong 60 giây. Xem {file}
 	rclone did not finish the sign-in.	rclone không hoàn tất việc đăng nhập.
 	rclone stopped ({status}). DriveCraft starts it again. The details are in {file}.	rclone đã dừng ({status}). DriveCraft khởi động lại rclone. Chi tiết có trong {file}.
 	rclone stopped at start ({status}). See {file}	rclone dừng khi khởi động ({status}). Xem {file}

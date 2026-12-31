@@ -270,7 +270,7 @@
 	rclone could not finish the sign-in. The details are in {file}.	rclone kon het aanmelden niet voltooien. De details staan in {file}.
 	rclone did not return a job id	rclone gaf geen taak-ID terug
 	rclone stopped at this error: "{error}". The details are in {file}.	rclone is gestopt bij deze fout: "{error}". De details staan in {file}.
-	rclone did not answer in 15 seconds. See {file}	rclone antwoordde niet binnen 15 seconden. Zie {file}
+	rclone did not answer in 60 seconds. See {file}	rclone antwoordde niet binnen 60 seconden. Zie {file}
 	rclone did not finish the sign-in.	rclone heeft het aanmelden niet voltooid.
 	rclone stopped ({status}). DriveCraft starts it again. The details are in {file}.	rclone is gestopt ({status}). DriveCraft start het opnieuw. De details staan in {file}.
 	rclone stopped at start ({status}). See {file}	rclone stopte bij het starten ({status}). Zie {file}
