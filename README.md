@@ -619,6 +619,7 @@ A Hetzner Storage Box is an SFTP server. Type its address (for example `u123456.
 - rclone reads the modification times of the server, so the newer version wins. The server keeps its own time of an upload, so after an upload DriveCraft gives that time to the file on this computer. The content does not change.
 - **Files** shows the matters of the firm and the files in each one. **Edit in WordCraft** (or GridCraft, DeckCraft, PdfCraft) opens a file in its app, and DriveCraft sends the change a few seconds after you save. You can also make, rename, share, and delete files there.
 - A file that you delete goes to the **Recycle bin** of its drive, also when you delete it in the file manager. Restore it on the page **Recycle bin**. All people of the firm see the bin of the shared drive. Only DriveCraft moves files to the bin: a different WebDAV app deletes a file for ever. The Deskwork hub removes a file from the bin after 90 days.
+- DriveCraft shows who has a file of the shared drive open. When you edit a file that a colleague has open, you can open a copy to read, or edit it anyway. This is a warning, not a lock. It works for files that people open in the **Files** view, not in the file manager. When DriveCraft cannot see that you closed a file, your colleagues see it as open for 30 minutes after your last change.
 - Deskwork is for the network of the firm. From outside, use the VPN of the firm.
 
 **Koofr:** you type the email of your Koofr account and an app password.

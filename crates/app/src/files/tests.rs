@@ -117,6 +117,39 @@ fn matter_app() -> App {
     app
 }
 
+/// Jo has the selected lease open, and Kim the fee schedule.
+fn open_app() -> App {
+    let mut app = matter_app();
+    app.files.open = vec![
+        by("Lease Unit 7 v2.docx", "jo"),
+        by("Fee schedule.xlsx", "kim"),
+    ];
+    app
+}
+
+fn by(name: &str, who: &str) -> OpenFile {
+    OpenFile {
+        key: open_files::key(&harper(name)),
+        by: who.into(),
+    }
+}
+
+fn lease() -> Opening {
+    let path = harper("Lease Unit 7 v2.docx");
+    Opening {
+        account: "deskwork".into(),
+        file: Path::new("/home/demo/DriveCraft/Deskwork").join(&path),
+        path,
+    }
+}
+
+fn busy_app() -> App {
+    let mut app = open_app();
+    let who = vec!["jo".to_string()];
+    app.files.dialog = Some(Dialog::Busy { file: lease(), who });
+    app
+}
+
 fn bin_app() -> App {
     let view = View::Bin {
         account: "deskwork".into(),
@@ -162,6 +195,8 @@ pub fn demos() -> Vec<(&'static str, App)> {
         ("files-matter", matter_app()),
         ("files-bin", bin_app()),
         ("files-rename", rename),
+        ("files-open", open_app()),
+        ("files-busy", busy_app()),
         ("files-account", with_firm(view, loaded)),
     ]
 }
@@ -328,4 +363,122 @@ fn a_new_folder_shows_and_syncs() {
         }
     }
     panic!("the new folder does not show");
+}
+
+/// The user edits the lease. Gives the harness after the answer of the engine
+/// that `open` files are open.
+fn edit_lease<'a>(open: Vec<OpenFile>) -> (Harness<'a, App>, Commands) {
+    let (mut h, commands) = harness(matter_app());
+    click(&mut h, &open_label(&lease_item()));
+    assert!(h.state().files.started.is_empty(), "it asks first");
+    let holds = |c| matches!(c, Command::HoldFile { path, .. } if path == lease().path);
+    assert!(commands.try_iter().any(holds));
+    let path = lease().path;
+    h.state_mut()
+        .open_files_came("deskwork", Some(&path), open, false);
+    h.run_steps(5);
+    (h, commands)
+}
+
+fn lease_item() -> Item {
+    item(&lease().path, Some(1), 1, Place::Here)
+}
+
+fn releases(commands: &Commands) -> bool {
+    let released = |c| matches!(c, Command::ReleaseFile { path, .. } if path == lease().path);
+    commands.try_iter().any(released)
+}
+
+#[test]
+fn a_file_that_nobody_has_open_opens() {
+    let (h, commands) = edit_lease(vec![by("Fee schedule.xlsx", "kim")]);
+    assert_eq!(h.state().files.started, [lease().file]);
+    assert!(h.state().files.dialog.is_none());
+    assert!(h.state().files.holding.has("deskwork", &lease().path));
+    assert!(!releases(&commands));
+}
+
+#[test]
+fn a_file_that_jo_has_open_asks() {
+    let (mut h, commands) = edit_lease(vec![by("Lease Unit 7 v2.docx", "jo")]);
+    assert!(h.state().files.started.is_empty());
+    assert!(h.query_all_by_label("jo has this open").next().is_some());
+    click(&mut h, "Cancel");
+    assert!(h.state().files.started.is_empty());
+    assert!(h.state().files.dialog.is_none());
+    assert!(releases(&commands), "I do not have it open");
+
+    let (mut h, commands) = edit_lease(vec![by("Lease Unit 7 v2.docx", "jo")]);
+    click(&mut h, "Edit anyway");
+    assert_eq!(h.state().files.started, [lease().file]);
+    assert!(!releases(&commands));
+}
+
+/// Without a connection, no answer comes.
+#[test]
+fn a_file_opens_without_an_answer() {
+    let (mut h, _commands) = harness(matter_app());
+    click(&mut h, &open_label(&lease_item()));
+    let asking = h.state_mut().files.asking.as_mut().unwrap();
+    asking.1 = Instant::now().checked_sub(PATIENCE * 2).unwrap();
+    let ctx = h.ctx.clone();
+    h.state_mut().sync_edits(&ctx);
+    assert_eq!(h.state().files.started, [lease().file]);
+}
+
+/// The answer for a file that the user wanted before opens nothing.
+#[test]
+fn only_the_last_file_opens() {
+    let (mut h, commands) = harness(matter_app());
+    click(&mut h, &open_label(&lease_item()));
+    click(&mut h, "Fee schedule.xlsx, Here");
+    let fees = harper("Fee schedule.xlsx");
+    click(&mut h, &open_label(&item(&fees, Some(1), 1, Place::Here)));
+    assert!(releases(&commands));
+    let path = lease().path;
+    h.state_mut()
+        .open_files_came("deskwork", Some(&path), Vec::new(), false);
+    assert!(h.state().files.started.is_empty());
+}
+
+#[test]
+fn the_list_says_who_has_a_file_open() {
+    let (h, commands) = harness(open_app());
+    assert!(
+        h.query_by_label("Fee schedule.xlsx, kim has this open")
+            .is_some()
+    );
+    let looks =
+        |c: &Command| matches!(c, Command::LookOpenFiles { path, .. } if path.starts_with(FIRM));
+    assert_eq!(commands.try_iter().filter(looks).count(), 1);
+}
+
+/// Jo saved the lease and closed it. The last version comes first.
+#[test]
+fn a_file_with_another_version_online_opens_after_the_sync() {
+    let (mut h, commands) = harness(matter_app());
+    click(&mut h, &open_label(&lease_item()));
+    let path = lease().path;
+    h.state_mut()
+        .open_files_came("deskwork", Some(&path), Vec::new(), true);
+    assert!(h.state().files.started.is_empty());
+    let syncs = |c| matches!(c, Command::SyncAccount(id) if id == "deskwork");
+    assert!(commands.try_iter().any(syncs));
+    h.state_mut().open_after_sync("onedrive");
+    assert!(h.state().files.started.is_empty());
+    h.state_mut().open_after_sync("deskwork");
+    assert_eq!(h.state().files.started, [lease().file]);
+}
+
+/// When a colleague closes a file, a sync brings the last version.
+#[test]
+fn a_file_that_a_colleague_closes_syncs() {
+    let (mut h, commands) = harness(open_app());
+    let left = vec![by("Lease Unit 7 v2.docx", "jo")];
+    let syncs = |c: Command| matches!(c, Command::SyncAccount(_));
+    h.state_mut()
+        .open_files_came("deskwork", None, open_app().files.open, false);
+    assert!(!commands.try_iter().any(syncs));
+    h.state_mut().open_files_came("deskwork", None, left, false);
+    assert!(commands.try_iter().any(syncs));
 }

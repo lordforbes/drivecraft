@@ -16,6 +16,7 @@ mod files;
 #[cfg(target_os = "macos")]
 mod finder_progress;
 mod gpu;
+mod holding;
 mod icons;
 mod instance;
 #[cfg(target_os = "macos")]
@@ -556,6 +557,7 @@ impl App {
         let (tray_tx, tray_rx) = channel();
         let mut app = App::from_parts(engine, None, tray_rx, appearance);
         app.files.load_pins(stored.get("pinned-matters"));
+        drivecraft_core::browse::remove_copies();
         app.tray_tx = Some(tray_tx);
         app.autostart = autostart;
         app.show_request = show_request;
@@ -947,11 +949,12 @@ impl App {
                 if ok {
                     self.errors.remove(&account);
                     self.last_sync.insert(account.clone(), now_hhmm());
-                    self.add_activity(EntryKind::Success, Some(account), message);
+                    self.add_activity(EntryKind::Success, Some(account.clone()), message);
                 } else {
                     self.errors.insert(account.clone(), message.clone());
-                    self.add_activity(EntryKind::Error, Some(account), message);
+                    self.add_activity(EntryKind::Error, Some(account.clone()), message);
                 }
+                self.open_after_sync(&account);
             }
             Event::FilesChanged { account, changes } => self.add_files(&account, changes),
             Event::NewLocalFolders { account, names } => {
@@ -967,6 +970,12 @@ impl App {
                     open_in_file_manager(&path);
                 }
             }
+            Event::OpenFiles {
+                account,
+                held,
+                open,
+                other_online,
+            } => self.open_files_came(&account, held.as_deref(), open, other_online),
             Event::DeletedFiles { result, .. } => self.files.bin = Some(result),
             Event::Downloads(list) => {
                 self.downloads = list;

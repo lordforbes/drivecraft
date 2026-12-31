@@ -20,6 +20,7 @@ mod generated;
 mod interrupted;
 mod issues;
 mod letter_case;
+mod open_files;
 mod placeholders;
 mod recycle;
 mod resync;

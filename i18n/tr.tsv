@@ -554,6 +554,12 @@ unit	{n} TB	{n} TB
 	Delete	Sil
 	Delete this file?	Bu dosya silinsin mi?
 	Deleted by {name}	Silen: {name}
+	{name} has this open	{name} bu dosyayı açtı
+	This file is open	Bu dosya açık
+	If two people save a file, DriveCraft keeps both versions as two files.	İki kişi bir dosyayı kaydederse DriveCraft her iki sürümü iki dosya olarak saklar.
+	Edit anyway	Yine de düzenle
+	Open a copy to read	Okumak için bir kopya aç
+	{name} (copy to read)	{name} (okuma kopyası)
 	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft, "{file}" dosyasını bu bilgisayardan, sonraki eşitlemede de çevrimiçi olarak siler.
 	DriveCraft does not delete this folder.	DriveCraft bu klasörü silmez.
 	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft adları bulur, ve yalnızca açtığınız klasörlerde. Tüm belgelerin içeriğinde aramak için Deskwork'teki aramayı kullanın.

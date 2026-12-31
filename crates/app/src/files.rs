@@ -7,7 +7,7 @@
 //! has no such view: `pages.rs` and `main.rs` only call it.
 
 use std::collections::{BTreeSet, HashSet};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
@@ -16,6 +16,7 @@ use drivecraft_core::browse::{
 };
 use drivecraft_core::i18n::{self, t, tf};
 use drivecraft_core::ondemand::parent;
+use drivecraft_core::open_files::{self, OpenFile};
 use drivecraft_core::recycle::{self, Deleted};
 use drivecraft_core::{Account, Command, deskwork};
 use eframe::egui::{
@@ -24,12 +25,19 @@ use eframe::egui::{
 };
 
 use crate::bidi::{self, Edges};
+use crate::holding::Holding;
 use crate::theme::{RADIUS, RADIUS_LG, Tokens, icon_font, medium, regular, semibold};
 use crate::widgets::{self, card, danger, icon_button, nav_item, primary, secondary};
 use crate::{App, Page, Status, craft, icons};
 
 /// The view reads the disk again after this time.
 const REFRESH: Duration = Duration::from_secs(2);
+/// The view asks again which files other people have open after this time.
+const LOOK: Duration = Duration::from_secs(20);
+/// A file opens after this time, also when the sync before it does not end.
+const SYNC: Duration = Duration::from_secs(60);
+/// A file opens after this time, also when the engine gives no answer.
+const PATIENCE: Duration = Duration::from_secs(6);
 const RECENT: usize = 100;
 const FOUND: usize = 200;
 const ROW: f32 = 44.0;
@@ -70,9 +78,30 @@ pub struct Loaded {
 
 #[derive(Clone)]
 enum Dialog {
-    New { kind: NewKind, name: String },
-    Rename { item: Item, name: String },
-    Delete { item: Item },
+    New {
+        kind: NewKind,
+        name: String,
+    },
+    Rename {
+        item: Item,
+        name: String,
+    },
+    Delete {
+        item: Item,
+    },
+    /// Other people have the file open.
+    Busy {
+        file: Opening,
+        who: Vec<String>,
+    },
+}
+
+/// A file that the user wants to edit.
+#[derive(Clone)]
+struct Opening {
+    account: String,
+    path: String,
+    file: PathBuf,
 }
 
 /// The state of the view.
@@ -94,6 +123,18 @@ pub struct Files {
     /// a Craft app, when their content is on this computer.
     opening: HashSet<(String, String)>,
     pub edits: Edits,
+    /// The files that the user has open, for the other people.
+    holding: Holding,
+    /// The engine asks who has this file open.
+    asking: Option<(Opening, Instant)>,
+    /// This file has another version online: it opens after the sync.
+    updating: Option<(Opening, Instant)>,
+    /// The files that other people have open.
+    open: Vec<OpenFile>,
+    looked_at: Option<Instant>,
+    /// The files that the tests open.
+    #[cfg(test)]
+    pub started: Vec<PathBuf>,
     dialog: Option<Dialog>,
     /// Why the last change was not possible.
     problem: Option<String>,
@@ -189,6 +230,16 @@ impl Files {
         });
     }
 
+    /// The other people who have a file open.
+    fn who(&self, path: &str) -> Vec<String> {
+        if self.open.is_empty() {
+            return Vec::new();
+        }
+        let key = open_files::key(path);
+        let open = self.open.iter().filter(|o| o.key == key);
+        open.map(|o| o.by.clone()).collect()
+    }
+
     /// Reads the disk at once in the next frame, after a change.
     fn read_again(&mut self) {
         self.loaded_at = None;
@@ -256,8 +307,11 @@ impl App {
         }
         self.files.read_again();
         if !file.is_dir() {
-            self.files.edits.watch(id, file);
-            craft::open(file);
+            self.edit(Opening {
+                account: id.to_string(),
+                path,
+                file: file.to_path_buf(),
+            });
         } else if self.files.view.as_ref().is_some_and(|v| match v {
             // The user can be in another folder now.
             View::Folder { account, path: at } => account == id && at == parent(&path),
@@ -275,6 +329,7 @@ impl App {
     /// Syncs an account soon after the user saved a file that they opened in
     /// the view.
     pub fn sync_edits(&mut self, ctx: &egui::Context) {
+        self.hold_files(ctx);
         if self.files.edits.is_empty() {
             return;
         }
@@ -282,6 +337,136 @@ impl App {
             self.sync_account(&id);
         }
         ctx.request_repaint_after(Duration::from_secs(1));
+    }
+
+    /// Opens a file. When other people can edit it too, DriveCraft first asks
+    /// who has it open (`open_files_came`).
+    fn edit(&mut self, file: Opening) {
+        let holds = self.files.holding.has(&file.account, &file.path);
+        if holds || !self.is_shared(&file) {
+            return self.open_now(&file);
+        }
+        // Only the last file that the user wants opens.
+        let asked = self.files.asking.as_ref().or(self.files.updating.as_ref());
+        if let Some((asked, _)) = asked {
+            if asked.path == file.path {
+                return; // A second click.
+            }
+            self.release(asked);
+            self.files.updating = None;
+        }
+        self.engine.send(Command::HoldFile {
+            account: file.account.clone(),
+            path: file.path.clone(),
+        });
+        self.files.asking = Some((file, Instant::now()));
+    }
+
+    /// True for a file of a Craft app in a drive. The engine knows if other
+    /// people have access to the drive.
+    fn is_shared(&self, file: &Opening) -> bool {
+        let deskwork = self.account(&file.account);
+        deskwork.is_some_and(|a| a.provider == "deskwork")
+            && file.path.split('/').next().is_some_and(|d| d.contains('@'))
+            && craft::editor(&file.path).is_some()
+    }
+
+    fn open_now(&mut self, file: &Opening) {
+        self.files.edits.watch(&file.account, &file.file);
+        #[cfg(test)]
+        self.files.started.push(file.file.clone());
+        let app = craft::open(&file.file);
+        if self.is_shared(file) {
+            let files = &mut self.files.holding;
+            files.add(&file.account, &file.path, &file.file, app);
+        }
+    }
+
+    fn release(&self, file: &Opening) {
+        self.engine.send(Command::ReleaseFile {
+            account: file.account.clone(),
+            path: file.path.clone(),
+        });
+    }
+
+    /// `Event::OpenFiles`: the list, and the answer for the file that the user
+    /// wants to edit.
+    pub fn open_files_came(
+        &mut self,
+        account: &str,
+        held: Option<&str>,
+        open: Vec<OpenFile>,
+        other_online: bool,
+    ) {
+        // A colleague closed a file: the last version comes with a sync.
+        let closed = self.files.open.iter().any(|f| !open.contains(f));
+        self.files.open = open;
+        if closed {
+            self.sync_account(account);
+        }
+        let is_it = |f: &Opening| f.account == account && Some(f.path.as_str()) == held;
+        let Some((file, _)) = self.files.asking.take_if(|(f, _)| is_it(f)) else {
+            return;
+        };
+        let who = self.files.who(&file.path);
+        if who.is_empty() && other_online {
+            self.sync_account(account);
+            self.files.updating = Some((file, Instant::now()));
+        } else if who.is_empty() {
+            self.open_now(&file);
+        } else {
+            self.files.problem = None;
+            self.files.dialog = Some(Dialog::Busy { file, who });
+        }
+    }
+
+    /// `Event::SyncFinished`: opens the file that waits for its version
+    /// online. After an error too: the user sees the error, and can work.
+    pub fn open_after_sync(&mut self, account: &str) {
+        let is_it = |(f, _): &mut (Opening, Instant)| f.account == account;
+        if let Some((file, _)) = self.files.updating.take_if(is_it) {
+            self.files.read_again();
+            self.open_now(&file);
+        }
+    }
+
+    fn hold_files(&mut self, ctx: &egui::Context) {
+        let late = |(_, at): &mut (Opening, Instant)| at.elapsed() > SYNC;
+        if let Some((file, _)) = self.files.updating.take_if(late) {
+            self.open_now(&file);
+        }
+        let late = |(_, at): &mut (Opening, Instant)| at.elapsed() > PATIENCE;
+        if let Some((file, _)) = self.files.asking.take_if(late) {
+            self.open_now(&file);
+        }
+        if self.files.asking.is_some() || self.files.updating.is_some() {
+            ctx.request_repaint_after(Duration::from_millis(500));
+        }
+        if self.files.holding.is_empty() {
+            return;
+        }
+        let syncing = self.syncing.as_ref().map(|s| s.account.clone());
+        let syncs = |id: &str| syncing.as_deref() == Some(id);
+        for (account, path) in self.files.holding.closed(Instant::now(), syncs) {
+            self.engine.send(Command::ReleaseFile { account, path });
+        }
+        ctx.request_repaint_after(Duration::from_secs(1));
+    }
+
+    /// Asks from time to time which files other people have open in the
+    /// folder that the view shows.
+    fn look_at_open_files(&mut self, a: &Account, path: &str, ctx: &egui::Context) {
+        if a.provider != "deskwork" || !path.contains('@') {
+            return;
+        }
+        if self.files.looked_at.is_none_or(|at| at.elapsed() >= LOOK) {
+            self.files.looked_at = Some(Instant::now());
+            self.engine.send(Command::LookOpenFiles {
+                account: a.id.clone(),
+                path: format!("{path}/."),
+            });
+        }
+        ctx.request_repaint_after(LOOK);
     }
 
     fn open_placeholder(&mut self, a: &Account, item: &Item) {
@@ -304,8 +489,12 @@ impl App {
             }),
             Do::Open(item) => {
                 let file = item.on_disk(a);
-                self.files.edits.watch(&account, &file);
-                craft::open(&file);
+                let path = item.path;
+                self.edit(Opening {
+                    account,
+                    path,
+                    file,
+                });
             }
             Do::Pin(path) => {
                 let pin = format!("{account}\n{path}");
@@ -377,9 +566,17 @@ impl App {
                 let path = browse::new_document(a, &folder, &name, *kind).map_err(failed)?;
                 self.files.selected = Some(path.clone());
                 if *kind != NewKind::Folder {
-                    let file = drivecraft_core::ondemand::disk_path(&a.local_dir, &path);
-                    self.files.edits.watch(&a.id, &file);
-                    craft::open(&file);
+                    // Nobody has a new file open, but soon others can see it.
+                    let file = Opening {
+                        account: a.id.clone(),
+                        file: drivecraft_core::ondemand::disk_path(&a.local_dir, &path),
+                        path,
+                    };
+                    self.open_now(&file);
+                    if self.is_shared(&file) {
+                        let (account, path) = (file.account, file.path);
+                        self.engine.send(Command::HoldFile { account, path });
+                    }
                 }
             }
             Dialog::Rename { item, name } => {
@@ -392,6 +589,10 @@ impl App {
                     let path = browse::rename(a, item, &name).map_err(failed)?;
                     self.files.selected = Some(path);
                 }
+            }
+            Dialog::Busy { file, .. } => {
+                self.open_now(file);
+                return Ok(());
             }
             Dialog::Delete { item } => {
                 self.engine.send(Command::DeleteFiles {
@@ -736,7 +937,10 @@ fn matters(app: &mut App, ui: &mut Ui, a: &Account, acts: &mut Vec<Do>) {
             heading(ui, t("Files"));
             widgets::list_card(ui, |ui| {
                 for item in &loaded.items {
-                    let row = file_row(ui, item, Some(&matter_label(&item.path)), false, false);
+                    let who = app.files.who(&item.path);
+                    let who = who.first().map(String::as_str);
+                    let label = matter_label(&item.path);
+                    let row = file_row(ui, item, Some(&label), false, false, who);
                     if row.clicked() {
                         acts.push(Do::Go(View::Folder {
                             account: a.id.clone(),
@@ -969,6 +1173,7 @@ fn folder(app: &mut App, ui: &mut Ui, a: &Account, view: &View, acts: &mut Vec<D
         View::Folder { path, .. } => path.clone(),
         _ => String::new(),
     };
+    app.look_at_open_files(a, &path, ui.ctx());
     let is_recent = matches!(view, View::Recent { .. });
     let matter = deskwork::matter_of(&path).filter(|_| a.provider == "deskwork");
     // The way back.
@@ -1084,7 +1289,9 @@ fn folder(app: &mut App, ui: &mut Ui, a: &Account, view: &View, acts: &mut Vec<D
                     for item in &loaded.items[rows] {
                         let is_selected = selected.as_ref().is_some_and(|s| s.path == item.path);
                         let label = elsewhere.then(|| matter_label(&item.path));
-                        let row = file_row(ui, item, label.as_deref(), is_selected, syncing);
+                        let who = app.files.who(&item.path);
+                        let who = who.first().map(String::as_str);
+                        let row = file_row(ui, item, label.as_deref(), is_selected, syncing, who);
                         if row.double_clicked() {
                             acts.push(Do::Open(item.clone()));
                         } else if row.clicked() || row.secondary_clicked() {
@@ -1137,7 +1344,9 @@ fn folder(app: &mut App, ui: &mut Ui, a: &Account, view: &View, acts: &mut Vec<D
         .show_separator_line(false)
         .frame(Frame::new())
         .show(ui, |ui| {
-            bidi::page(ui, |ui| details(ui, a, selected.as_ref(), acts));
+            let who = selected.as_ref().map(|i| app.files.who(&i.path));
+            let who = who.unwrap_or_default();
+            bidi::page(ui, |ui| details(ui, a, selected.as_ref(), &who, acts));
         });
     egui::CentralPanel::default()
         .frame(Frame::new().inner_margin(match bidi::rtl(ui) {
@@ -1232,12 +1441,19 @@ fn file_row(
     folder: Option<&str>,
     selected: bool,
     syncing: bool,
+    who: Option<&str>,
 ) -> egui::Response {
     let tk = Tokens::of(ui);
     let (rect, row) = ui.allocate_exact_size(vec2(ui.available_width(), ROW), Sense::click());
-    let (state_icon, state_color, state) = place(tk, item, syncing);
+    let (state_icon, state_color, state) = match who {
+        Some(who) => (icons::USER, tk.warning, who),
+        None => place(tk, item, syncing),
+    };
     row.widget_info(|| {
-        let label = format!("{}, {state}", item.name);
+        let label = match who {
+            Some(who) => format!("{}, {}", item.name, has_open(who)),
+            None => format!("{}, {state}", item.name),
+        };
         egui::WidgetInfo::selected(egui::Role::Button, true, selected, label)
     });
     row_background(ui, &row, selected);
@@ -1294,6 +1510,10 @@ fn file_row(
         tk.text_dim,
     );
     row
+}
+
+fn has_open(who: &str) -> String {
+    tf("{name} has this open", &[("name", who)])
 }
 
 fn open_label(item: &Item) -> String {
@@ -1373,7 +1593,7 @@ fn actions(a: &Account, item: &Item) -> Vec<(&'static str, String, Do)> {
     list
 }
 
-fn details(ui: &mut Ui, a: &Account, item: Option<&Item>, acts: &mut Vec<Do>) {
+fn details(ui: &mut Ui, a: &Account, item: Option<&Item>, who: &[String], acts: &mut Vec<Do>) {
     let tk = Tokens::of(ui);
     let Some(item) = item else {
         ui.label(
@@ -1414,6 +1634,10 @@ fn details(ui: &mut Ui, a: &Account, item: Option<&Item>, acts: &mut Vec<Do>) {
     about.push(place.to_string());
     for text in about.iter().filter(|text| !text.is_empty()) {
         ui.label(RichText::new(text).font(regular(12.5)).color(tk.text_dim));
+    }
+    for who in who {
+        let text = RichText::new(has_open(who)).font(medium(12.5));
+        ui.add(egui::Label::new(text.color(tk.warning)).wrap());
     }
     ui.add_space(8.0);
     let open = open_label(item);
@@ -1514,7 +1738,7 @@ fn dialog(app: &mut App, ui: &mut Ui, a: &Account) {
         return;
     };
     let tk = Tokens::of(ui);
-    let (mut yes, mut close) = (false, false);
+    let (mut yes, mut close, mut read) = (false, false, false);
     let frame = Frame::new()
         .fill(tk.card)
         .stroke(Stroke::new(1.0, tk.card_border))
@@ -1538,6 +1762,7 @@ fn dialog(app: &mut App, ui: &mut Ui, a: &Account) {
                     ),
                     Dialog::Rename { .. } => (t("Rename"), t("Rename")),
                     Dialog::Delete { .. } => (t("Delete this file?"), t("Delete")),
+                    Dialog::Busy { .. } => (t("This file is open"), t("Edit anyway")),
                 };
                 let label = RichText::new(title).font(semibold(18.0)).color(tk.text);
                 let label = ui.label(label).id;
@@ -1558,14 +1783,29 @@ fn dialog(app: &mut App, ui: &mut Ui, a: &Account) {
                         let text = delete_text(a, item);
                         ui.label(RichText::new(text).font(regular(13.0)).color(tk.text_dim));
                     }
+                    Dialog::Busy { file, who } => {
+                        let name = file.path.rsplit('/').next().unwrap_or_default();
+                        ui.label(RichText::new(name).font(medium(13.0)).color(tk.text));
+                        for who in who {
+                            let text = RichText::new(has_open(who)).font(medium(13.0));
+                            ui.label(text.color(tk.warning));
+                        }
+                        let text = t("If two people save a file, DriveCraft keeps both versions as two files.");
+                        ui.label(RichText::new(text).font(regular(13.0)).color(tk.text_dim));
+                    }
                 }
                 if let Some(problem) = &problem {
                     ui.label(RichText::new(problem).font(regular(12.5)).color(tk.danger));
                 }
                 ui.add_space(8.0);
                 ui.with_layout(bidi::end_layout(ui, Align::Center), |ui| {
+                    // The safe answer comes first.
+                    if matches!(dialog, Dialog::Busy { .. }) {
+                        read = primary(ui, true, t("Open a copy to read")).clicked();
+                    }
                     yes |= match &dialog {
                         Dialog::Delete { .. } => danger(ui, true, ok).clicked(),
+                        Dialog::Busy { .. } => secondary(ui, true, ok).clicked(),
                         _ => primary(ui, true, ok).clicked(),
                     };
                     close = secondary(ui, true, t("Cancel")).clicked();
@@ -1582,7 +1822,30 @@ fn dialog(app: &mut App, ui: &mut Ui, a: &Account) {
             Err(e) => app.files.problem = Some(e),
         }
     }
-    app.files.dialog = (!close && !modal.should_close()).then_some(dialog);
+    if read && let Dialog::Busy { file, .. } = &dialog {
+        match open_copy(file) {
+            Ok(_copy) => {
+                close = true;
+                #[cfg(test)]
+                app.files.started.push(_copy);
+            }
+            Err(e) => app.files.problem = Some(e.to_string()),
+        }
+    }
+    close |= modal.should_close();
+    if close && let Dialog::Busy { file, .. } = &dialog {
+        app.release(file);
+    }
+    app.files.dialog = (!close).then_some(dialog);
+}
+
+fn open_copy(file: &Opening) -> std::io::Result<PathBuf> {
+    let name = file.path.rsplit('/').next().unwrap_or_default();
+    let (name, ending) = name.rsplit_once('.').unwrap_or((name, ""));
+    let name = tf("{name} (copy to read)", &[("name", name)]);
+    let copy = browse::copy_to_read(&file.file, &format!("{name}.{ending}"))?;
+    craft::open(&copy);
+    Ok(copy)
 }
 
 fn delete_text(a: &Account, item: &Item) -> String {
