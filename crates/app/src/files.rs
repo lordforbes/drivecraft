@@ -1488,12 +1488,12 @@ fn bin_row(ui: &mut Ui, file: &Deleted, acts: &mut Vec<Do>) {
     let e = Edges::new(ui, rect);
     let (y, width) = (rect.center().y, rect.width());
     let name = file.path.rsplit('/').next().unwrap_or(&file.path);
-    let text = (14.0, width - 14.0 - 330.0);
+    let text = (14.0, width - 14.0 - 262.0);
     cell(ui, &e, text, y - 9.0, name, medium(13.5), tk.text);
     // Without the drive: "Matters/M-1042 Harper".
     let folder = recycle::split_drive(parent(&file.path)).1;
     cell(ui, &e, text, y + 10.0, folder, regular(12.0), tk.text_dim);
-    let who = (width - 318.0, 190.0);
+    let who = (width - 250.0, 130.0);
     let by = tf("Deleted by {name}", &[("name", &file.by)]);
     cell(ui, &e, who, y - 9.0, &by, regular(12.5), tk.text_dim);
     let when = short_time(Some(file.deleted));
