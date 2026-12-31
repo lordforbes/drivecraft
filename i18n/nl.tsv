@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Een bestand delen…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Alleen een bestand in een dossiermap van de documenten van het kantoor kan met een cliënt worden gedeeld.
 	Cannot open the file selection: {error}	Kan de bestandskeuze niet openen: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	"{file}" gaat naar de prullenbak. U kunt het daar terugzetten.
+	A name cannot have these characters: {characters}	Een naam mag deze tekens niet bevatten: {characters}
+	All matters	Alle dossiers
+	All projects	Alle projecten
+	Ask Legwork about it	Vraag het aan Legwork
+	Cannot delete {file}: {error}	Kan {file} niet verwijderen: {error}
+	Cannot move the deleted files to the recycle bin	Kan de verwijderde bestanden niet naar de prullenbak verplaatsen
+	Cannot restore {file}: {error}	Kan {file} niet terugzetten: {error}
+	Clear the search	Zoekopdracht wissen
+	Create	Maken
+	Delete	Verwijderen
+	Delete this file?	Dit bestand verwijderen?
+	Deleted by {name}	Verwijderd door {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft verwijdert "{file}" op deze computer, en online bij de volgende synchronisatie.
+	DriveCraft does not delete this folder.	DriveCraft verwijdert deze map niet.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft vindt namen, en alleen in de mappen die u hebt geopend. Gebruik de zoekfunctie in Deskwork om in de inhoud van alle documenten te zoeken.
+	DriveCraft gets the list…	DriveCraft haalt de lijst op…
+	DriveCraft has a question	DriveCraft heeft een vraag
+	Edit in {app}	Bewerken in {app}
+	Find a file	Zoek een bestand
+	Find a matter or file	Zoek een dossier of bestand
+	Find a project or file	Zoek een project of bestand
+	Here	Hier
+	Keep on this computer	Op deze computer houden
+	Matters	Dossiers
+	My documents	Mijn documenten
+	New	Nieuw
+	New document	Nieuw document
+	New folder	Nieuwe map
+	New spreadsheet	Nieuw rekenblad
+	Nothing found.	Niets gevonden.
+	On this computer and online	Op deze computer en online
+	Online	Online
+	Only online. It downloads when you open it.	Alleen online. Het wordt gedownload wanneer u het opent.
+	Open the matter	Dossier openen
+	Open the project	Project openen
+	Other storage	Andere opslag
+	Pin	Vastmaken
+	Projects	Projecten
+	Recent files	Recente bestanden
+	Recycle bin	Prullenbak
+	Refresh	Vernieuwen
+	Restore	Terugzetten
+	Restricted matters keep their files in Paperwork, so they do not show here.	Bestanden van besloten dossiers staan in Paperwork en zijn daarom hier niet zichtbaar.
+	Select a file to see what you can do with it.	Selecteer een bestand om te zien wat u ermee kunt doen.
+	Sending	Wordt verzonden
+	Share with the client	Delen met de cliënt
+	Show in {file_manager}	Tonen in {file_manager}
+	Some here	Deels hier
+	Sync settings	Synchronisatie
+	Syncing	Synchroniseert
+	Team documents	Teamdocumenten
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	De documenten van het kantoor staan niet op deze computer. Zet ze aan in de mappen van dit account.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	De bestanden zijn nog online. Wilt u ze naar de prullenbak verplaatsen? U kunt ze daar terugzetten.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	De bestanden die u of uw collega's hebben verwijderd. De prullenbak van het kantoor is voor iedereen op kantoor, die van uw documenten alleen voor u.
+	The recycle bin is empty.	De prullenbak is leeg.
+	The sync does not work	De synchronisatie werkt niet
+	This folder has no files.	Deze map bevat geen bestanden.
+	This folder has no page in Deskwork.	Deze map heeft geen pagina in Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Deze map staat niet op deze computer. Mogelijk heeft iemand de map verplaatst of verwijderd.
+	This name exists already. Type a different name.	Deze naam bestaat al. Typ een andere naam.
+	This name is not possible. Type a different name.	Deze naam is niet mogelijk. Typ een andere naam.
+	To send	Te verzenden
+	Today {time}	Vandaag {time}
+	Type a name.	Typ een naam.
+	Unpin	Losmaken
+	Your last change is not online yet.	Uw laatste wijziging staat nog niet online.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} verwijderd bestand staat in de prullenbak.|{n} verwijderde bestanden staan in de prullenbak.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	Er ontbreekt {n} bestand op deze computer, meer dan de helft van de bestanden. DriveCraft heeft het online niet verwijderd. Gebruik Volledige hersynchronisatie om het terug te halen.|Er ontbreken {n} bestanden op deze computer, meer dan de helft van de bestanden. DriveCraft heeft ze online niet verwijderd. Gebruik Volledige hersynchronisatie om ze terug te halen.
+@plural	{n} file is restored.|{n} files are restored.	{n} bestand is teruggezet.|{n} bestanden zijn teruggezet.

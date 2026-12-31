@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Sdílet soubor…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	S klientem lze sdílet jen soubor ve složce spisu v dokumentech firmy.
 	Cannot open the file selection: {error}	Nelze otevřít výběr souboru: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	„{file}“ se přesune do koše. Odtud ho můžete obnovit.
+	A name cannot have these characters: {characters}	Název nesmí obsahovat tyto znaky: {characters}
+	All matters	Všechny spisy
+	All projects	Všechny projekty
+	Ask Legwork about it	Zeptat se Legworku
+	Cannot delete {file}: {error}	Nelze smazat {file}: {error}
+	Cannot move the deleted files to the recycle bin	Smazané soubory nelze přesunout do koše
+	Cannot restore {file}: {error}	Nelze obnovit {file}: {error}
+	Clear the search	Vymazat hledání
+	Create	Vytvořit
+	Delete	Smazat
+	Delete this file?	Smazat tento soubor?
+	Deleted by {name}	Smazal(a) {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft smaže „{file}“ v tomto počítači a při příští synchronizaci i online.
+	DriveCraft does not delete this folder.	DriveCraft tuto složku nemaže.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft hledá názvy, a jen ve složkách, které jste otevřeli. K hledání v obsahu všech dokumentů použijte hledání v Deskworku.
+	DriveCraft gets the list…	DriveCraft načítá seznam…
+	DriveCraft has a question	DriveCraft má otázku
+	Edit in {app}	Upravit v {app}
+	Find a file	Najít soubor
+	Find a matter or file	Najít spis nebo soubor
+	Find a project or file	Najít projekt nebo soubor
+	Here	Zde
+	Keep on this computer	Ponechat v tomto počítači
+	Matters	Spisy
+	My documents	Moje dokumenty
+	New	Nový
+	New document	Nový dokument
+	New folder	Nová složka
+	New spreadsheet	Nová tabulka
+	Nothing found.	Nic nenalezeno.
+	On this computer and online	V tomto počítači a online
+	Online	Online
+	Only online. It downloads when you open it.	Jen online. Stáhne se, když ho otevřete.
+	Open the matter	Otevřít spis
+	Open the project	Otevřít projekt
+	Other storage	Jiná úložiště
+	Pin	Připnout
+	Projects	Projekty
+	Recent files	Poslední soubory
+	Recycle bin	Koš
+	Refresh	Obnovit seznam
+	Restore	Obnovit
+	Restricted matters keep their files in Paperwork, so they do not show here.	Soubory omezených spisů jsou v Paperworku, proto se zde nezobrazují.
+	Select a file to see what you can do with it.	Vyberte soubor a uvidíte, co s ním můžete dělat.
+	Sending	Odesílá se
+	Share with the client	Sdílet s klientem
+	Show in {file_manager}	Zobrazit v {file_manager}
+	Some here	Část zde
+	Sync settings	Synchronizace
+	Syncing	Synchronizuje se
+	Team documents	Dokumenty týmu
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Dokumenty kanceláře nejsou v tomto počítači. Zapněte je ve složkách tohoto účtu.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Soubory jsou stále online. Chcete je přesunout do koše? Odtud je můžete obnovit.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Soubory, které jste smazali vy nebo vaši kolegové. Koš kanceláře je pro všechny v kanceláři a koš vašich dokumentů je jen pro vás.
+	The recycle bin is empty.	Koš je prázdný.
+	The sync does not work	Synchronizace nefunguje
+	This folder has no files.	Tato složka nemá žádné soubory.
+	This folder has no page in Deskwork.	Tato složka nemá v Deskworku stránku.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Tato složka není v tomto počítači. Je možné, že ji někdo přesunul nebo smazal.
+	This name exists already. Type a different name.	Tento název už existuje. Zadejte jiný název.
+	This name is not possible. Type a different name.	Tento název není možný. Zadejte jiný název.
+	To send	K odeslání
+	Today {time}	Dnes {time}
+	Type a name.	Zadejte název.
+	Unpin	Odepnout
+	Your last change is not online yet.	Vaše poslední změna ještě není online.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} smazaný soubor je v koši.|{n} smazané soubory jsou v koši.|{n} smazaných souborů je v koši.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	V tomto počítači chybí {n} soubor, více než polovina souborů. DriveCraft ho online nesmazal. Chcete-li ho získat zpět, použijte možnost Úplná resynchronizace.|V tomto počítači chybí {n} soubory, více než polovina souborů. DriveCraft je online nesmazal. Chcete-li je získat zpět, použijte možnost Úplná resynchronizace.|V tomto počítači chybí {n} souborů, více než polovina souborů. DriveCraft je online nesmazal. Chcete-li je získat zpět, použijte možnost Úplná resynchronizace.
+@plural	{n} file is restored.|{n} files are restored.	Byl obnoven {n} soubor.|Byly obnoveny {n} soubory.|Bylo obnoveno {n} souborů.

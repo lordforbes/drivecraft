@@ -50,6 +50,7 @@ pub fn main_layout(app: &mut App, ui: &mut Ui) {
         }))
         .show(ui, |ui| {
             bidi::page(ui, |ui| match app.page.clone() {
+                Page::Files => crate::files::page(app, ui),
                 Page::Overview => overview(app, ui),
                 Page::Activity => activity(app, ui),
                 Page::Settings => settings(app, ui),
@@ -77,7 +78,11 @@ fn sidebar(app: &mut App, ui: &mut Ui) {
     });
     ui.add_space(22.0);
     ui.spacing_mut().item_spacing.y = 2.0;
+    if app.page == Page::Files {
+        return crate::files::sidebar(app, ui);
+    }
     for (page, icon, label) in [
+        (Page::Files, icons::FOLDER, t("Files")),
         (Page::Overview, icons::HOUSE, t("Overview")),
         (Page::Activity, icons::ACTIVITY, t("Activity")),
         (Page::Settings, icons::SETTINGS, t("Settings")),
@@ -744,7 +749,13 @@ fn deletes_card(app: &mut App, ui: &mut Ui, account: &Account) {
             &[("name", &account.name)],
         );
         let backend = drivecraft_core::provider(&account.provider).map_or("", |p| p.backend);
-        let text = if drivecraft_core::ondemand::has_online_trash(backend) {
+        let text = if drivecraft_core::recycle::recycles(&account.provider) {
+            t(
+                "The files are still online. Do you want to move them to the recycle bin? You can \
+               restore them from there.",
+            )
+            .to_string()
+        } else if drivecraft_core::ondemand::has_online_trash(backend) {
             tf(
                 "The files are still online. Do you want to delete them online too? \
                  {provider} keeps deleted files in its trash for some days.",

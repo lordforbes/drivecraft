@@ -26,6 +26,9 @@ pub struct Settings {
     /// Download files that the provider blocks as infected with a virus
     /// (OneDrive `av_override`, Google Drive `acknowledge_abuse`).
     pub download_blocked_files: bool,
+    /// The Files view says "Projects" and not "Matters": for a firm that works
+    /// in projects. No page changes it; the installer of a firm writes it.
+    pub projects: bool,
     /// Starts DriveCraft when the user signs in to the computer. The app
     /// registers itself only while at least one account exists. Settings
     /// from an older version get the default, true.
@@ -52,6 +55,7 @@ impl Default for Settings {
             rclone_path: String::new(),
             sync_interval_minutes: 10,
             download_blocked_files: false,
+            projects: false,
             start_at_login: true,
             check_updates: true,
             accounts_folder: None,
@@ -1207,6 +1211,7 @@ impl Account {
         if rel.ends_with(crate::ondemand::SUFFIX)
             || crate::snapshot::is_refused(&self.provider, rel)
             || crate::nas::in_system_folder(&self.provider, rel)
+            || crate::recycle::in_bin(&self.provider, rel)
         {
             return false;
         }
@@ -1242,6 +1247,9 @@ impl Account {
         // matches them at any level.
         for folder in crate::nas::system_folders(&self.provider) {
             out.push_str(&format!("- {}/**\n", escape_glob(folder)));
+        }
+        for rule in crate::recycle::filter_rules(&self.provider) {
+            out.push_str(&format!("{rule}\n"));
         }
         let blocked = self
             .blocked_files

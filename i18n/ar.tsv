@@ -541,3 +541,73 @@ unit	{n} TB	{n} ت.ب
 	Share a file…	مشاركة ملف…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	لا يمكن أن يُشارك مع عميل إلا ملف موجود في مجلد قضية ضمن مستندات المكتب.
 	Cannot open the file selection: {error}	تعذّر فتح نافذة اختيار الملف: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	سينتقل "{file}" إلى سلة المحذوفات. يمكنك استعادته من هناك.
+	A name cannot have these characters: {characters}	لا يمكن أن يحتوي الاسم على هذه الأحرف: {characters}
+	All matters	كل القضايا
+	All projects	كل المشاريع
+	Ask Legwork about it	اسأل Legwork عنه
+	Cannot delete {file}: {error}	يتعذر حذف {file}: {error}
+	Cannot move the deleted files to the recycle bin	يتعذر نقل الملفات المحذوفة إلى سلة المحذوفات
+	Cannot restore {file}: {error}	يتعذر استعادة {file}: {error}
+	Clear the search	مسح البحث
+	Create	إنشاء
+	Delete	حذف
+	Delete this file?	هل تريد حذف هذا الملف؟
+	Deleted by {name}	حذفه {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	يحذف DriveCraft الملف "{file}" من هذا الكمبيوتر، ثم عبر الإنترنت في المزامنة التالية.
+	DriveCraft does not delete this folder.	لا يحذف DriveCraft هذا المجلد.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	يبحث DriveCraft في الأسماء، وفي المجلدات التي فتحتها فقط. للبحث في محتوى كل المستندات، استخدم البحث في Deskwork.
+	DriveCraft gets the list…	يجلب DriveCraft القائمة…
+	DriveCraft has a question	لدى DriveCraft سؤال
+	Edit in {app}	تحرير في {app}
+	Find a file	ابحث عن ملف
+	Find a matter or file	ابحث عن قضية أو ملف
+	Find a project or file	ابحث عن مشروع أو ملف
+	Here	هنا
+	Keep on this computer	الإبقاء على هذا الكمبيوتر
+	Matters	القضايا
+	My documents	مستنداتي
+	New	جديد
+	New document	مستند جديد
+	New folder	مجلد جديد
+	New spreadsheet	جدول بيانات جديد
+	Nothing found.	لم يُعثر على شيء.
+	On this computer and online	على هذا الكمبيوتر وعبر الإنترنت
+	Online	عبر الإنترنت
+	Only online. It downloads when you open it.	عبر الإنترنت فقط. يُنزَّل عندما تفتحه.
+	Open the matter	فتح القضية
+	Open the project	فتح المشروع
+	Other storage	مساحات تخزين أخرى
+	Pin	تثبيت
+	Projects	المشاريع
+	Recent files	الملفات الأخيرة
+	Recycle bin	سلة المحذوفات
+	Refresh	تحديث
+	Restore	استعادة
+	Restricted matters keep their files in Paperwork, so they do not show here.	تبقى ملفات القضايا المقيّدة في Paperwork، لذلك لا تظهر هنا.
+	Select a file to see what you can do with it.	حدد ملفاً لترى ما يمكنك فعله به.
+	Sending	جارٍ الإرسال
+	Share with the client	مشاركة مع العميل
+	Show in {file_manager}	إظهار في {file_manager}
+	Some here	بعضها هنا
+	Sync settings	إعدادات المزامنة
+	Syncing	جارٍ المزامنة
+	Team documents	مستندات الفريق
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	مستندات المكتب ليست على هذا الكمبيوتر. فعّلها في مجلدات هذا الحساب.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	لا تزال الملفات على الإنترنت. هل تريد نقلها إلى سلة المحذوفات؟ يمكنك استعادتها من هناك.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	الملفات التي حذفتها أنت أو زملاؤك. سلة محذوفات المكتب لكل العاملين فيه، وسلة مستنداتك لك وحدك.
+	The recycle bin is empty.	سلة المحذوفات فارغة.
+	The sync does not work	المزامنة لا تعمل
+	This folder has no files.	لا توجد ملفات في هذا المجلد.
+	This folder has no page in Deskwork.	ليس لهذا المجلد صفحة في Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	هذا المجلد ليس على هذا الكمبيوتر. ربما نقله شخص ما أو حذفه.
+	This name exists already. Type a different name.	هذا الاسم موجود بالفعل. اكتب اسماً آخر.
+	This name is not possible. Type a different name.	لا يمكن استخدام هذا الاسم. اكتب اسماً آخر.
+	To send	بانتظار الإرسال
+	Today {time}	اليوم {time}
+	Type a name.	اكتب اسماً.
+	Unpin	إلغاء التثبيت
+	Your last change is not online yet.	آخر تغيير لك ليس على الإنترنت بعد.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} ملف محذوف في سلة المحذوفات.|{n} ملف محذوف في سلة المحذوفات.|{n} ملفان محذوفان في سلة المحذوفات.|{n} ملفات محذوفة في سلة المحذوفات.|{n} ملفاً محذوفاً في سلة المحذوفات.|{n} ملف محذوف في سلة المحذوفات.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	يوجد {n} ملف مفقود من هذا الكمبيوتر، أي أكثر من نصف الملفات. لم يحذف DriveCraft الملفات عبر الإنترنت. لاستعادتها، استخدم «إعادة مزامنة كاملة».|يوجد {n} ملف مفقود من هذا الكمبيوتر، أي أكثر من نصف الملفات. لم يحذفه DriveCraft عبر الإنترنت. لاستعادته، استخدم «إعادة مزامنة كاملة».|يوجد {n} ملفان مفقودان من هذا الكمبيوتر، أي أكثر من نصف الملفات. لم يحذفهما DriveCraft عبر الإنترنت. لاستعادتهما، استخدم «إعادة مزامنة كاملة».|توجد {n} ملفات مفقودة من هذا الكمبيوتر، أي أكثر من نصف الملفات. لم يحذفها DriveCraft عبر الإنترنت. لاستعادتها، استخدم «إعادة مزامنة كاملة».|يوجد {n} ملفاً مفقوداً من هذا الكمبيوتر، أي أكثر من نصف الملفات. لم يحذفها DriveCraft عبر الإنترنت. لاستعادتها، استخدم «إعادة مزامنة كاملة».|يوجد {n} ملف مفقود من هذا الكمبيوتر، أي أكثر من نصف الملفات. لم يحذفها DriveCraft عبر الإنترنت. لاستعادتها، استخدم «إعادة مزامنة كاملة».
+@plural	{n} file is restored.|{n} files are restored.	استُعيد {n} ملف.|استُعيد {n} ملف.|استُعيد {n} ملفان.|استُعيدت {n} ملفات.|استُعيد {n} ملفاً.|استُعيد {n} ملف.

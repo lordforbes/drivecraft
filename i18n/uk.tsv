@@ -541,3 +541,73 @@ unit	{n} TB	{n} ТБ
 	Share a file…	Поділитися файлом…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Із клієнтом можна поділитися лише файлом у папці справи в документах фірми.
 	Cannot open the file selection: {error}	Не вдалося відкрити вибір файлу: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	«{file}» потрапить у кошик. Звідти його можна відновити.
+	A name cannot have these characters: {characters}	Назва не може містити такі символи: {characters}
+	All matters	Усі справи
+	All projects	Усі проєкти
+	Ask Legwork about it	Запитати Legwork
+	Cannot delete {file}: {error}	Не вдається видалити {file}: {error}
+	Cannot move the deleted files to the recycle bin	Не вдається перемістити видалені файли в кошик
+	Cannot restore {file}: {error}	Не вдається відновити {file}: {error}
+	Clear the search	Очистити пошук
+	Create	Створити
+	Delete	Видалити
+	Delete this file?	Видалити цей файл?
+	Deleted by {name}	Видалив(ла) {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft видалить «{file}» на цьому комп’ютері, а під час наступної синхронізації — і в хмарі.
+	DriveCraft does not delete this folder.	DriveCraft не видаляє цю папку.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft шукає назви, і лише в папках, які ви відкривали. Щоб шукати у вмісті всіх документів, скористайтеся пошуком у Deskwork.
+	DriveCraft gets the list…	DriveCraft отримує список…
+	DriveCraft has a question	DriveCraft має запитання
+	Edit in {app}	Редагувати в {app}
+	Find a file	Знайти файл
+	Find a matter or file	Знайти справу або файл
+	Find a project or file	Знайти проєкт або файл
+	Here	Тут
+	Keep on this computer	Залишити на цьому комп’ютері
+	Matters	Справи
+	My documents	Мої документи
+	New	Новий
+	New document	Новий документ
+	New folder	Нова папка
+	New spreadsheet	Нова таблиця
+	Nothing found.	Нічого не знайдено.
+	On this computer and online	На цьому комп’ютері та в хмарі
+	Online	У хмарі
+	Only online. It downloads when you open it.	Лише в хмарі. Файл завантажиться, коли ви його відкриєте.
+	Open the matter	Відкрити справу
+	Open the project	Відкрити проєкт
+	Other storage	Інші сховища
+	Pin	Закріпити
+	Projects	Проєкти
+	Recent files	Останні файли
+	Recycle bin	Кошик
+	Refresh	Оновити
+	Restore	Відновити
+	Restricted matters keep their files in Paperwork, so they do not show here.	Файли справ з обмеженим доступом зберігаються в Paperwork, тому тут їх немає.
+	Select a file to see what you can do with it.	Виберіть файл, щоб побачити, що з ним можна зробити.
+	Sending	Надсилається
+	Share with the client	Поділитися з клієнтом
+	Show in {file_manager}	Показати у {file_manager}
+	Some here	Частково тут
+	Sync settings	Синхронізація
+	Syncing	Синхронізується
+	Team documents	Документи команди
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Документів фірми немає на цьому комп’ютері. Увімкніть їх у папках цього облікового запису.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Файли досі в хмарі. Перемістити їх у кошик? Звідти їх можна відновити.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Файли, які видалили ви або ваші колеги. Кошик фірми спільний для всіх у фірмі, а кошик ваших документів — лише для вас.
+	The recycle bin is empty.	Кошик порожній.
+	The sync does not work	Синхронізація не працює
+	This folder has no files.	У цій папці немає файлів.
+	This folder has no page in Deskwork.	Ця папка не має сторінки в Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Цієї папки немає на цьому комп’ютері. Можливо, хтось перемістив або видалив її.
+	This name exists already. Type a different name.	Така назва вже є. Введіть іншу назву.
+	This name is not possible. Type a different name.	Така назва неможлива. Введіть іншу назву.
+	To send	До надсилання
+	Today {time}	Сьогодні {time}
+	Type a name.	Введіть назву.
+	Unpin	Відкріпити
+	Your last change is not online yet.	Вашої останньої зміни ще немає в хмарі.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} видалений файл у кошику.|{n} видалені файли в кошику.|{n} видалених файлів у кошику.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	На цьому комп’ютері бракує {n} файлу — це більше половини файлів. DriveCraft не видалив його в хмарі. Щоб повернути його, скористайтеся пунктом «Повна ресинхронізація».|На цьому комп’ютері бракує {n} файлів — це більше половини файлів. DriveCraft не видалив їх у хмарі. Щоб повернути їх, скористайтеся пунктом «Повна ресинхронізація».|На цьому комп’ютері бракує {n} файлів — це більше половини файлів. DriveCraft не видалив їх у хмарі. Щоб повернути їх, скористайтеся пунктом «Повна ресинхронізація».
+@plural	{n} file is restored.|{n} files are restored.	Відновлено {n} файл.|Відновлено {n} файли.|Відновлено {n} файлів.

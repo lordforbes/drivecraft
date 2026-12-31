@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Udostępnij plik…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Klientowi można udostępnić tylko plik z folderu sprawy w dokumentach firmy.
 	Cannot open the file selection: {error}	Nie można otworzyć wyboru pliku: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	„{file}” trafi do kosza. Możesz przywrócić plik z kosza.
+	A name cannot have these characters: {characters}	Nazwa nie może zawierać tych znaków: {characters}
+	All matters	Wszystkie sprawy
+	All projects	Wszystkie projekty
+	Ask Legwork about it	Zapytaj Legwork
+	Cannot delete {file}: {error}	Nie można usunąć {file}: {error}
+	Cannot move the deleted files to the recycle bin	Nie można przenieść usuniętych plików do kosza
+	Cannot restore {file}: {error}	Nie można przywrócić {file}: {error}
+	Clear the search	Wyczyść wyszukiwanie
+	Create	Utwórz
+	Delete	Usuń
+	Delete this file?	Usunąć ten plik?
+	Deleted by {name}	Usunięto przez: {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft usunie „{file}” na tym komputerze, a przy następnej synchronizacji także w chmurze.
+	DriveCraft does not delete this folder.	DriveCraft nie usuwa tego folderu.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft znajduje nazwy, i tylko w otwartych wcześniej folderach. Aby szukać w treści wszystkich dokumentów, użyj wyszukiwania w Deskwork.
+	DriveCraft gets the list…	DriveCraft pobiera listę…
+	DriveCraft has a question	DriveCraft ma pytanie
+	Edit in {app}	Edytuj w {app}
+	Find a file	Znajdź plik
+	Find a matter or file	Znajdź sprawę lub plik
+	Find a project or file	Znajdź projekt lub plik
+	Here	Tutaj
+	Keep on this computer	Zachowaj na tym komputerze
+	Matters	Sprawy
+	My documents	Moje dokumenty
+	New	Nowy
+	New document	Nowy dokument
+	New folder	Nowy folder
+	New spreadsheet	Nowy arkusz
+	Nothing found.	Nic nie znaleziono.
+	On this computer and online	Na tym komputerze i w chmurze
+	Online	W chmurze
+	Only online. It downloads when you open it.	Tylko w chmurze. Plik pobierze się po otwarciu.
+	Open the matter	Otwórz sprawę
+	Open the project	Otwórz projekt
+	Other storage	Inne miejsca
+	Pin	Przypnij
+	Projects	Projekty
+	Recent files	Ostatnie pliki
+	Recycle bin	Kosz
+	Refresh	Odśwież
+	Restore	Przywróć
+	Restricted matters keep their files in Paperwork, so they do not show here.	Pliki spraw zastrzeżonych są w Paperwork, dlatego nie ma ich tutaj.
+	Select a file to see what you can do with it.	Wybierz plik, aby zobaczyć, co możesz z nim zrobić.
+	Sending	Wysyłanie
+	Share with the client	Udostępnij klientowi
+	Show in {file_manager}	Pokaż w {file_manager}
+	Some here	Częściowo tutaj
+	Sync settings	Synchronizacja
+	Syncing	Synchronizowanie
+	Team documents	Dokumenty zespołu
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Dokumentów kancelarii nie ma na tym komputerze. Włącz je w folderach tego konta.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Pliki są nadal w chmurze. Czy chcesz przenieść je do kosza? Możesz je stamtąd przywrócić.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Pliki usunięte przez Ciebie lub współpracowników. Kosz kancelarii widzą wszyscy w kancelarii, a kosz Twoich dokumentów tylko Ty.
+	The recycle bin is empty.	Kosz jest pusty.
+	The sync does not work	Synchronizacja nie działa
+	This folder has no files.	W tym folderze nie ma plików.
+	This folder has no page in Deskwork.	Ten folder nie ma strony w Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Tego folderu nie ma na tym komputerze. Możliwe, że ktoś go przeniósł lub usunął.
+	This name exists already. Type a different name.	Ta nazwa już istnieje. Wpisz inną nazwę.
+	This name is not possible. Type a different name.	Ta nazwa nie jest możliwa. Wpisz inną nazwę.
+	To send	Do wysłania
+	Today {time}	Dzisiaj {time}
+	Type a name.	Wpisz nazwę.
+	Unpin	Odepnij
+	Your last change is not online yet.	Twojej ostatniej zmiany nie ma jeszcze w chmurze.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} usunięty plik jest w koszu.|{n} usunięte pliki są w koszu.|{n} usuniętych plików jest w koszu.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	Na tym komputerze brakuje {n} pliku, czyli ponad połowy plików. DriveCraft nie usunął go w chmurze. Aby go odzyskać, użyj opcji Pełna resynchronizacja.|Na tym komputerze brakuje {n} plików, czyli ponad połowy plików. DriveCraft nie usunął ich w chmurze. Aby je odzyskać, użyj opcji Pełna resynchronizacja.|Na tym komputerze brakuje {n} plików, czyli ponad połowy plików. DriveCraft nie usunął ich w chmurze. Aby je odzyskać, użyj opcji Pełna resynchronizacja.
+@plural	{n} file is restored.|{n} files are restored.	Przywrócono {n} plik.|Przywrócono {n} pliki.|Przywrócono {n} plików.

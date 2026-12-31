@@ -51,6 +51,9 @@ pub enum Cmd {
     /// Another folder for the account.
     SetFolder(String, PathBuf),
     SignInAgain(String),
+    ListDeleted(String),
+    Restore(String, Vec<String>),
+    Delete(String, Vec<String>),
     CancelSignIn,
     /// The upload and the download limit, in KiB for each second.
     SetLimits(u64, u64),
@@ -62,6 +65,9 @@ impl From<Cmd> for Command {
             Cmd::Confirm(id) => Command::ConfirmSelection(id),
             Cmd::Sync(id) => Command::SyncAccount(id),
             Cmd::SignInAgain(id) => Command::SignInAgain(id),
+            Cmd::ListDeleted(id) => Command::ListDeleted(id),
+            Cmd::Delete(account, files) => Command::DeleteFiles { account, files },
+            Cmd::Restore(account, files) => Command::RestoreDeleted { account, files },
             Cmd::CancelSignIn => Command::CancelSignIn,
             Cmd::SetLimits(upload, download) => Command::UpdatePrefs(Prefs {
                 upload_limit_kib: upload,
@@ -125,6 +131,8 @@ pub enum Ev {
     Opened(PathBuf),
     /// Files that a sync changed: the kind and the path.
     Changed(Vec<(String, String)>),
+    /// The files in the recycle bins: the path in the bin, and the first path.
+    Deleted(Vec<(String, String)>),
     /// The number of accounts after a change of the settings.
     Accounts(usize),
 }
@@ -142,6 +150,13 @@ fn event(ev: Event) -> Option<Ev> {
             changes
                 .into_iter()
                 .map(|c| (format!("{:?}", c.kind), c.path))
+                .collect(),
+        ),
+        Event::DeletedFiles { result, .. } => Ev::Deleted(
+            result
+                .unwrap()
+                .into_iter()
+                .map(|d| (d.in_bin, d.path))
                 .collect(),
         ),
         Event::Settings(s) => Ev::Accounts(s.accounts.len()),

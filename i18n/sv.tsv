@@ -541,3 +541,73 @@ unit	{n} TB	{n} TB
 	Share a file…	Dela en fil…
 	Only a file in a matter folder of the firm's documents can be shared with a client.	Bara en fil i en ärendemapp i byråns dokument kan delas med en klient.
 	Cannot open the file selection: {error}	Det går inte att öppna filvalet: {error}
+	"{file}" goes to the recycle bin. You can restore it from there.	"{file}" hamnar i papperskorgen. Du kan återställa filen därifrån.
+	A name cannot have these characters: {characters}	Ett namn får inte ha dessa tecken: {characters}
+	All matters	Alla ärenden
+	All projects	Alla projekt
+	Ask Legwork about it	Fråga Legwork om den
+	Cannot delete {file}: {error}	Kan inte ta bort {file}: {error}
+	Cannot move the deleted files to the recycle bin	Kan inte flytta de borttagna filerna till papperskorgen
+	Cannot restore {file}: {error}	Kan inte återställa {file}: {error}
+	Clear the search	Rensa sökningen
+	Create	Skapa
+	Delete	Ta bort
+	Delete this file?	Ta bort den här filen?
+	Deleted by {name}	Borttagen av {name}
+	DriveCraft deletes "{file}" on this computer, and online at the next sync.	DriveCraft tar bort "{file}" på den här datorn, och online vid nästa synkronisering.
+	DriveCraft does not delete this folder.	DriveCraft tar inte bort den här mappen.
+	DriveCraft finds names, and only in the folders that you opened. To search in the content of all documents, use the search in Deskwork.	DriveCraft hittar namn, och bara i de mappar som du har öppnat. Använd sökningen i Deskwork för att söka i innehållet i alla dokument.
+	DriveCraft gets the list…	DriveCraft hämtar listan…
+	DriveCraft has a question	DriveCraft har en fråga
+	Edit in {app}	Redigera i {app}
+	Find a file	Hitta en fil
+	Find a matter or file	Hitta ett ärende eller en fil
+	Find a project or file	Hitta ett projekt eller en fil
+	Here	Här
+	Keep on this computer	Behåll på den här datorn
+	Matters	Ärenden
+	My documents	Mina dokument
+	New	Ny
+	New document	Nytt dokument
+	New folder	Ny mapp
+	New spreadsheet	Nytt kalkylblad
+	Nothing found.	Inget hittades.
+	On this computer and online	På den här datorn och online
+	Online	Online
+	Only online. It downloads when you open it.	Bara online. Filen laddas ned när du öppnar den.
+	Open the matter	Öppna ärendet
+	Open the project	Öppna projektet
+	Other storage	Annan lagring
+	Pin	Fäst
+	Projects	Projekt
+	Recent files	Senaste filer
+	Recycle bin	Papperskorg
+	Refresh	Uppdatera
+	Restore	Återställ
+	Restricted matters keep their files in Paperwork, so they do not show here.	Filer i begränsade ärenden finns i Paperwork och visas därför inte här.
+	Select a file to see what you can do with it.	Välj en fil för att se vad du kan göra med den.
+	Sending	Skickar
+	Share with the client	Dela med klienten
+	Show in {file_manager}	Visa i {file_manager}
+	Some here	Delvis här
+	Sync settings	Synkronisering
+	Syncing	Synkroniserar
+	Team documents	Teamets dokument
+	The documents of the firm are not on this computer. Switch them on in the folders of this account.	Firmans dokument finns inte på den här datorn. Slå på dem i mapparna för det här kontot.
+	The files are still online. Do you want to move them to the recycle bin? You can restore them from there.	Filerna finns kvar online. Vill du flytta dem till papperskorgen? Du kan återställa dem därifrån.
+	The files that you or your colleagues deleted. The bin of the firm is for all people of the firm, and the bin of your documents is only for you.	Filerna som du eller dina kollegor har tagit bort. Firmans papperskorg är för alla på firman, och papperskorgen för dina dokument är bara för dig.
+	The recycle bin is empty.	Papperskorgen är tom.
+	The sync does not work	Synkroniseringen fungerar inte
+	This folder has no files.	Den här mappen har inga filer.
+	This folder has no page in Deskwork.	Den här mappen har ingen sida i Deskwork.
+	This folder is not on this computer. It is possible that a person moved or deleted it.	Den här mappen finns inte på den här datorn. Någon kan ha flyttat eller tagit bort den.
+	This name exists already. Type a different name.	Namnet finns redan. Skriv ett annat namn.
+	This name is not possible. Type a different name.	Namnet är inte möjligt. Skriv ett annat namn.
+	To send	Ska skickas
+	Today {time}	I dag {time}
+	Type a name.	Skriv ett namn.
+	Unpin	Lossa
+	Your last change is not online yet.	Din senaste ändring är inte online ännu.
+@plural	{n} deleted file is in the recycle bin.|{n} deleted files are in the recycle bin.	{n} borttagen fil finns i papperskorgen.|{n} borttagna filer finns i papperskorgen.
+@plural	{n} file is missing on this computer, more than half of the files. DriveCraft did not delete it online. To get it back, use Full resync.|{n} files are missing on this computer, more than half of the files. DriveCraft did not delete them online. To get them back, use Full resync.	{n} fil saknas på den här datorn, mer än hälften av filerna. DriveCraft har inte tagit bort den online. Använd Fullständig omsynkronisering för att få tillbaka den.|{n} filer saknas på den här datorn, mer än hälften av filerna. DriveCraft har inte tagit bort dem online. Använd Fullständig omsynkronisering för att få tillbaka dem.
+@plural	{n} file is restored.|{n} files are restored.	{n} fil är återställd.|{n} filer är återställda.

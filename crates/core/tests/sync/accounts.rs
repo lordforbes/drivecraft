@@ -222,7 +222,8 @@ fn real(provider: &str, scenario: Scenario) {
     scenario(Case {
         d: Drive::real(provider, &config),
         times: provider != "mega",
-        trash: matches!(provider, "onedrive" | "dropbox" | "mega"),
+        trash: matches!(provider, "onedrive" | "dropbox" | "mega")
+            || drivecraft_core::recycle::recycles(provider),
         letter_case: true,
         two_names: !matches!(provider, "onedrive" | "dropbox" | "koofr"),
         emoji: provider != "koofr",
