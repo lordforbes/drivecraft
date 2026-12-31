@@ -231,8 +231,15 @@ fn the_actions_of_a_file_go_to_the_engine() {
     ));
     // A file that is only online downloads first, one time.
     click(&mut h, "Bundle Harper v Penrose.pdf, Online");
+    // "Edit in PdfCraft" on a computer that has it.
+    let bundle = item(
+        &harper("Bundle Harper v Penrose.pdf"),
+        Some(1),
+        1,
+        Place::Online,
+    );
     for _ in 0..2 {
-        click(&mut h, "Open");
+        click(&mut h, &open_label(&bundle));
     }
     let opened = |c: &Command| matches!(c, Command::OpenPlaceholder(_));
     assert_eq!(commands.try_iter().filter(opened).count(), 1);
