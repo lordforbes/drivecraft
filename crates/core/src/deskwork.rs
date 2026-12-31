@@ -11,7 +11,8 @@
 //! (tested with Stalwart 1.2.4 and rclone v1.76.1). With `owncloud`, rclone
 //! reads the time of each file (precision 1 s), so `computer_wins` stays
 //! false. Stalwart keeps its own time of an upload, not the time of this
-//! computer: the next sync then gets the same file back once.
+//! computer, so `Engine::correct_upload_times` gives that time to the local file
+//! and to the lists of bisync after each upload (`keeps_own_times`).
 //!
 //! The person signs in with their email address and an app password of
 //! the server. WebDAV has no session, so the app password stays in the
@@ -26,6 +27,15 @@ const FILES: &str = "/dav/file/";
 /// The text of Stalwart when it refuses the user or the app password (HTTP
 /// 401: "You have to authenticate first."), in lower case.
 pub const REFUSED: &str = "you have to authenticate first";
+
+/// True for a provider whose server gives each upload its own time, and not
+/// the time of the file on this computer. bisync does not know that: it writes
+/// the time of this computer in its list, so at the next sync the file looks
+/// changed online too.
+pub fn keeps_own_times(provider: &str) -> bool {
+    crate::providers::provider(provider)
+        .is_some_and(|p| matches!(p.sign_in, crate::providers::SignIn::Deskwork { .. }))
+}
 
 /// The address of a Deskwork server, as `https://host[:port]` without a
 /// slash at the end: the same rules as a Nextcloud server address, but

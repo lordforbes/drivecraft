@@ -1,7 +1,8 @@
 //! The tray icon (the menu bar icon on macOS).
 //!
 //! - A left click opens the DriveCraft window, or hides it when it is in front.
-//! - A right click shows a menu: status, Sync now, Open DriveCraft folder, Quit.
+//! - A right click shows a menu: status, Sync now, Open DriveCraft folder,
+//!   About DriveCraft, Quit.
 //!
 //! macOS and Windows use the `tray-icon` crate. Linux uses `ksni`: a
 //! StatusNotifierItem on D-Bus, without GTK. KDE Plasma, Cinnamon, XFCE,
@@ -9,9 +10,11 @@
 //! the AppIndicator extension. Without a tray, `create` returns an error,
 //! and DriveCraft works without a tray.
 
+use std::sync::Arc;
 use std::sync::mpsc::Sender;
 
-use eframe::egui;
+/// Wakes the UI thread after an action (`wake::Wake::callback`).
+pub type Wake = Arc<dyn Fn() + Send + Sync>;
 
 // On other systems, nothing sends these actions, because there is no tray.
 #[cfg_attr(
@@ -25,6 +28,8 @@ pub enum TrayAction {
     Open,
     SyncNow,
     OpenDrive,
+    /// Show the window with the About dialog.
+    About,
     Quit,
 }
 
@@ -37,8 +42,9 @@ pub enum TrayState {
 }
 
 /// True when DriveCraft can hide its window and show it again from the
-/// tray. On Linux, winit cannot hide a window on Wayland, so there the
-/// window stays open, and closing it stops DriveCraft.
+/// tray. On Linux, winit cannot hide a window on Wayland. There, closing the
+/// window destroys it, the process continues without a window
+/// (`App::run_without_window`), and the tray opens a new window.
 pub fn hides_window() -> bool {
     #[cfg(target_os = "linux")]
     {
@@ -97,7 +103,7 @@ mod imp {
         Icon::from_rgba(rgba.pixels, rgba.size, rgba.size).expect("valid tray icon")
     }
 
-    pub fn create(ctx: egui::Context, tx: Sender<TrayAction>) -> Result<Tray, String> {
+    pub fn create(wake: Wake, tx: Sender<TrayAction>) -> Result<Tray, String> {
         let item = |id: &str, english: &'static str| {
             (MenuItem::with_id(id, t(english), true, None), english)
         };
@@ -105,6 +111,7 @@ mod imp {
         let status = MenuItem::with_id("status", t("Starting…"), false, None);
         let sync = item("sync", later("Sync now"));
         let drive = item("drive", later("Open DriveCraft folder"));
+        let about = item("about", later("About DriveCraft"));
         let quit = item("quit", later("Quit DriveCraft"));
         let menu = Menu::new();
         menu.append_items(&[
@@ -114,6 +121,7 @@ mod imp {
             &sync.0,
             &drive.0,
             &PredefinedMenuItem::separator(),
+            &about.0,
             &quit.0,
         ])
         .map_err(|e| e.to_string())?;
@@ -129,7 +137,7 @@ mod imp {
         let builder = builder.with_icon(icon_for(TrayState::Idle));
         let icon = builder.build().map_err(|e| e.to_string())?;
 
-        let (tx1, ctx1) = (tx.clone(), ctx.clone());
+        let (tx1, wake1) = (tx.clone(), wake.clone());
         TrayIconEvent::set_event_handler(Some(move |event: TrayIconEvent| {
             if let TrayIconEvent::Click {
                 button: MouseButton::Left,
@@ -138,25 +146,26 @@ mod imp {
             } = event
             {
                 let _ = tx1.send(TrayAction::Toggle);
-                ctx1.request_repaint();
+                wake1();
             }
         }));
-        MenuEvent::set_event_handler(Some(move |event: MenuEvent| {
+        MenuEvent::set_event_handler(Some(std::sync::Arc::new(move |event: MenuEvent| {
             let action = match event.id.0.as_str() {
                 "open" => TrayAction::Open,
                 "sync" => TrayAction::SyncNow,
                 "drive" => TrayAction::OpenDrive,
+                "about" => TrayAction::About,
                 "quit" => TrayAction::Quit,
                 _ => return,
             };
             let _ = tx.send(action);
-            ctx.request_repaint();
-        }));
+            wake();
+        })));
 
         Ok(Tray {
             icon,
             status,
-            items: vec![open, sync, drive, quit],
+            items: vec![open, sync, drive, about, quit],
             shown: None,
             language: i18n::language(),
         })
@@ -208,7 +217,7 @@ mod imp {
     /// The data of the tray item. ksni reads it on its own thread.
     struct Item {
         tx: Sender<TrayAction>,
-        ctx: egui::Context,
+        wake: Wake,
         icon: Vec<Icon>,
         status: String,
     }
@@ -216,7 +225,7 @@ mod imp {
     impl Item {
         fn send(&self, action: TrayAction) {
             let _ = self.tx.send(action);
-            self.ctx.request_repaint();
+            (self.wake)();
         }
     }
 
@@ -289,15 +298,16 @@ mod imp {
                 item(t("Sync now"), TrayAction::SyncNow),
                 item(t("Open DriveCraft folder"), TrayAction::OpenDrive),
                 MenuItem::Separator,
+                item(t("About DriveCraft"), TrayAction::About),
                 item(t("Quit DriveCraft"), TrayAction::Quit),
             ]
         }
     }
 
-    pub fn create(ctx: egui::Context, tx: Sender<TrayAction>) -> Result<Tray, String> {
+    pub fn create(wake: Wake, tx: Sender<TrayAction>) -> Result<Tray, String> {
         let item = Item {
             tx,
-            ctx,
+            wake,
             icon: icon_for(TrayState::Idle),
             status: t("Starting…").into(),
         };
@@ -353,7 +363,7 @@ mod imp {
 
     pub struct Tray;
 
-    pub fn create(_ctx: egui::Context, _tx: Sender<TrayAction>) -> Result<Tray, String> {
+    pub fn create(_wake: Wake, _tx: Sender<TrayAction>) -> Result<Tray, String> {
         Err("the tray icon is not available on this platform yet".into())
     }
 

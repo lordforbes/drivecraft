@@ -10,6 +10,43 @@
 # Write each translation from the plain meaning of the English text. Do not copy the
 # translations of other products.
 
+	App password	Sovellussalasana
+	Cannot connect the account. Check the server address and the port.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite ja portti.
+	Cannot connect the account. Check the server address, the port, and the shared folder.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite, portti ja jaettu kansio.
+	Cannot connect the account. Check the server address.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite.
+	Cannot restore the old port: {error}	Vanhaa porttia ei voi palauttaa: {error}
+	DriveCraft keeps the password on this computer	DriveCraft säilyttää salasanan tällä tietokoneella
+	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synkronoi vain tämän jaetun kansion tai sen sisällä olevan kansion, esimerkiksi {example}. Jos sen sisällä olevaa kansiota ei ole, DriveCraft luo sen.
+	Email address	Sähköpostiosoite
+	New port (only if the server moved)	Uusi portti (vain jos palvelin on siirtynyt)
+	Port (only if it is not the default)	Portti (vain jos se ei ole oletus)
+	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB:ssä ei ole kirjautumisistuntoa, joten rclone tarvitsee salasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sitä. DriveCraftilla ei ole palvelinta, joten mitään ei lähetetä DriveCraftille.
+	Shared folder	Jaettu kansio
+	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork-palvelin ei hyväksy sovellussalasanaa. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
+	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Tilin "{name}" Deskwork-palvelin ei hyväksy sovellussalasanaa. Jatka synkronointia kirjautumalla uudelleen.
+	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS ei hyväksy salasanaa. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
+	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	Tilin "{name}" NAS ei hyväksy salasanaa. Jatka synkronointia kirjautumalla uudelleen.
+	The address of the Deskwork mail server, for example mail.firm.example.	Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example.
+	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	SFTP-palvelimesi osoite, esimerkiksi sftp.example.com tai 192.168.1.20.
+	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	NAS-laitteesi nimi tai IP-osoite, esimerkiksi nas.local tai 192.168.1.20.
+	The port is not valid.	Portti ei kelpaa.
+	Type a port from 1 to 65535.	Kirjoita portti väliltä 1–65535.
+	Type the user name and the password.	Kirjoita käyttäjätunnus ja salasana.
+	Type your email address and the app password.	Kirjoita sähköpostiosoitteesi ja sovellussalasana.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Käytä NAS-laitteen käyttäjää, jolla on pääsy jaettuun kansioon. SMB:n on oltava päällä: Control Panel > File Services > SMB.
+	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Käytä NAS-laitteen käyttäjää, jolla on pääsy jaettuun kansioon. SMB:n on oltava päällä: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Käytä työsähköpostiosoitettasi ja Deskwork-palvelimen sovellussalasanaa. Tämän tietokoneen on yllettävä palvelimelle, esimerkiksi toimiston VPN:n kautta.
+	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV:ssa ei ole kirjautumisistuntoa, joten rclone tarvitsee sovellussalasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sen. Lopeta tämän tietokoneen pääsy poistamalla sovellussalasana Deskwork-palvelimelta.
+	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	ei yhteyttä NAS-laitteeseen. Tarkista osoite ja portti sekä se, että SMB on päällä NAS-laitteen asetuksissa
+	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	ei yhteyttä palvelimeen. Tarkista palvelimen osoite ja että tämä tietokone ylettää siihen (esimerkiksi toimiston VPN:n kautta)
+	the NAS did not accept the user name or the password	NAS ei hyväksynyt käyttäjätunnusta tai salasanaa
+	the NAS was not found. Check the server address	NAS-laitetta ei löytynyt. Tarkista palvelimen osoite
+	the server did not accept the email address or the app password	palvelin ei hyväksynyt sähköpostiosoitetta tai sovellussalasanaa
+	the server was not found. Check the server address	palvelinta ei löytynyt. Tarkista palvelimen osoite
+	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	jaettua kansiota ei ole NAS-laitteessa. Kirjoita jaetun kansion nimi, esimerkiksi home tai photo
+	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	tässä osoitteessa ei ole Deskwork-tiedostoja. Kirjoita Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example
+	this user has no permission to read the shared folder	tällä käyttäjällä ei ole oikeutta lukea jaettua kansiota
+	{provider} does not use a shared folder.	{provider} ei käytä jaettua kansiota.
 @id	language.name	Suomi
 	"{folder}" is now only online.	"{folder}" on nyt vain verkossa.
 	"{name}" is a new folder on this computer. It does not sync until you select it in Overview.	"{name}" on uusi kansio tällä tietokoneella. Se ei synkronoidu, ennen kuin valitset sen sivulla Yleiskatsaus.
@@ -31,12 +68,10 @@
 	Appearance	Ulkoasu
 	Apple ID	Apple ID
 	Apple shows a code on your iPhone, iPad, or Mac. Type the code here. If you have no device, type sms to get the code in a text message.	Apple näyttää koodin iPhonessa, iPadissa tai Macissa. Kirjoita koodi tähän. Jos sinulla ei ole laitetta, kirjoita sms, niin saat koodin tekstiviestinä.
-	Apply	Käytä
 	Bucket, and a folder in it if you want	Bucket ja halutessasi sen kansio
 	Cancel	Peruuta
 	Cannot change the start at login: {error}	Käynnistystä kirjautuessa ei voi muuttaa: {error}
-	Cannot connect the account. Check the server address and the port.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite ja portti.
-	Cannot connect the account. Check the server address, the port, and the shared folder.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite, portti ja jaettu kansio.
+	Cannot open the folder selection: {error}	Kansion valintaa ei voi avata: {error}
 	Cannot connect the account. Check the server address, the region, and the bucket.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite, alue ja bucket.
 	Cannot connect the account. The folder on the server is not valid.	Tiliä ei voi yhdistää. Palvelimen kansio ei kelpaa.
 	Cannot connect the account. The server address is not valid.	Tiliä ei voi yhdistää. Palvelimen osoite ei kelpaa.
@@ -46,62 +81,50 @@
 	Cannot copy "{file}": {reason}	Kohdetta "{file}" ei voi kopioida: {reason}
 	Cannot limit the access to the rclone file {file}: {error}	rclone-tiedoston {file} käyttöä ei voi rajoittaa: {error}
 	Cannot restore the old keys: {error}	Vanhoja avaimia ei voi palauttaa: {error}
-	Cannot restore the old port: {error}	Vanhaa porttia ei voi palauttaa: {error}
+	Cannot set the speed limit: {error}	Nopeusrajaa ei voi asettaa: {error}
 	Client ID	Asiakastunnus
 	Client secret	Asiakassalaisuus
+	Download limit	Latausraja
 	DriveCraft keeps the client secret on this computer	DriveCraft säilyttää asiakassalaisuuden tällä tietokoneella
 	DriveCraft keeps the key on this computer	DriveCraft säilyttää avaimen tällä tietokoneella
 	DriveCraft keeps the keys on this computer	DriveCraft säilyttää avaimet tällä tietokoneella
-	DriveCraft keeps the password on this computer	DriveCraft säilyttää salasanan tällä tietokoneella
 	DriveCraft signs in with a Google app of your own. Make the app one time in Google Cloud, with these steps. Only you use the app, so Google does not review it.	DriveCraft kirjautuu omalla Google-sovelluksellasi. Luo sovellus kerran Google Cloudissa näillä vaiheilla. Vain sinä käytät sovellusta, joten Google ei tarkista sitä.
 	DriveCraft syncs only this folder. If the folder does not exist, DriveCraft makes it. Type a folder in your home folder, for example Documents, or a full path that starts with /.	DriveCraft synkronoi vain tämän kansion. Jos kansiota ei ole, DriveCraft luo sen. Kirjoita kansio kotikansiossasi, esimerkiksi Documents, tai koko polku, joka alkaa merkillä /.
-	DriveCraft syncs only this shared folder, or a folder in it, for example {example}. If the folder in it does not exist, DriveCraft makes it.	DriveCraft synkronoi vain tämän jaetun kansion tai sen sisällä olevan kansion, esimerkiksi {example}. Jos sen sisällä olevaa kansiota ei ole, DriveCraft luo sen.
 	DriveCraft syncs the filesystem of pixeldrain. It needs the Prepaid plan or a Pro subscription. Make an API key on the website of pixeldrain, then paste it here.	DriveCraft synkronoi pixeldrainin tiedostojärjestelmän. Se vaatii Prepaid-paketin tai Pro-tilauksen. Luo API-avain pixeldrainin verkkosivustolla ja liitä se tähän.
 	Folder on the server	Kansio palvelimella
 	How to make a Google app	Näin luot Google-sovelluksen
 	Make a new project in Google Cloud, for example "DriveCraft".	Luo uusi projekti Google Cloudissa, esimerkiksi ”DriveCraft”.
 	Make an API key	Luo API-avain
 	Make an OAuth client of the type "Desktop app". Copy its client ID and its client secret.	Luo OAuth-asiakas, jonka tyyppi on ”Työpöytäsovellus”. Kopioi sen asiakastunnus ja asiakassalaisuus.
-	New port (only if the server moved)	Uusi portti (vain jos palvelin on siirtynyt)
-	no connection to the NAS. Check the address and the port, and that SMB is on in the settings of the NAS	ei yhteyttä NAS-laitteeseen. Tarkista osoite ja portti sekä se, että SMB on päällä NAS-laitteen asetuksissa
+	MB/s	Mt/s
 	Open the page	Avaa sivu
 	Paste them below, and click Sign in. Google shows that it did not verify the app: this is correct, because you made it. Click "Advanced", then the name of your app.	Liitä ne alle ja napsauta Kirjaudu. Google näyttää, ettei se ole vahvistanut sovellusta: tämä on oikein, koska loit sen itse. Napsauta ”Lisäasetukset” ja sitten sovelluksesi nimeä.
-	Port (only if it is not the default)	Portti (vain jos se ei ole oletus)
 	Publish the app. If you do not publish it, Google ends the sign-in after 7 days.	Julkaise sovellus. Jos et julkaise sitä, Google lopettaa kirjautumisen 7 päivän kuluttua.
 	Region (only if your provider needs it)	Alue (vain jos palveluntarjoaja vaatii sen)
 	S3 has no sign-in session, so rclone needs the keys for each sync. They stay in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	S3:ssa ei ole kirjautumisistuntoa, joten rclone tarvitsee avaimet jokaisessa synkronoinnissa. Ne pysyvät DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sen. DriveCraftilla ei ole palvelinta, joten mitään ei lähetetä DriveCraftille.
 	Secret access key	Salainen käyttöavain
 	Select the new project at the top of the page. Then enable the Google Drive API.	Valitse uusi projekti sivun yläreunasta. Ota sitten Google Drive API käyttöön.
-	Shared folder	Jaettu kansio
-	SMB has no sign-in session, so rclone needs the password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. DriveCraft has no server, so nothing goes to DriveCraft.	SMB:ssä ei ole kirjautumisistuntoa, joten rclone tarvitsee salasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sitä. DriveCraftilla ei ole palvelinta, joten mitään ei lähetetä DriveCraftille.
 	Start the Google Auth Platform. Type an app name and your email, and select "External" as the audience.	Käynnistä Google Auth Platform. Kirjoita sovelluksen nimi ja sähköpostiosoitteesi, ja valitse yleisöksi ”Ulkoinen”.
-	The address of your SFTP server, for example sftp.example.com or 192.168.1.20.	SFTP-palvelimesi osoite, esimerkiksi sftp.example.com tai 192.168.1.20.
+	Sync only this account now	Synkronoi vain tämä tili nyt
+	Syncs only this account. The other accounts sync at the interval in Settings.	Synkronoi vain tämän tilin. Muut tilit synkronoidaan Asetuksissa valitulla välillä.
 	The API key does not work. The sync of this account waits until you sign in again with a new key.	API-avain ei toimi. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen uudella avaimella.
 	The API key of "{name}" does not work. Sign in again with a new key to continue the sync.	Tilin "{name}" API-avain ei toimi. Jatka synkronointia kirjautumalla uudelleen uudella avaimella.
 	The access key does not work. The sync of this account waits until you sign in again with a new key.	Käyttöavain ei toimi. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen uudella avaimella.
 	The access key of "{name}" does not work. Sign in again with a new key to continue the sync.	Tilin "{name}" käyttöavain ei toimi. Jatka synkronointia kirjautumalla uudelleen uudella avaimella.
 	The client ID or the client secret is not valid.	Asiakastunnus tai asiakassalaisuus ei kelpaa.
-	The name or the IP address of your NAS, for example nas.local or 192.168.1.20.	NAS-laitteesi nimi tai IP-osoite, esimerkiksi nas.local tai 192.168.1.20.
-	the NAS did not accept the user name or the password	NAS ei hyväksynyt käyttäjätunnusta tai salasanaa
-	The NAS does not accept the password. The sync of this account waits until you sign in again.	NAS ei hyväksy salasanaa. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
-	The NAS of "{name}" does not accept the password. Sign in again to continue the sync.	Tilin "{name}" NAS ei hyväksy salasanaa. Jatka synkronointia kirjautumalla uudelleen.
-	the NAS was not found. Check the server address	NAS-laitetta ei löytynyt. Tarkista palvelimen osoite
-	The port is not valid.	Portti ei kelpaa.
+	The highest download speed in MB/s, for all accounts together.	Suurin latausnopeus (Mt/s) kaikille tileille yhteensä.
+	The highest upload speed in MB/s, for all accounts together.	Suurin lähetysnopeus (Mt/s) kaikille tileille yhteensä.
 	The server does not accept the key of this computer. The sync of this account waits until you sign in again.	Palvelin ei hyväksy tämän tietokoneen avainta. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
 	The server of "{name}" does not accept the key of this computer. Sign in again to continue the sync.	Tilin "{name}" palvelin ei hyväksy tämän tietokoneen avainta. Jatka synkronointia kirjautumalla uudelleen.
-	the shared folder does not exist on the NAS. Type the name of a shared folder, for example home or photo	jaettua kansiota ei ole NAS-laitteessa. Kirjoita jaetun kansion nimi, esimerkiksi home tai photo
+	The sync starts after the sync that runs now.	Synkronointi alkaa käynnissä olevan synkronoinnin jälkeen.
 	This API key is of the pixeldrain user "{user}", not of "{old}". Sign in again with a key of "{old}". To sync the files of "{user}", add a new account.	Tämä API-avain kuuluu pixeldrain-käyttäjälle "{user}", ei käyttäjälle "{old}". Kirjaudu uudelleen käyttäjän "{old}" avaimella. Jos haluat synkronoida käyttäjän "{user}" tiedostot, lisää uusi tili.
-	this user has no permission to read the shared folder	tällä käyttäjällä ei ole oikeutta lukea jaettua kansiota
 	This value is not valid.	Tämä arvo ei kelpaa.
 	To use a different Google app, type its client ID and client secret. To keep your Google app, leave both fields empty.	Jos haluat käyttää toista Google-sovellusta, kirjoita sen asiakastunnus ja asiakassalaisuus. Jos haluat pitää Google-sovelluksesi, jätä molemmat kentät tyhjiksi.
 	Type a new API key.	Kirjoita uusi API-avain.
 	Type a new access key. The server and the bucket stay the same.	Kirjoita uusi käyttöavain. Palvelin ja bucket pysyvät samoina.
-	Type a port from 1 to 65535.	Kirjoita portti väliltä 1–65535.
 	Type the API key.	Kirjoita API-avain.
 	Type the access key ID and the secret access key.	Kirjoita käyttöavaimen tunnus ja salainen käyttöavain.
-	Type the user name and the password.	Kirjoita käyttäjätunnus ja salasana.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > File Services > SMB.	Käytä NAS-laitteen käyttäjää, jolla on pääsy jaettuun kansioon. SMB:n on oltava päällä: Control Panel > File Services > SMB.
-	Use a user of the NAS with access to the shared folder. SMB must be on: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.	Käytä NAS-laitteen käyttäjää, jolla on pääsy jaettuun kansioon. SMB:n on oltava päällä: Control Panel > Network & File Services > Win/Mac/NFS/WebDAV.
+	Upload limit	Lähetysraja
 	Use storage that works with the S3 protocol, for example Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner, or MinIO. The bucket must exist: DriveCraft does not make buckets.	Käytä tallennustilaa, joka toimii S3-protokollalla, esimerkiksi Amazon S3, Cloudflare R2, Backblaze B2, Wasabi, Hetzner tai MinIO. Bucketin täytyy olla olemassa: DriveCraft ei luo bucketeja.
 	another program changes .ssh/authorized_keys on the server now. Try again later.	toinen ohjelma muuttaa palvelimen .ssh/authorized_keys-tiedostoa juuri nyt. Yritä myöhemmin uudelleen.
 	bucket/folder	bucket/kansio
@@ -212,7 +235,6 @@
 	If you change it, the next sync fills the new folder. The old folder stays as it is.	Jos muutat sitä, seuraava synkronointi täyttää uuden kansion. Vanha kansio säilyy ennallaan.
 	If your iPhone asks for access to your iCloud data on the web, select "Allow" one time. Then wait: Apple can take a minute.	Jos iPhone pyytää pääsyä iCloud-tietoihisi verkossa, valitse kerran "Salli". Odota sitten: Applella voi kestää minuutti.
 	In its settings, sign out, or unlink this computer.	Kirjaudu ulos sovelluksen asetuksissa tai poista tämän tietokoneen yhteys.
-	Included	Mukana
 	Its first sync starts after you choose the folders for this computer.	Ensimmäinen synkronointi alkaa, kun olet valinnut tämän tietokoneen kansiot.
 	kDrive did not give the list of your drives: {error}	kDrive ei antanut asemiesi luetteloa: {error}
 	Keep the folder on this computer	Säilytä kansio tällä tietokoneella
@@ -235,7 +257,6 @@
 	Nothing yet.	Ei vielä mitään.
 	Once a day, DriveCraft asks GitHub for a new version. It sends no data about you. Homebrew, Scoop, Flatpak, and the AUR update DriveCraft themselves.	Kerran päivässä DriveCraft kysyy GitHubilta uutta versiota. Se ei lähetä sinusta tietoja. Homebrew, Scoop, Flatpak ja AUR päivittävät DriveCraftin itse.
 	Only on this computer. This folder does not sync.	Vain tällä tietokoneella. Tämä kansio ei synkronoidu.
-	Only online	Vain verkossa
 	Open	Avaa
 	Open DriveCraft	Avaa DriveCraft
 	Open DriveCraft folder	Avaa DriveCraft-kansio
@@ -287,10 +308,7 @@
 	Sync now	Synkronoi nyt
 	Sync problem	Synkronointiongelma
 	Sync problem in {name}	Synkronointiongelma: {name}
-	Sync to this computer	Synkronoi tälle tietokoneelle
-	Sync {name} to this computer	Synkronoi kansio {name} tälle tietokoneelle
 	Sync, appearance, and language, for all accounts.	Synkronointi, ulkoasu ja kieli kaikille tileille.
-	Synced	Synkronoitu
 	Syncing {name}	Synkronoidaan: {name}
 	Syncing {name} now	Synkronoidaan nyt: {name}
 	Syncing · {status}	Synkronoidaan · {status}
@@ -309,6 +327,7 @@
 	the DriveCraft binary has no folder	DriveCraftin ohjelmatiedostolla ei ole kansiota
 	The folder of this account is now {folder}.	Tämän tilin kansio on nyt {folder}.
 	The folder {folder} is missing. If you moved or renamed it, select it again in the settings of this account. DriveCraft does not sync it until then.	Kansio {folder} puuttuu. Jos siirsit tai nimesit sen uudelleen, valitse se uudelleen tämän tilin asetuksista. Siihen asti DriveCraft ei synkronoi sitä.
+	{folder} is a link. DriveCraft does not sync this account until a real folder is there again.	{folder} on linkki. DriveCraft ei synkronoi tätä tiliä, ennen kuin paikalla on taas oikea kansio.
 	The installation is not complete. Install DriveCraft again.	Asennus on puutteellinen. Asenna DriveCraft uudelleen.
 	the kDrive token is not valid	kDrive-tunnus ei ole kelvollinen
 	The name in DriveCraft. It does not change the folder.	Nimi DriveCraftissa. Se ei muuta kansiota.
@@ -320,7 +339,6 @@
 	the sign-in took too long. Try again.	kirjautuminen kesti liian kauan. Yritä uudelleen.
 	The sync failed: {error}	Synkronointi epäonnistui: {error}
 	The sync is complete. Nothing changed.	Synkronointi on valmis. Mikään ei muuttunut.
-	The sync rules changed, so this sync compares all files again. It deletes nothing.	Synkronoinnin säännöt muuttuivat, joten tämä synkronointi vertaa kaikkia tiedostoja uudelleen. Se ei poista mitään.
 	The sync stopped at files that DriveCraft cannot sync. DriveCraft starts it again and skips these files.	Synkronointi pysähtyi tiedostoihin, joita DriveCraft ei voi synkronoida. DriveCraft käynnistää sen uudelleen ja ohittaa nämä tiedostot.
 	The sync stopped: {reason}	Synkronointi pysähtyi: {reason}
 	Theme	Teema
@@ -347,6 +365,7 @@
 	Uses rclone {version}	Käyttää rclone-versiota {version}
 	View all	Näytä kaikki
 	Wait until the app shows that your files are up to date.	Odota, kunnes sovellus näyttää, että tiedostosi ovat ajan tasalla.
+	Answer the question about the changed files in Overview, then change the folder.	Vastaa ensin Yleiskatsauksessa kysymykseen muuttuneista tiedostoista ja vaihda sitten kansio.
 	Wait until the sync is complete, then change the folder.	Odota, kunnes synkronointi on valmis, ja vaihda sitten kansio.
 	Wait until the sync is complete, then sign in again.	Odota, kunnes synkronointi on valmis, ja kirjaudu sitten uudelleen.
 	Wait until the sync of this account is complete, then sign out.	Odota, kunnes tämän tilin synkronointi on valmis, ja kirjaudu sitten ulos.
@@ -377,7 +396,6 @@
 	{provider} does not let DriveCraft read "{folder}", so the sync stops. The folder on this computer has files. To stop the sync of this folder, move the files to a different folder.	{provider} ei anna DriveCraftin lukea kansiota "{folder}", joten synkronointi pysähtyy. Tämän tietokoneen kansiossa on tiedostoja. Jos haluat lopettaa tämän kansion synkronoinnin, siirrä tiedostot toiseen kansioon.
 	{provider} does not report the storage use.	{provider} ei ilmoita tallennustilan käyttöä.
 	{provider} does not use a password.	{provider} ei käytä salasanaa.
-	{provider} does not use a shared folder.	{provider} ei käytä jaettua kansiota.
 	{provider} does not use an API key.	{provider} ei käytä API-avainta.
 	{provider} does not use an access key.	{provider} ei käytä käyttöavainta.
 	{provider} ended the sign-in of "{name}". Sign in again to continue the sync.	{provider} päätti tilin "{name}" kirjautumisen. Jatka synkronointia kirjautumalla uudelleen.
@@ -404,18 +422,117 @@ unit	{n} GB	{n} Gt
 unit	{n} KB	{n} kt
 unit	{n} MB	{n} Mt
 unit	{n} TB	{n} Tt
-	App password	Sovellussalasana
-	Cannot connect the account. Check the server address.	Tiliä ei voi yhdistää. Tarkista palvelimen osoite.
-	DriveCraft keeps the app password on this computer	DriveCraft säilyttää sovellussalasanan tässä tietokoneessa
-	Email address	Sähköpostiosoite
-	The Deskwork server does not accept the app password. The sync of this account waits until you sign in again.	Deskwork-palvelin ei hyväksy sovellussalasanaa. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen.
-	The Deskwork server of "{name}" does not accept the app password. Sign in again to continue the sync.	Tilin "{name}" Deskwork-palvelin ei hyväksy sovellussalasanaa. Jatka synkronointia kirjautumalla uudelleen.
-	The address of the Deskwork mail server, for example mail.firm.example.	Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example.
-	Type your email address and the app password.	Kirjoita sähköpostiosoitteesi ja sovellussalasana.
-	Use your work email address and an app password of the Deskwork server. This computer must reach the server, for example through the VPN of the firm.	Käytä työsähköpostiosoitettasi ja Deskwork-palvelimen sovellussalasanaa. Tämän tietokoneen on yllettävä palvelimelle, esimerkiksi toimiston VPN:n kautta.
-	WebDAV has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. To stop the access of this computer, delete the app password on the Deskwork server.	WebDAV:ssa ei ole kirjautumisistuntoa, joten rclone tarvitsee sovellussalasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sen. Lopeta tämän tietokoneen pääsy poistamalla sovellussalasana Deskwork-palvelimelta.
-	no connection to the server. Check the server address, and that this computer can reach it (for example through the VPN of the firm)	ei yhteyttä palvelimeen. Tarkista palvelimen osoite ja että tämä tietokone ylettää siihen (esimerkiksi toimiston VPN:n kautta)
-	the server did not accept the email address or the app password	palvelin ei hyväksynyt sähköpostiosoitetta tai sovellussalasanaa
-	the server was not found. Check the server address	palvelinta ei löytynyt. Tarkista palvelimen osoite
-	this address has no Deskwork files. Type the address of the Deskwork mail server, for example mail.firm.example	tässä osoitteessa ei ole Deskwork-tiedostoja. Kirjoita Deskwork-sähköpostipalvelimen osoite, esimerkiksi mail.firm.example
+	"{file}" is now on this computer.	"{file}" on nyt tällä tietokoneella.
+	"{file}" is only online, but a file with this name is on this computer. DriveCraft gives the local file a conflict name, and syncs it.	"{file}" on vain verkossa, mutta tällä tietokoneella on samanniminen tiedosto. DriveCraft antaa paikalliselle tiedostolle ristiriitanimen ja synkronoi sen.
+	"{file}" stays only online. This computer already has "{other}", and only the letter case of the two names is different. To sync both, rename one of them online.	"{file}" jää vain verkkoon. Tällä tietokoneella on jo "{other}", ja nimet eroavat vain kirjainkoon osalta. Jos haluat synkronoida molemmat, nimeä toinen niistä uudelleen verkossa.
+	Cannot list "{folder}" online, so its placeholders stay as they are: {error}	Kansion "{folder}" sisältöä ei voi luetella verkossa, joten sen paikkamerkit pysyvät ennallaan: {error}
+	Cannot open {file}: {error}	Tiedostoa {file} ei voi avata: {error}
+	Cannot remove the placeholders of {folder}: {error}	Kansion {folder} paikkamerkkejä ei voi poistaa: {error}
+	Cannot update the placeholder of {path}: {error}	Kohteen {path} paikkamerkkiä ei voi päivittää: {error}
+	DriveCraft does not know this placeholder. The next sync updates the placeholders.	DriveCraft ei tunne tätä paikkamerkkiä. Seuraava synkronointi päivittää paikkamerkit.
+	cannot read the list of the files that are only online	vain verkossa olevien tiedostojen luetteloa ei voi lukea
+	this file is not in the folder of an account	tämä tiedosto ei ole minkään tilin kansiossa
+	this is not a placeholder of DriveCraft	tämä ei ole DriveCraftin paikkamerkki
+	On demand	Pyydettäessä
+	A parent folder has files on demand, so this folder has them too	Yläkansiossa on tiedostot pyydettäessä, joten myös tässä kansiossa
+	The files show as placeholders. A file downloads when you open its placeholder.	Tiedostot näkyvät paikkamerkkeinä. Tiedosto ladataan, kun avaat sen paikkamerkin.
+	"{file}" is deleted online too.	"{file}" on poistettu myös verkosta.
+	"{file}" is now "{target}" online too.	"{file}" on nyt myös verkossa "{target}".
+	"{file}" stays on this computer, because DriveCraft cannot compare it with the online file: {error}	"{file}" jää tälle tietokoneelle, koska DriveCraft ei voi verrata sitä verkossa olevaan tiedostoon: {error}
+	After the next sync, the files that are the same as online become placeholders again.	Seuraavan synkronoinnin jälkeen tiedostoista, jotka ovat samat kuin verkossa, tulee taas paikkamerkkejä.
+	All files of the folder are on this computer.	Kaikki kansion tiedostot ovat tällä tietokoneella.
+	Cannot delete the files online: {error}	Tiedostoja ei voi poistaa verkosta: {error}
+	Cannot delete {file} online: {error}	Tiedostoa {file} ei voi poistaa verkosta: {error}
+	Cannot download {file}: {error}	Tiedostoa {file} ei voi ladata: {error}
+	Cannot free the space of {file}: {error}	Tiedoston {file} tilaa ei voi vapauttaa: {error}
+	Cannot free up space: {error}	Tilaa ei voi vapauttaa: {error}
+	Cannot move {file} to {target} online, because {target} exists online.	Tiedostoa {file} ei voi siirtää verkossa kohteeseen {target}, koska {target} on jo verkossa.
+	Cannot move {file} to {target} online: {error}	Tiedostoa {file} ei voi siirtää verkossa kohteeseen {target}: {error}
+	Delete online	Poista verkosta
+	Downloading "{file}"…	Ladataan "{file}"…
+	Keep online	Pidä verkossa
+	The files are still online. Do you want to delete them online too? {provider} has no trash: you cannot get the files back.	Tiedostot ovat yhä verkossa. Haluatko poistaa ne myös verkosta? Palvelussa {provider} ei ole roskakoria: et saa tiedostoja takaisin.
+	The files are still online. Do you want to delete them online too? {provider} keeps deleted files in its trash for some days.	Tiedostot ovat yhä verkossa. Haluatko poistaa ne myös verkosta? {provider} säilyttää poistetut tiedostot roskakorissa muutaman päivän.
+	The files stay online. Their placeholders come back at the next sync.	Tiedostot jäävät verkkoon. Niiden paikkamerkit palaavat seuraavassa synkronoinnissa.
+	The folder is not on this computer.	Kansio ei ole tällä tietokoneella.
+	The placeholders come back at the next sync.	Paikkamerkit palaavat seuraavassa synkronoinnissa.
+	the provider gave no modification time	palvelu ei antanut muokkausaikaa
+	the provider has no hash and no modification time for this file, so DriveCraft cannot compare it	palvelulla ei ole tälle tiedostolle tiivistettä eikä muokkausaikaa, joten DriveCraft ei voi verrata sitä
+@plural	The space of {n} file is free. The file is only online now.|The space of {n} files is free. The files are only online now.	{n} tiedoston tila on vapautettu. Tiedosto on nyt vain verkossa.|{n} tiedoston tila on vapautettu. Tiedostot ovat nyt vain verkossa.
+@plural	You deleted {n} item. DriveCraft asks before it deletes it online.|You deleted {n} items. DriveCraft asks before it deletes them online.	Poistit {n} kohteen. DriveCraft kysyy ennen kuin se poistaa sen verkosta.|Poistit {n} kohdetta. DriveCraft kysyy ennen kuin se poistaa ne verkosta.
+@plural	and {n} more|and {n} more	ja {n} muu|ja {n} muuta
+@plural	{n} file stays on this computer, because it is not the same as the online file.|{n} files stay on this computer, because they are not the same as the online files.	{n} tiedosto jää tälle tietokoneelle, koska se ei ole sama kuin verkossa oleva tiedosto.|{n} tiedostoa jää tälle tietokoneelle, koska ne eivät ole samat kuin verkossa olevat tiedostot.
+@plural	{n} item deleted in {name}|{n} items deleted in {name}	{n} kohde poistettu tilillä {name}|{n} kohdetta poistettu tilillä {name}
+	A folder in this folder syncs. Set that folder to Off first.	Tämän kansion sisällä oleva kansio synkronoidaan. Aseta se kansio ensin tilaan Pois.
+	Frees space at next sync	Vapautetaan seuraavaksi
+	Off	Pois
+	On	Päällä
+	You can select this after the next sync.	Voit valita tämän seuraavan synkronoinnin jälkeen.
+	{name}: {state}	{name}: {state}
+	Files in the root	Juurikansion tiedostot
+	The files in the root of the account sync to this computer.	Tilin juurikansion tiedostot synkronoidaan tälle tietokoneelle.
+	The file opens when the download is complete.	Tiedosto avautuu, kun lataus on valmis.
+	{done} of {total}	{done} / {total}
+@plural	Downloading {n} file|Downloading {n} files	Ladataan {n} tiedosto|Ladataan {n} tiedostoa
+	Freeing up space…	Vapautetaan tilaa…
+@plural	Freeing up space: {done} of {n} file|Freeing up space: {done} of {n} files	Vapautetaan tilaa: {done}/{n} tiedosto|Vapautetaan tilaa: {done}/{n} tiedostoa
+	"{file}" stays on this computer, because its folder does not have files on demand. Set the folder to On demand first.	"{file}" jää tälle tietokoneelle, koska sen kansiossa ei ole tiedostoja pyydettäessä. Aseta kansio ensin tilaan Pyydettäessä.
+	"{folder}" is a folder. To download all its files, set it to On in DriveCraft.	"{folder}" on kansio. Jos haluat ladata kaikki sen tiedostot, aseta se DriveCraftissa tilaan Päällä.
+	Keep only online	Pidä vain verkossa
+	Keep the files of {name} only online	Pidä kohteen {name} tiedostot vain verkossa
+	A file with the original name is on this computer. Move it, then try again.	Tällä tietokoneella on tiedosto, jolla on alkuperäinen nimi. Siirrä se ja yritä sitten uudelleen.
+	Cannot keep the version of "{file}": {error}	Tiedoston "{file}" versiota ei voi säilyttää: {error}
+	DriveCraft keeps all versions of "{file}".	DriveCraft säilyttää kaikki tiedoston "{file}" versiot.
+	DriveCraft keeps one version of "{file}". The other versions are in the Trash. The next sync sends the change online.	DriveCraft säilyttää yhden tiedoston "{file}" version. Muut versiot ovat roskakorissa. Seuraava synkronointi lähettää muutoksen verkkoon.
+	This version is not on this computer any more.	Tämä versio ei ole enää tällä tietokoneella.
+	Choose the version to keep	Valitse säilytettävä versio
+	These files changed on this computer and in {provider} between two syncs. DriveCraft moves the other versions to the Trash, and the next sync deletes them online.	Nämä tiedostot muuttuivat tällä tietokoneella ja palvelussa {provider} kahden synkronoinnin välillä. DriveCraft siirtää muut versiot roskakoriin, ja seuraava synkronointi poistaa ne verkosta.
+	Close	Sulje
+	Keep all	Säilytä kaikki
+	All versions stay, each with its own name.	Kaikki versiot säilyvät, kukin omalla nimellään.
+	From this computer	Tältä tietokoneelta
+	From {provider}	Palvelusta {provider}
+	Version	Versio
+	Changed {time}	Muutettu {time}
+	Keep this version	Säilytä tämä versio
+@plural	{n} conflict in {name}|{n} conflicts in {name}	{n} ristiriita tilissä {name}|{n} ristiriitaa tilissä {name}
+	These files changed on this computer and online. DriveCraft kept all versions until you choose one.	Nämä tiedostot muuttuivat tällä tietokoneella ja verkossa. DriveCraft säilyttää kaikki versiot, kunnes valitset yhden.
+	Resolve conflicts	Ratkaise ristiriidat
+	Folder for new accounts	Uusien tilien kansio
+	Each new account gets a folder in it. The folders of the current accounts stay where they are.	Jokainen uusi tili saa kansion sen sisälle. Nykyisten tilien kansiot pysyvät paikallaan.
+	Use default	Käytä oletusta
+	New accounts get a folder in {folder}.	Uudet tilit saavat kansion kansioon {folder}.
+	An account syncs {folder}. Select a folder that is not in the folder of an account.	Tili synkronoi kansiota {folder}. Valitse kansio, joka ei ole tilin kansion sisällä.
+	{folder} does not exist. Connect its disk, or select a different folder for new accounts in Settings.	Kansiota {folder} ei ole. Liitä sen levy, tai valitse uusille tileille toinen kansio asetuksissa.
+	DriveCraft needs a separate password, not the password of your Koofr account. Make it on the website of Koofr, then paste it here.	DriveCraft tarvitsee erillisen salasanan, ei Koofr-tilisi salasanaa. Luo se Koofrin verkkosivustolla ja liitä se tähän.
+	Make an app password	Luo sovellussalasana
+	App password (not your account password)	Sovellussalasana (ei tilisi salasana)
+	Type a new app password for {user}.	Kirjoita uusi sovellussalasana käyttäjälle {user}.
+	DriveCraft keeps the app password on this computer	DriveCraft säilyttää sovellussalasanan tällä tietokoneella
+	{provider} has no sign-in session, so rclone needs the app password for each sync. It stays in the rclone file of DriveCraft, and only your user account can read it. You can revoke it on the website of {provider} at any time.	Palvelussa {provider} ei ole kirjautumisistuntoa, joten rclone tarvitsee sovellussalasanan jokaisessa synkronoinnissa. Se pysyy DriveCraftin rclone-tiedostossa, ja vain käyttäjätilisi voi lukea sen. Voit kumota sen milloin tahansa palvelun {provider} verkkosivustolla.
+	The app password does not work. The sync of this account waits until you sign in again with a new app password.	Sovellussalasana ei toimi. Tämän tilin synkronointi odottaa, kunnes kirjaudut uudelleen uudella sovellussalasanalla.
+	The app password of "{name}" does not work. Sign in again with a new app password to continue the sync.	Tilin "{name}" sovellussalasana ei toimi. Jatka synkronointia kirjautumalla uudelleen uudella sovellussalasanalla.
 	{provider} does not use an app password.	{provider} ei käytä sovellussalasanaa.
+	Type the email and the app password.	Kirjoita sähköpostiosoite ja sovellussalasana.
+	Koofr does not accept this email or app password	Koofr ei hyväksy tätä sähköpostiosoitetta tai sovellussalasanaa
+	no connection to Koofr	ei yhteyttä Koofriin
+	Koofr does not let apps download "{file}", because its file type can be dangerous. DriveCraft skips it. It stays in Koofr.	Koofr ei anna sovellusten ladata tiedostoa "{file}", koska tiedostotyyppi voi olla vaarallinen. DriveCraft ohittaa sen. Se pysyy Koofrissa.
+	"{file}" is not the same on this computer and in Koofr, and Koofr does not let apps download it. DriveCraft does not sync it. To sync it, rename the file on this computer, or delete it in Koofr.	"{file}" ei ole sama tällä tietokoneella ja Koofrissa, eikä Koofr anna sovellusten ladata sitä. DriveCraft ei synkronoi sitä. Jos haluat synkronoida sen, nimeä tiedosto uudelleen tällä tietokoneella tai poista se Koofrista.
+	"{folder}" stays on this computer, because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then switch the folder off again.	"{folder}" jää tälle tietokoneelle, koska "{file}" ei synkronoidu eikä ole sama kuin verkossa oleva tiedosto. Siirrä tämä tiedosto toiseen kansioon ja poista kansio sitten uudelleen käytöstä.
+	DriveCraft did not sign out of "{name}", because "{file}" does not sync and is not the same as the online file. Move this file to a different folder, then sign out again.	DriveCraft ei kirjautunut ulos tililtä "{name}", koska "{file}" ei synkronoidu eikä ole sama kuin verkossa oleva tiedosto. Siirrä tämä tiedosto toiseen kansioon ja kirjaudu sitten uudelleen ulos.
+@plural	{n} file stays on this computer, because Koofr does not let apps download this type of file.|{n} files stay on this computer, because Koofr does not let apps download these types of files.	{n} tiedosto jää tälle tietokoneelle, koska Koofr ei anna sovellusten ladata tätä tiedostotyyppiä.|{n} tiedostoa jää tälle tietokoneelle, koska Koofr ei anna sovellusten ladata tätä tiedostotyyppiä.
+	Cannot move "{file}" to the Trash: {error}	Tiedostoa "{file}" ei voi siirtää roskakoriin: {error}
+@plural	{n} file changed at the same time. DriveCraft asks before it syncs it.|{n} files changed at the same time. DriveCraft asks before it syncs them.	{n} tiedosto muuttui samaan aikaan. DriveCraft kysyy ennen sen synkronointia.|{n} tiedostoa muuttui samaan aikaan. DriveCraft kysyy ennen niiden synkronointia.
+@plural	{n} of your files was changed or deleted at the same time in {name}|{n} of your files were changed or deleted at the same time in {name}	{n} tiedostoistasi muuttui tai poistettiin samaan aikaan tilillä {name}|{n} tiedostoistasi muuttui tai poistettiin samaan aikaan tilillä {name}
+	If you made these changes, sync them. If not, a program can have damaged your files: look at them first. New files and all other files sync as usual.	Jos teit nämä muutokset, synkronoi ne. Jos et, jokin ohjelma on voinut vahingoittaa tiedostojasi: katso ne ensin. Uudet tiedostot ja kaikki muut tiedostot synkronoidaan tavalliseen tapaan.
+	I made these changes: sync them	Tein nämä muutokset: synkronoi ne
+	About DriveCraft	Tietoja DriveCraftista
+	About	Tietoja
+	Contributors	Tekijät
+	Licenses	Lisenssit
+	An open source client for your cloud storage, written in Rust.	Avoimen lähdekoodin asiakasohjelma pilvitallennustilallesi, kirjoitettu Rustilla.
+	Website	Verkkosivusto
+	Report a problem	Ilmoita ongelmasta
+	Sponsor	Tue projektia
+	All contributors on GitHub	Kaikki tekijät GitHubissa
+	Fewer safety checks work with {provider} than with other clouds. Keep a backup of your files.	Palvelussa {provider} toimii vähemmän turvatarkistuksia kuin muissa pilvipalveluissa. Pidä tiedostoistasi varmuuskopio.

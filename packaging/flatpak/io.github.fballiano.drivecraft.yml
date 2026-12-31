@@ -39,10 +39,12 @@ modules:
       - install -Dm755 rclone/rclone /app/bin/rclone
       - install -Dm644 packaging/linux/io.github.fballiano.drivecraft.desktop -t /app/share/applications
       - install -Dm644 packaging/linux/io.github.fballiano.drivecraft.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 packaging/linux/io.github.fballiano.drivecraft.xml -t /app/share/mime/packages
       - cp -r packaging/linux/icons /app/share/icons
       - install -Dm644 LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md -t /app/share/licenses/io.github.fballiano.drivecraft
       - install -Dm644 licenses/rclone.txt /app/share/licenses/io.github.fballiano.drivecraft/rclone-LICENSE.txt
       - install -Dm644 crates/app/assets/fonts/OFL-Inter.txt /app/share/licenses/io.github.fballiano.drivecraft/Inter-OFL.txt
+      - install -Dm644 crates/app/assets/fonts/OFL-NotoSansArabic.txt /app/share/licenses/io.github.fballiano.drivecraft/NotoSansArabic-OFL.txt
       - install -Dm644 crates/app/assets/icons/LICENSE-lucide.txt /app/share/licenses/io.github.fballiano.drivecraft/Lucide-LICENSE.txt
     sources:
       # scripts/flatpak.sh flathub replaces this source with the release tag.
@@ -52,7 +54,7 @@ modules:
           - target
           - .flatpak-builder
       - cargo-sources.json
-      # The rclone release that crates/app/build.rs pins (RCLONE_VERSION),
+      # The rclone release that crates/rclone-bundle/build.rs pins (RCLONE_VERSION),
       # with the checksums from its SHA256SUMS file.
       - type: archive
         only-arches: [x86_64]

@@ -95,8 +95,11 @@ pub fn device_key(path: &Path) -> Result<String> {
     {
         return public_line(key.public_key());
     }
-    let mut key = PrivateKey::random(&mut ssh_key::rand_core::OsRng, Algorithm::Ed25519)
-        .context(t("cannot make an SSH key"))?;
+    // The random source of the system. `UnwrapErr` panics when it fails,
+    // as `OsRng` of ssh-key 0.6 did.
+    let mut rng = ssh_key::rand_core::UnwrapErr(ssh_key::getrandom::SysRng);
+    let mut key =
+        PrivateKey::random(&mut rng, Algorithm::Ed25519).context(t("cannot make an SSH key"))?;
     key.set_comment(comment());
     let pem = key
         .to_openssh(LineEnding::LF)

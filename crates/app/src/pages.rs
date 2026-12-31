@@ -9,26 +9,29 @@ use std::path::{Path, PathBuf};
 
 use drivecraft_core::i18n::{self, later, t, tc, tf, tn, tnf};
 use drivecraft_core::{
-    Account, ChangeKind, Command, KeepState, Prefs, SignIn, SignInStep, Step, Transfer,
-    available_providers, provider, provider_label,
+    Account, ChangeKind, Command, KeepState, MAX_SPEED_LIMIT_KIB, SignIn, SignInStep, Step,
+    Transfer, available_providers, provider, provider_label,
 };
 use eframe::egui::{
     self, Align, Align2, Color32, CornerRadius, CursorIcon, Frame, Id, Layout, Margin, Rect,
     RichText, ScrollArea, Sense, Stroke, Ui, pos2, vec2,
 };
 
+use crate::about::AboutTab;
+use crate::bidi;
 use crate::theme::{RADIUS, RADIUS_LG, Tokens, icon_font, medium, regular, semibold};
 use crate::widgets::{self, card, card_title, list_card, page_header, primary, secondary};
 use crate::{
-    AccountTab, App, Appearance, DirNode, Entry, EntryKind, KeysForm, Page, PasswordForm, SignOut,
-    Status, Syncing, Tree, dirs_home, file_manager_name, icons, open_in_file_manager,
+    AccountTab, App, Appearance, DirNode, Entry, EntryKind, FolderFor, KeysForm, Page,
+    PasswordForm, SignOut, Status, Syncing, Tree, dirs_home, file_manager_name, icons,
+    open_in_file_manager,
 };
 
 // ---------------------------------------------------------------- layout
 
 pub fn main_layout(app: &mut App, ui: &mut Ui) {
     let tk = Tokens::of(ui);
-    egui::Panel::left("sidebar")
+    bidi::sidebar("sidebar", ui)
         .exact_size(232.0)
         .resizable(false)
         .show_separator_line(false)
@@ -38,7 +41,7 @@ pub fn main_layout(app: &mut App, ui: &mut Ui) {
             top: 18,
             bottom: 16,
         }))
-        .show(ui, |ui| sidebar(app, ui));
+        .show(ui, |ui| bidi::page(ui, |ui| sidebar(app, ui)));
     egui::CentralPanel::default()
         .frame(Frame::new().fill(tk.chrome).inner_margin(Margin {
             left: 32,
@@ -46,15 +49,17 @@ pub fn main_layout(app: &mut App, ui: &mut Ui) {
             top: 26,
             bottom: 20,
         }))
-        .show(ui, |ui| match app.page.clone() {
-            Page::Overview => overview(app, ui),
-            Page::Activity => activity(app, ui),
-            Page::Settings => settings(app, ui),
-            Page::Account(id) => match app.account(&id).cloned() {
-                Some(account) => account_page(app, ui, &account),
-                None => overview(app, ui),
-            },
-            Page::AddAccount => add_account(app, ui),
+        .show(ui, |ui| {
+            bidi::page(ui, |ui| match app.page.clone() {
+                Page::Overview => overview(app, ui),
+                Page::Activity => activity(app, ui),
+                Page::Settings => settings(app, ui),
+                Page::Account(id) => match app.account(&id).cloned() {
+                    Some(account) => account_page(app, ui, &account),
+                    None => overview(app, ui),
+                },
+                Page::AddAccount => add_account(app, ui),
+            })
         });
 }
 
@@ -64,11 +69,12 @@ fn sidebar(app: &mut App, ui: &mut Ui) {
         let icon = app.app_icon(ui.ctx());
         ui.add(egui::Image::new(&icon).fit_to_exact_size(vec2(30.0, 30.0)));
         ui.add_space(2.0);
-        ui.label(
-            RichText::new("DriveCraft")
-                .font(semibold(16.0))
-                .color(tk.text),
-        );
+        ui.label(widgets::wordmark(
+            "DriveCraft",
+            semibold(16.0),
+            tk.text,
+            tk.craft,
+        ));
     });
     ui.add_space(22.0);
     ui.spacing_mut().item_spacing.y = 2.0;
@@ -134,6 +140,9 @@ fn status_text(app: &App, id: &str, status: &Status) -> String {
     match status {
         Status::Starting => t("Starting…").into(),
         Status::Syncing { text, .. } => tf("Syncing · {status}", &[("status", text)]),
+        Status::UpToDate | Status::Error(_) if app.sync_waiting.contains(id) => {
+            t("The sync starts after the sync that runs now.").into()
+        }
         Status::Error(e) => e.clone(),
         Status::ChooseFolders => t("Choose the folders for this computer.").into(),
         Status::SignIn => t("Sign in again. The sync waits.").into(),
@@ -173,6 +182,10 @@ fn overview(app: &mut App, ui: &mut Ui) {
     ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
         status_card(app, ui, &status);
         ui.add_space(14.0);
+        if !app.downloads.is_empty() {
+            downloads_card(app, ui);
+            ui.add_space(14.0);
+        }
         if app.update.is_some() {
             update_card(app, ui);
             ui.add_space(14.0);
@@ -185,6 +198,25 @@ fn overview(app: &mut App, ui: &mut Ui) {
                 new_folders_card(app, ui, a, &names);
                 ui.add_space(14.0);
             }
+            if !a.pending_deletes.is_empty() {
+                deletes_card(app, ui, a);
+                ui.add_space(14.0);
+            }
+            if !a.pending_changes.is_empty() {
+                changes_card(app, ui, a);
+                ui.add_space(14.0);
+            }
+            if !a.conflicts.is_empty() {
+                conflicts_card(app, ui, a);
+                ui.add_space(14.0);
+            }
+        }
+        if let Some(a) = app
+            .conflicts_open
+            .as_ref()
+            .and_then(|id| accounts.iter().find(|a| &a.id == id))
+        {
+            conflicts_dialog(app, ui, a);
         }
 
         accounts_card(app, ui, &accounts);
@@ -203,7 +235,7 @@ fn overview(app: &mut App, ui: &mut Ui) {
                         .font(semibold(14.0))
                         .color(tk.text),
                 );
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+                ui.with_layout(bidi::end_layout(ui, Align::Center), |ui| {
                     if widgets::link(ui, t("View all")).clicked() {
                         app.page = Page::Activity;
                     }
@@ -339,35 +371,10 @@ fn status_card(app: &mut App, ui: &mut Ui, status: &Status) {
                     ),
                     match about_account
                         .as_ref()
-                        .and_then(|a| provider(&a.provider))
-                        .map(|p| &p.sign_in)
+                        .and_then(|a| key_does_not_work(&a.provider))
                     {
-                        Some(SignIn::Keys) => t(
-                            "The access key does not work. The sync of this account waits until \
-                             you sign in again with a new key.",
-                        )
-                        .into(),
-                        Some(SignIn::SshKey { .. }) => t(
-                            "The server does not accept the key of this computer. The sync of \
-                             this account waits until you sign in again.",
-                        )
-                        .into(),
-                        Some(SignIn::ApiKey { .. }) => t(
-                            "The API key does not work. The sync of this account waits until \
-                             you sign in again with a new key.",
-                        )
-                        .into(),
-                        Some(SignIn::Share { .. }) => t(
-                            "The NAS does not accept the password. The sync of this account \
-                             waits until you sign in again.",
-                        )
-                        .into(),
-                        Some(SignIn::Deskwork { .. }) => t(
-                            "The Deskwork server does not accept the app password. The sync of \
-                             this account waits until you sign in again.",
-                        )
-                        .into(),
-                        _ => tf(
+                        Some(text) => text.into(),
+                        None => tf(
                             "{provider} ended the sign-in. The sync of this account waits until \
                              you sign in again.",
                             &[(
@@ -466,6 +473,12 @@ fn status_card(app: &mut App, ui: &mut Ui, status: &Status) {
     });
 }
 
+/// True when "Sync now" of one account can start a sync: the account does
+/// not sync or wait already, and it needs no sign-in or folder choice.
+fn can_sync_now(app: &App, status: &Status, id: &str) -> bool {
+    matches!(status, Status::UpToDate | Status::Error(_)) && !app.sync_waiting.contains(id)
+}
+
 /// One row for each account: its status, its folder, and shortcuts.
 fn accounts_card(app: &mut App, ui: &mut Ui, accounts: &[Account]) {
     let tk = Tokens::of(ui);
@@ -486,7 +499,7 @@ fn accounts_card(app: &mut App, ui: &mut Ui, accounts: &[Account]) {
                         ui.painter()
                             .circle_filled(rect.center(), 4.0, status_color(tk, &status));
                         ui.add_space(4.0);
-                        ui.vertical(|ui| {
+                        bidi::column(ui, |ui| {
                             ui.spacing_mut().item_spacing.y = 2.0;
                             ui.label(
                                 RichText::new(format!(
@@ -525,6 +538,16 @@ fn accounts_card(app: &mut App, ui: &mut Ui, accounts: &[Account]) {
                     {
                         let _ = std::fs::create_dir_all(&a.local_dir);
                         open_in_file_manager(&a.local_dir);
+                    }
+                    if secondary(
+                        ui,
+                        can_sync_now(app, &status, &a.id),
+                        &format!("{}  {}", icons::REFRESH, t("Sync now")),
+                    )
+                    .on_hover_text(t("Sync only this account now"))
+                    .clicked()
+                    {
+                        app.sync_account(&a.id);
                     }
                 },
             );
@@ -610,6 +633,457 @@ fn new_folders_card(app: &mut App, ui: &mut Ui, account: &Account, names: &[Stri
     for c in commands {
         app.engine.send(c);
     }
+}
+
+/// The placeholders that download now. When a download ends, the file
+/// opens with its default program.
+fn downloads_card(app: &App, ui: &mut Ui) {
+    let tk = Tokens::of(ui);
+    card(ui, |ui| {
+        let title = tn(
+            app.downloads.len(),
+            "Downloading {n} file",
+            "Downloading {n} files",
+        );
+        card_title(
+            ui,
+            icons::DOWNLOAD,
+            &title,
+            Some(t("The file opens when the download is complete.")),
+        );
+        for d in &app.downloads {
+            ui.add_space(8.0);
+            let name = d.path.rsplit('/').next().unwrap_or(&d.path);
+            let size = match d.total {
+                Some(total) => tf(
+                    "{done} of {total}",
+                    &[
+                        ("done", &i18n::bytes(d.done)),
+                        ("total", &i18n::bytes(total)),
+                    ],
+                ),
+                None => i18n::bytes(d.done),
+            };
+            widgets::text_and_actions(
+                ui,
+                Align::Center,
+                |ui| {
+                    ui.add(
+                        egui::Label::new(RichText::new(name).font(medium(13.0)).color(tk.text))
+                            .truncate(),
+                    );
+                },
+                |ui, ()| {
+                    ui.label(RichText::new(size).font(regular(12.5)).color(tk.text_dim));
+                },
+            );
+            ui.add_space(4.0);
+            let fraction = d
+                .total
+                .map(|total| (d.done as f64 / total.max(1) as f64).clamp(0.0, 1.0) as f32);
+            widgets::progress(ui, fraction);
+        }
+    });
+}
+
+/// The first paths of a question, and the number of the other ones.
+fn path_list(ui: &mut Ui, paths: &std::collections::BTreeSet<String>) {
+    let tk = Tokens::of(ui);
+    for path in paths.iter().take(5) {
+        let text = RichText::new(path.as_str())
+            .font(regular(13.0))
+            .color(tk.text);
+        ui.add(egui::Label::new(text).truncate());
+    }
+    if paths.len() > 5 {
+        ui.label(
+            RichText::new(tn(paths.len() - 5, "and {n} more", "and {n} more"))
+                .font(regular(13.0))
+                .color(tk.text_dim),
+        );
+    }
+}
+
+/// Many files on demand that changed at the same time
+/// (`Account::pending_changes`).
+fn changes_card(app: &mut App, ui: &mut Ui, account: &Account) {
+    let mut sync = false;
+    card(ui, |ui| {
+        let title = tnf(
+            account.pending_changes.len(),
+            "{n} of your files was changed or deleted at the same time in {name}",
+            "{n} of your files were changed or deleted at the same time in {name}",
+            &[("name", &account.name)],
+        );
+        let text = t(
+            "If you made these changes, sync them. If not, a program can have damaged your files: \
+             look at them first. New files and all other files sync as usual.",
+        );
+        card_title(ui, icons::TRIANGLE_ALERT, &title, Some(text));
+        ui.add_space(6.0);
+        path_list(ui, &account.pending_changes);
+        ui.add_space(8.0);
+        sync = widgets::danger(ui, true, t("I made these changes: sync them")).clicked();
+    });
+    if sync {
+        app.engine.send(Command::ConfirmChanges {
+            account: account.id.clone(),
+            paths: account.pending_changes.clone(),
+        });
+    }
+}
+
+/// The files that the user deleted, whose online delete waits for an answer
+/// (`Account::pending_deletes`).
+fn deletes_card(app: &mut App, ui: &mut Ui, account: &Account) {
+    let mut answer = None;
+    card(ui, |ui| {
+        let title = tnf(
+            account.pending_deletes.len(),
+            "{n} item deleted in {name}",
+            "{n} items deleted in {name}",
+            &[("name", &account.name)],
+        );
+        let backend = drivecraft_core::provider(&account.provider).map_or("", |p| p.backend);
+        let text = if drivecraft_core::ondemand::has_online_trash(backend) {
+            tf(
+                "The files are still online. Do you want to delete them online too? \
+                 {provider} keeps deleted files in its trash for some days.",
+                &[("provider", provider_label(&account.provider))],
+            )
+        } else {
+            tf(
+                "The files are still online. Do you want to delete them online too? \
+                 {provider} has no trash: you cannot get the files back.",
+                &[("provider", provider_label(&account.provider))],
+            )
+        };
+        card_title(ui, icons::TRASH, &title, Some(&text));
+        ui.add_space(6.0);
+        path_list(ui, &account.pending_deletes);
+        ui.add_space(8.0);
+        ui.horizontal(|ui| {
+            if widgets::danger(ui, true, t("Delete online")).clicked() {
+                answer = Some(true);
+            }
+            if secondary(ui, true, t("Keep online"))
+                .on_hover_text(t("The placeholders come back at the next sync."))
+                .clicked()
+            {
+                answer = Some(false);
+            }
+        });
+    });
+    if let Some(delete) = answer {
+        app.engine.send(Command::ConfirmDeletes {
+            account: account.id.clone(),
+            paths: account.pending_deletes.clone(),
+            delete,
+        });
+    }
+}
+
+/// The files that changed on this computer and online
+/// (`Account::conflicts`): a problem that the user fixes. DriveCraft kept
+/// all versions; the user chooses one in the conflict window.
+fn conflicts_card(app: &mut App, ui: &mut Ui, account: &Account) {
+    let tk = Tokens::of(ui);
+    let n = account.conflicts.len();
+    let mut open = false;
+    Frame::new()
+        .fill(tk.card)
+        .stroke(Stroke::new(1.0, tk.warning))
+        .corner_radius(CornerRadius::same(RADIUS_LG))
+        .inner_margin(Margin::same(18))
+        .show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            ui.horizontal_top(|ui| {
+                widgets::icon_circle(ui, icons::TRIANGLE_ALERT, 40.0, tk.warning, tk.warning_soft);
+                ui.add_space(6.0);
+                bidi::column(ui, |ui| {
+                    widgets::text_and_actions(
+                        ui,
+                        Align::Center,
+                        |ui| {
+                            ui.spacing_mut().item_spacing.y = 4.0;
+                            ui.add(
+                                egui::Label::new(
+                                    RichText::new(tnf(
+                                        n,
+                                        "{n} conflict in {name}",
+                                        "{n} conflicts in {name}",
+                                        &[("name", &account.name)],
+                                    ))
+                                    .font(semibold(15.0))
+                                    .color(tk.text),
+                                )
+                                .wrap(),
+                            );
+                            ui.add(
+                                egui::Label::new(
+                                    RichText::new(t(
+                                        "These files changed on this computer and online. \
+                                         DriveCraft kept all versions until you choose one.",
+                                    ))
+                                    .font(regular(12.5))
+                                    .color(tk.text_dim),
+                                )
+                                .wrap(),
+                            );
+                        },
+                        |ui, ()| {
+                            if primary(ui, true, t("Resolve conflicts")).clicked() {
+                                open = true;
+                            }
+                        },
+                    );
+                    ui.add_space(6.0);
+                    for c in account.conflicts.iter().take(3) {
+                        let (folder, name) = match c.path.rsplit_once('/') {
+                            Some((folder, name)) => (Some(folder), name),
+                            None => (None, c.path.as_str()),
+                        };
+                        ui.horizontal(|ui| {
+                            ui.label(
+                                RichText::new(icons::COPY)
+                                    .font(icon_font(14.0))
+                                    .color(tk.warning),
+                            );
+                            ui.label(RichText::new(name).font(medium(13.0)).color(tk.text));
+                            if let Some(folder) = folder {
+                                ui.add(
+                                    egui::Label::new(
+                                        RichText::new(folder)
+                                            .font(regular(12.5))
+                                            .color(tk.text_faint),
+                                    )
+                                    .truncate(),
+                                );
+                            }
+                        });
+                    }
+                    if n > 3 {
+                        ui.label(
+                            RichText::new(tn(n - 3, "and {n} more", "and {n} more"))
+                                .font(regular(12.5))
+                                .color(tk.text_dim),
+                        );
+                    }
+                });
+            });
+        });
+    if open {
+        app.conflicts_open = Some(account.id.clone());
+    }
+}
+
+/// The answer to one conflict in the conflict window.
+enum ConflictAnswer {
+    Open(PathBuf),
+    Keep { path: String, keep: Option<String> },
+}
+
+/// The conflict window: each file that changed on this computer and
+/// online, with its versions. The user keeps one version, or all of them.
+fn conflicts_dialog(app: &mut App, ui: &mut Ui, account: &Account) {
+    let tk = Tokens::of(ui);
+    let provider = provider_label(&account.provider);
+    let busy = app
+        .syncing
+        .as_ref()
+        .is_some_and(|s| s.account == account.id);
+    let mut answer = None;
+    let mut close = false;
+    let frame = Frame::new()
+        .fill(tk.card)
+        .stroke(Stroke::new(1.0, tk.card_border))
+        .corner_radius(CornerRadius::same(RADIUS_LG))
+        .inner_margin(Margin::same(24));
+    let modal = egui::Modal::new(Id::unique("conflicts"))
+        .frame(frame)
+        .show(ui.ctx(), |ui| {
+            bidi::page(ui, |ui| {
+                ui.set_width(620.0);
+                ui.spacing_mut().item_spacing.y = 8.0;
+                ui.label(
+                    RichText::new(t("Choose the version to keep"))
+                        .font(semibold(18.0))
+                        .color(tk.text),
+                );
+                ui.label(
+                    RichText::new(tf(
+                        "These files changed on this computer and in {provider} between two \
+                     syncs. DriveCraft moves the other versions to the Trash, and the next \
+                     sync deletes them online.",
+                        &[("provider", provider)],
+                    ))
+                    .font(regular(13.0))
+                    .color(tk.text_dim),
+                );
+                ui.add_space(4.0);
+                let max = (ui.ctx().content_rect().height() - 260.0).max(160.0);
+                ScrollArea::vertical()
+                    .max_height(max)
+                    .auto_shrink([false, true])
+                    .show(ui, |ui| {
+                        for (i, c) in account.conflicts.iter().enumerate() {
+                            if i > 0 {
+                                widgets::separator(ui);
+                            }
+                            conflict_entry(ui, tk, account, c, provider, busy, &mut answer);
+                        }
+                    });
+                if busy {
+                    ui.label(
+                        RichText::new(t(
+                            "This account syncs now. Wait until the sync is complete.",
+                        ))
+                        .font(regular(12.5))
+                        .color(tk.text_dim),
+                    );
+                }
+                ui.add_space(6.0);
+                ui.with_layout(bidi::end_layout(ui, Align::Center), |ui| {
+                    if secondary(ui, true, t("Close")).clicked() {
+                        close = true;
+                    }
+                });
+            })
+        });
+    match answer {
+        Some(ConflictAnswer::Open(path)) => crate::open_in_file_manager(&path),
+        Some(ConflictAnswer::Keep { path, keep }) => {
+            app.engine.send(Command::ResolveConflict {
+                account: account.id.clone(),
+                path,
+                keep,
+            });
+            // The window closes with the last conflict.
+            if account.conflicts.len() == 1 {
+                app.conflicts_open = None;
+            }
+        }
+        None => {}
+    }
+    if close || modal.should_close() {
+        app.conflicts_open = None;
+    }
+}
+
+/// One file in the conflict window: its name, its folder, and a row for
+/// each version that is on this computer.
+fn conflict_entry(
+    ui: &mut Ui,
+    tk: &Tokens,
+    account: &Account,
+    c: &drivecraft_core::conflicts::Conflict,
+    provider: &str,
+    busy: bool,
+    answer: &mut Option<ConflictAnswer>,
+) {
+    use drivecraft_core::conflicts::Side;
+    let (folder, name) = match c.path.rsplit_once('/') {
+        Some((folder, name)) => (Some(folder), name),
+        None => (None, c.path.as_str()),
+    };
+    ui.add_space(4.0);
+    widgets::text_and_actions(
+        ui,
+        Align::Center,
+        |ui| {
+            ui.add(
+                egui::Label::new(RichText::new(name).font(semibold(14.0)).color(tk.text))
+                    .truncate(),
+            );
+            if let Some(folder) = folder {
+                ui.add(
+                    egui::Label::new(
+                        RichText::new(folder)
+                            .font(regular(12.0))
+                            .color(tk.text_faint),
+                    )
+                    .truncate(),
+                );
+            }
+        },
+        |ui, ()| {
+            if secondary(ui, !busy, t("Keep all"))
+                .on_hover_text(t("All versions stay, each with its own name."))
+                .clicked()
+            {
+                *answer = Some(ConflictAnswer::Keep {
+                    path: c.path.clone(),
+                    keep: None,
+                });
+            }
+        },
+    );
+    for v in c.versions(&account.local_dir) {
+        let file = v.path.rsplit('/').next().unwrap_or(&v.path).to_string();
+        let from = match v.from {
+            Some(Side::Here) => t("From this computer").to_string(),
+            Some(Side::Online) => tf("From {provider}", &[("provider", provider)]),
+            None => t("Version").to_string(),
+        };
+        let mut details = vec![i18n::bytes(v.size)];
+        if let Some(time) = v.modified.and_then(local_time) {
+            details.insert(0, tf("Changed {time}", &[("time", &time)]));
+        }
+        Frame::new()
+            .fill(tk.field)
+            .corner_radius(CornerRadius::same(RADIUS))
+            .inner_margin(Margin::symmetric(12, 8))
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                widgets::text_and_actions(
+                    ui,
+                    Align::Center,
+                    |ui| {
+                        ui.spacing_mut().item_spacing.y = 2.0;
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(&from).font(medium(13.0)).color(tk.text),
+                            )
+                            .truncate(),
+                        );
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(bidi::line(
+                                    ui,
+                                    format!("{file} · {}", details.join(" · ")),
+                                ))
+                                .font(regular(12.0))
+                                .color(tk.text_dim),
+                            )
+                            .truncate(),
+                        );
+                    },
+                    |ui, ()| {
+                        if primary(ui, !busy, t("Keep this version")).clicked() {
+                            *answer = Some(ConflictAnswer::Keep {
+                                path: c.path.clone(),
+                                keep: Some(v.path.clone()),
+                            });
+                        }
+                        if secondary(ui, true, t("Open")).clicked() {
+                            *answer = Some(ConflictAnswer::Open(account.local_dir.join(&v.path)));
+                        }
+                    },
+                );
+            });
+    }
+    ui.add_space(4.0);
+}
+
+/// A modification time in the time zone of this computer, for example
+/// "2026-12-15 14:02".
+fn local_time(time: std::time::SystemTime) -> Option<String> {
+    let ts = jiff::Timestamp::try_from(time).ok()?;
+    Some(
+        ts.to_zoned_datetime(jiff::tz::TimeZone::system())
+            .strftime("%Y-%m-%d %H:%M")
+            .to_string(),
+    )
 }
 
 /// A path for the UI, with "~" for the home folder.
@@ -705,13 +1179,13 @@ fn activity_row(ui: &mut Ui, entry: &Entry, names: &HashMap<String, String>) {
     ui.horizontal(|ui| {
         ui.set_min_height(if two_lines { 40.0 } else { 28.0 });
         ui.label(RichText::new(icon).font(icon_font(15.0)).color(color));
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        ui.with_layout(bidi::end_layout(ui, Align::Center), |ui| {
             ui.label(
                 RichText::new(&entry.time)
                     .font(regular(12.0))
                     .color(tk.text_faint),
             );
-            ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+            ui.with_layout(bidi::start_layout(ui, Align::Center), |ui| {
                 let second = match (&entry.folder, &account) {
                     (Some(folder), account) => Some(place(action, account.as_deref(), folder)),
                     (None, Some(a)) => Some(a.clone()),
@@ -730,7 +1204,7 @@ fn activity_row(ui: &mut Ui, entry: &Entry, names: &HashMap<String, String>) {
                     );
                     return;
                 };
-                ui.vertical(|ui| {
+                bidi::column(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 1.0;
                     ui.add(
                         egui::Label::new(RichText::new(&entry.text).font(font).color(tk.text))
@@ -832,7 +1306,7 @@ fn transfer_row(ui: &mut Ui, tr: &Transfer) {
             ui.horizontal(|ui| {
                 ui.set_min_height(40.0);
                 ui.label(RichText::new(icon).font(icon_font(15.0)).color(tk.accent));
-                ui.vertical(|ui| {
+                bidi::column(ui, |ui| {
                     ui.spacing_mut().item_spacing.y = 1.0;
                     ui.add(
                         egui::Label::new(RichText::new(name).font(medium(13.0)).color(tk.text))
@@ -864,8 +1338,47 @@ fn transfer_row(ui: &mut Ui, tr: &Transfer) {
 // ---------------------------------------------------------------- settings
 
 /// The settings of the app. The settings of an account are on its page.
+/// The parent folder of the folders of new accounts (issue #41), with
+/// "Change…", and "Use default" when the user selected a folder.
+fn accounts_folder_row(app: &mut App, ui: &mut Ui, s: &drivecraft_core::Settings) {
+    let Some(home) = dirs_home() else {
+        return;
+    };
+    let root = s.accounts_root(&home);
+    widgets::text_and_actions(
+        ui,
+        Align::Center,
+        |ui| {
+            widgets::setting_label(
+                ui,
+                t("Folder for new accounts"),
+                t("Each new account gets a folder in it. \
+                   The folders of the current accounts stay where they are."),
+            );
+            path_label(ui, &root);
+        },
+        |ui, ()| {
+            if secondary(ui, true, t("Change…")).clicked() {
+                // The answer comes in a later frame (App::handle_dialogs).
+                if app.dialogs.is_open() || app.dialogs.queued() > 0 {
+                    app.dialogs.raise();
+                } else {
+                    // `~/DriveCraft` can be missing before the first sync.
+                    let start = if root.is_dir() { &root } else { &home };
+                    app.dialogs.ask(
+                        craft_dialogs::FileDialog::folder().directory(start),
+                        FolderFor::NewAccounts,
+                    );
+                }
+            }
+            if s.accounts_folder.is_some() && secondary(ui, true, t("Use default")).clicked() {
+                app.engine.send(Command::SetAccountsFolder(None));
+            }
+        },
+    );
+}
+
 fn settings(app: &mut App, ui: &mut Ui) {
-    let tk = Tokens::of(ui);
     page_header(
         ui,
         t("Settings"),
@@ -879,32 +1392,41 @@ fn settings(app: &mut App, ui: &mut Ui) {
         card(ui, |ui| {
             card_title(ui, icons::REFRESH, tc("heading", "Sync"), None);
             ui.add_space(6.0);
+            let mut edit = Edit::None;
             setting_row(
                 ui,
                 t("Sync every"),
                 t("How often DriveCraft checks each account for changes."),
                 |ui, label| {
-                    ui.add(
-                        egui::DragValue::new(&mut app.form_interval)
-                            .range(1..=1440)
-                            .suffix(format!(" {}", t("min"))),
-                    )
-                    .labelled_by(label);
+                    let value = egui::DragValue::new(&mut app.form_interval).range(1..=1440);
+                    let field = ui.add(with_unit(ui, value, t("min"))).labelled_by(label);
+                    edit.add(ui, &field);
                 },
             );
-            if app.form_interval != s.sync_interval_minutes {
-                ui.add_space(8.0);
-                ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if primary(ui, true, t("Apply")).clicked() {
-                        let mut prefs = Prefs::from_settings(&s);
-                        prefs.sync_interval_minutes = app.form_interval;
-                        app.engine.send(Command::UpdatePrefs(prefs));
-                    }
-                    if secondary(ui, true, t("Cancel")).clicked() {
-                        app.form_interval = s.sync_interval_minutes;
-                    }
-                });
+            widgets::separator(ui);
+            let [upload, download] = &mut app.form_limits;
+            speed_limit_row(
+                ui,
+                t("Upload limit"),
+                t("The highest upload speed in MB/s, for all accounts together."),
+                upload,
+                &mut edit,
+            );
+            widgets::separator(ui);
+            speed_limit_row(
+                ui,
+                t("Download limit"),
+                t("The highest download speed in MB/s, for all accounts together."),
+                download,
+                &mut edit,
+            );
+            match edit {
+                Edit::None => {}
+                Edit::Active(field) => app.editing_number = Some(field),
+                Edit::Cancelled => app.reset_numbers(),
             }
+            widgets::separator(ui);
+            accounts_folder_row(app, ui, &s);
             widgets::separator(ui);
             let blocked: usize = s.accounts.iter().map(|a| a.blocked_files.len()).sum();
             let mut description = String::from(t(
@@ -932,9 +1454,7 @@ fn settings(app: &mut App, ui: &mut Ui) {
                 )
                 .clicked()
                 {
-                    let mut prefs = Prefs::from_settings(&s);
-                    prefs.download_blocked_files = !on;
-                    app.engine.send(Command::UpdatePrefs(prefs));
+                    app.change_prefs(|p| p.download_blocked_files = !on);
                 }
             });
             // The screenshot tests show the switch too.
@@ -957,9 +1477,7 @@ fn settings(app: &mut App, ui: &mut Ui) {
                         )
                         .clicked()
                         {
-                            let mut prefs = Prefs::from_settings(&s);
-                            prefs.start_at_login = !on;
-                            app.engine.send(Command::UpdatePrefs(prefs));
+                            app.change_prefs(|p| p.start_at_login = !on);
                         }
                     },
                 );
@@ -983,9 +1501,7 @@ fn settings(app: &mut App, ui: &mut Ui) {
                     )
                     .clicked()
                     {
-                        let mut prefs = Prefs::from_settings(&s);
-                        prefs.check_updates = !on;
-                        app.engine.send(Command::UpdatePrefs(prefs));
+                        app.change_prefs(|p| p.check_updates = !on);
                     }
                 },
             );
@@ -1031,19 +1547,8 @@ fn settings(app: &mut App, ui: &mut Ui) {
             );
         });
         ui.add_space(10.0);
-        if let Some((version, _)) = &app.rclone {
-            ui.label(
-                RichText::new(format!(
-                    "{}{}",
-                    tf(
-                        "DriveCraft {version} · bundled rclone {rclone}",
-                        &[("version", env!("CARGO_PKG_VERSION")), ("rclone", version)],
-                    ),
-                    app.gpu_name.map(|g| format!(" · {g}")).unwrap_or_default()
-                ))
-                .font(regular(11.5))
-                .color(tk.text_faint),
-            );
+        if secondary(ui, true, t("About DriveCraft")).clicked() {
+            app.about = Some(AboutTab::About);
         }
     });
 }
@@ -1085,6 +1590,88 @@ fn language_menu(ui: &mut Ui, label: Id) {
 
 /// A settings row: the title and description on the left, controls on the right.
 /// `controls` gets the id of the title label, to name its control for screen readers.
+/// A number field with its unit after the number.
+fn with_unit<'a>(ui: &Ui, value: egui::DragValue<'a>, unit: &str) -> egui::DragValue<'a> {
+    // DragValue puts its parts from left to right, so in a right-to-left
+    // language the unit goes before the number (on its left).
+    if bidi::rtl(ui) {
+        // A gap in place of the space: a right-to-left part drops a space at
+        // its edge.
+        let gap = egui::Atom::paint(vec2(4.0, 0.0), |_, _| {});
+        value.prefix((unit.to_string(), gap))
+    } else {
+        value.suffix(format!(" {unit}"))
+    }
+}
+
+/// What the user does with the number fields of Settings in this frame. A
+/// number changes at each key and at each step of a drag, so DriveCraft saves
+/// it only after the edit (`App::save_numbers`).
+enum Edit {
+    None,
+    Active(Id),
+    /// Escape: the saved values come back.
+    Cancelled,
+}
+
+impl Edit {
+    fn add(&mut self, ui: &Ui, field: &egui::Response) {
+        // In a different window, the user left the field too.
+        let window = ui.input(|i| i.focused);
+        if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+            *self = Edit::Cancelled;
+        } else if field.dragged() || (field.has_focus() && window) {
+            *self = Edit::Active(field.id);
+        }
+    }
+}
+
+/// The speed limit when the user sets it to on (10 MB/s).
+const FIRST_SPEED_LIMIT_KIB: u64 = 10 * 1024;
+
+/// A speed limit from MB/s, in steps of 0.1 MB/s. A small number, also 0, is
+/// the lowest limit: only the switch removes the limit.
+fn limit_kib(mb: f64) -> u64 {
+    let mb = (mb * 10.0).round().max(1.0) / 10.0;
+    ((mb * 1024.0).round() as u64).min(MAX_SPEED_LIMIT_KIB)
+}
+
+/// A switch for the limit, and the number field only while the limit is on.
+fn speed_limit_row(ui: &mut Ui, title: &str, description: &str, kib: &mut u64, edit: &mut Edit) {
+    setting_row(ui, title, description, |ui, label| {
+        let (rect, _) = ui.allocate_exact_size(vec2(34.0, 20.0), Sense::hover());
+        let on = *kib > 0;
+        if widgets::toggle_at(
+            ui,
+            rect,
+            Id::unique(("speed-limit", title)),
+            on,
+            true,
+            title,
+        )
+        .clicked()
+        {
+            *kib = if on { 0 } else { FIRST_SPEED_LIMIT_KIB };
+        }
+        if *kib == 0 {
+            return;
+        }
+        ui.add_space(8.0);
+        let value = egui::DragValue::from_get_set(|new| {
+            if let Some(mb) = new {
+                *kib = limit_kib(mb);
+            }
+            *kib as f64 / 1024.0
+        })
+        .range(0.0..=MAX_SPEED_LIMIT_KIB as f64 / 1024.0)
+        .speed(0.1)
+        .custom_formatter(|mb, _| i18n::decimal(mb))
+        .custom_parser(i18n::parse_decimal);
+        let field = ui.add(with_unit(ui, value, t("MB/s"))).labelled_by(label);
+        edit.add(ui, &field);
+    });
+}
+
 fn setting_row(ui: &mut Ui, title: &str, description: &str, controls: impl FnOnce(&mut Ui, Id)) {
     widgets::text_and_actions(
         ui,
@@ -1138,6 +1725,10 @@ enum FolderAction {
     Collapse(String),
     Load(String),
     Keep(String, bool),
+    OnDemand(String),
+    FreeUp(String),
+    /// The files in the root of the account: on demand, or synced.
+    Root(bool),
 }
 
 fn folders(app: &mut App, ui: &mut Ui, account: &Account) {
@@ -1147,10 +1738,28 @@ fn folders(app: &mut App, ui: &mut Ui, account: &Account) {
         ui.add_space(14.0);
     }
     let mut actions = Vec::new();
+    let syncing = app
+        .syncing
+        .as_ref()
+        .is_some_and(|s| s.account == account.id);
     let tree = app.trees.entry(account.id.clone()).or_default();
     ScrollArea::vertical().auto_shrink(false).show(ui, |ui| {
         list_card(ui, |ui| {
-            folder_children(ui, tk, 0, "", tree, account, &mut actions);
+            // The files in the root of the account, then the folders.
+            let root = t("Files in the root");
+            folder_row(
+                ui,
+                tk,
+                0,
+                "",
+                root,
+                &tree.nodes,
+                account,
+                false,
+                syncing,
+                &mut actions,
+            );
+            folder_children(ui, tk, 0, "", tree, account, syncing, &mut actions);
         });
     });
     for a in actions {
@@ -1173,6 +1782,18 @@ fn folders(app: &mut App, ui: &mut Ui, account: &Account) {
                 account: account.id.clone(),
                 path,
                 keep,
+            }),
+            FolderAction::OnDemand(path) => app.engine.send(Command::SetOnlineOnly {
+                account: account.id.clone(),
+                path,
+            }),
+            FolderAction::FreeUp(path) => app.engine.send(Command::FreeUp {
+                account: account.id.clone(),
+                path,
+            }),
+            FolderAction::Root(on) => app.engine.send(Command::SetRootOnDemand {
+                account: account.id.clone(),
+                on,
             }),
         }
     }
@@ -1292,16 +1913,16 @@ fn account_settings(app: &mut App, ui: &mut Ui, account: &Account) {
                 },
                 |ui, ()| {
                     let busy = app.syncing.as_ref().is_some_and(|s| s.account == id);
-                    if secondary(ui, !busy, t("Change…")).clicked()
-                        && let Some(dir) = rfd::FileDialog::new()
-                            .set_directory(&account.local_dir)
-                            .pick_folder()
-                    {
-                        app.engine.send(Command::UpdateAccount {
-                            account: id.clone(),
-                            name: account.name.clone(),
-                            local_dir: dir,
-                        });
+                    if secondary(ui, !busy, t("Change…")).clicked() {
+                        // The answer comes in a later frame (App::handle_dialogs).
+                        if app.dialogs.is_open() || app.dialogs.queued() > 0 {
+                            app.dialogs.raise();
+                        } else {
+                            app.dialogs.ask(
+                                craft_dialogs::FileDialog::folder().directory(&account.local_dir),
+                                FolderFor::Account(id.clone()),
+                            );
+                        }
                     }
                     if secondary(ui, true, &format!("{}  {}", icons::FOLDER_OPEN, t("Open")))
                         .on_hover_text(tf("Open in {app}", &[("app", file_manager_name())]))
@@ -1339,6 +1960,29 @@ fn account_settings(app: &mut App, ui: &mut Ui, account: &Account) {
             card_title(ui, icons::REFRESH, tc("heading", "Sync"), None);
             ui.add_space(6.0);
             let busy = app.syncing.as_ref().is_some_and(|s| s.account == id);
+            let status = app.account_status(&id);
+            setting_row(
+                ui,
+                t("Sync now"),
+                &if app.sync_waiting.contains(&id) {
+                    t("The sync starts after the sync that runs now.").to_string()
+                } else {
+                    t("Syncs only this account. The other accounts sync at the interval in Settings.")
+                        .to_string()
+                },
+                |ui, _| {
+                    if secondary(
+                        ui,
+                        can_sync_now(app, &status, &id),
+                        &format!("{}  {}", icons::REFRESH, t("Sync now")),
+                    )
+                    .clicked()
+                    {
+                        app.sync_account(&id);
+                    }
+                },
+            );
+            widgets::separator(ui);
             setting_row(
                 ui,
                 t("Full resync"),
@@ -1436,86 +2080,88 @@ fn sign_out_dialog(app: &mut App, ui: &mut Ui, account: &Account) {
     let modal = egui::Modal::new(Id::unique("sign-out"))
         .frame(frame)
         .show(ui.ctx(), |ui| {
-            ui.set_width(460.0);
-            ui.spacing_mut().item_spacing.y = 8.0;
-            ui.label(
-                RichText::new(tf("Sign out of {name}?", &[("name", &account.name)]))
-                    .font(semibold(18.0))
-                    .color(tk.text),
-            );
-            ui.label(
-                RichText::new(tf(
-                    "DriveCraft stops syncing this account. Your files stay in {provider}.",
-                    &[("provider", provider)],
-                ))
-                .font(regular(13.0))
-                .color(tk.text_dim),
-            );
-            ui.add_space(6.0);
-            if widgets::choice(
-                ui,
-                !choice,
-                t("Keep the folder on this computer"),
-                &tf(
-                    "{folder} and its files stay as they are. They do not sync any more.",
-                    &[("folder", &short_path(&account.local_dir))],
-                ),
-            )
-            .clicked()
-            {
-                choice = false;
-            }
-            if widgets::choice(
-                ui,
-                choice,
-                t("Move the folder to the Trash"),
-                t(
-                    "DriveCraft syncs one last time, then moves the folder to the Trash. \
-                   If the sync fails, the account and the folder stay.",
-                ),
-            )
-            .clicked()
-            {
-                choice = true;
-            }
-            if choice && !local.is_empty() {
-                ui.add_space(2.0);
-                Frame::new()
-                    .fill(tk.warning_soft)
-                    .corner_radius(CornerRadius::same(RADIUS))
-                    .inner_margin(Margin::same(12))
-                    .show(ui, |ui| {
-                        ui.set_width(ui.available_width());
-                        ui.label(
-                            RichText::new(tf(
-                                "These folders are only on this computer. They go to the \
-                                 Trash too: {folders}.",
-                                &[("folders", &local.join(", "))],
-                            ))
-                            .font(regular(12.5))
-                            .color(tk.text),
-                        );
-                    });
-            }
-            if busy && !choice {
+            bidi::page(ui, |ui| {
+                ui.set_width(460.0);
+                ui.spacing_mut().item_spacing.y = 8.0;
                 ui.label(
-                    RichText::new(t(
-                        "This account syncs now. Wait until the sync is complete.",
+                    RichText::new(tf("Sign out of {name}?", &[("name", &account.name)]))
+                        .font(semibold(18.0))
+                        .color(tk.text),
+                );
+                ui.label(
+                    RichText::new(tf(
+                        "DriveCraft stops syncing this account. Your files stay in {provider}.",
+                        &[("provider", provider)],
                     ))
-                    .font(regular(12.5))
+                    .font(regular(13.0))
                     .color(tk.text_dim),
                 );
-            }
-            ui.add_space(10.0);
-            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                let label = format!("{}  {}", icons::LOG_OUT, t("Sign out"));
-                if widgets::danger(ui, !(busy && !choice), &label).clicked() {
-                    confirm = true;
+                ui.add_space(6.0);
+                if widgets::choice(
+                    ui,
+                    !choice,
+                    t("Keep the folder on this computer"),
+                    &tf(
+                        "{folder} and its files stay as they are. They do not sync any more.",
+                        &[("folder", &short_path(&account.local_dir))],
+                    ),
+                )
+                .clicked()
+                {
+                    choice = false;
                 }
-                if secondary(ui, true, t("Cancel")).clicked() {
-                    cancel = true;
+                if widgets::choice(
+                    ui,
+                    choice,
+                    t("Move the folder to the Trash"),
+                    t(
+                        "DriveCraft syncs one last time, then moves the folder to the Trash. \
+                   If the sync fails, the account and the folder stay.",
+                    ),
+                )
+                .clicked()
+                {
+                    choice = true;
                 }
-            });
+                if choice && !local.is_empty() {
+                    ui.add_space(2.0);
+                    Frame::new()
+                        .fill(tk.warning_soft)
+                        .corner_radius(CornerRadius::same(RADIUS))
+                        .inner_margin(Margin::same(12))
+                        .show(ui, |ui| {
+                            ui.set_width(ui.available_width());
+                            ui.label(
+                                RichText::new(tf(
+                                    "These folders are only on this computer. They go to the \
+                                 Trash too: {folders}.",
+                                    &[("folders", &local.join(", "))],
+                                ))
+                                .font(regular(12.5))
+                                .color(tk.text),
+                            );
+                        });
+                }
+                if busy && !choice {
+                    ui.label(
+                        RichText::new(t(
+                            "This account syncs now. Wait until the sync is complete.",
+                        ))
+                        .font(regular(12.5))
+                        .color(tk.text_dim),
+                    );
+                }
+                ui.add_space(10.0);
+                ui.with_layout(bidi::end_layout(ui, Align::Center), |ui| {
+                    let label = format!("{}  {}", icons::LOG_OUT, t("Sign out"));
+                    if widgets::danger(ui, !(busy && !choice), &label).clicked() {
+                        confirm = true;
+                    }
+                    if secondary(ui, true, t("Cancel")).clicked() {
+                        cancel = true;
+                    }
+                });
+            })
         });
     if confirm {
         app.engine.send(Command::RemoveAccount {
@@ -1532,6 +2178,8 @@ fn sign_out_dialog(app: &mut App, ui: &mut Ui, account: &Account) {
     }
 }
 
+/// `syncing` is true while the account syncs.
+#[allow(clippy::too_many_arguments)]
 fn folder_children(
     ui: &mut Ui,
     tk: &Tokens,
@@ -1539,6 +2187,7 @@ fn folder_children(
     path: &str,
     tree: &Tree,
     s: &Account,
+    syncing: bool,
     actions: &mut Vec<FolderAction>,
 ) {
     let expanded = &tree.expanded;
@@ -1603,10 +2252,11 @@ fn folder_children(
                     &tree.nodes,
                     s,
                     expanded.contains(&child),
+                    syncing,
                     actions,
                 );
                 if expanded.contains(&child) {
-                    folder_children(ui, tk, depth + 1, &child, tree, s, actions);
+                    folder_children(ui, tk, depth + 1, &child, tree, s, syncing, actions);
                 }
             }
         }
@@ -1623,94 +2273,211 @@ fn folder_row(
     tree: &HashMap<String, DirNode>,
     s: &Account,
     open: bool,
+    syncing: bool,
     actions: &mut Vec<FolderAction>,
 ) {
-    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), Sense::click());
+    // The path "" is the row of the files in the root of the account. They
+    // are on demand or synced: they have no "Off".
+    let root = path.is_empty();
+    let keep = match (root, s.root_on_demand) {
+        (true, true) => KeepState::OnlineOnly { inherited: false },
+        (true, false) => KeepState::Kept,
+        (false, _) => s.keep_state(path),
+    };
+    let on_demand = matches!(keep, KeepState::OnlineOnly { .. });
+    // The second line: a change that waits for the next sync, or "Free up
+    // space" for a folder with files on demand.
+    let status = match keep {
+        KeepState::Pending { keep: true } => Some(t("Downloads at next sync")),
+        KeepState::Pending { keep: false } => Some(t("Removed at next sync")),
+        // The sync starts at once; it waits only for the sync of another
+        // account.
+        _ if on_demand && s.frees_up(path) => Some(if syncing {
+            t("Freeing up space…")
+        } else {
+            t("Frees space at next sync")
+        }),
+        _ => None,
+    };
+    let free_up = on_demand && status.is_none() && has_real_files(ui, s, path);
+    let two_lines = status.is_some() || free_up;
+    let height = if two_lines { 52.0 } else { 40.0 };
+    let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), height), Sense::click());
     let id = Id::unique(("folder", path));
-    let leaf = matches!(tree.get(path), Some(DirNode::Loaded(c)) if c.is_empty());
+    let leaf = root || matches!(tree.get(path), Some(DirNode::Loaded(c)) if c.is_empty());
     if resp.hovered() {
         ui.painter()
             .rect_filled(rect, CornerRadius::same(RADIUS), tk.hover);
     }
     let cy = rect.center().y;
-    let x0 = rect.left() + 12.0 + depth as f32 * 24.0;
+    // Distances from the start edge (the right edge in a right-to-left language).
+    let e = bidi::Edges::new(ui, rect);
+    let x0 = 12.0 + depth as f32 * 24.0;
+    let chevron = if open {
+        icons::CHEVRON_DOWN
+    } else {
+        bidi::toward_end(ui)
+    };
     let p = ui.painter();
 
     if !leaf {
-        let chevron = if open {
-            icons::CHEVRON_DOWN
-        } else {
-            icons::CHEVRON_RIGHT
-        };
         p.text(
-            pos2(x0 + 8.0, cy),
+            pos2(e.start(x0 + 8.0), cy),
             Align2::CENTER_CENTER,
             chevron,
             icon_font(14.0),
             tk.text_faint,
         );
     }
-    let keep = s.keep_state(path);
     let folder_icon = if keep.is_on() {
         icons::FOLDER_CHECK
+    } else if on_demand {
+        icons::CLOUD
     } else {
         icons::FOLDER
     };
-    let folder_color = if keep.is_on() { tk.accent } else { tk.icon };
+    let folder_color = if keep.is_on() || on_demand {
+        tk.accent
+    } else {
+        tk.icon
+    };
     p.text(
-        pos2(x0 + 34.0, cy),
+        pos2(e.start(x0 + 34.0), cy),
         Align2::CENTER_CENTER,
         folder_icon,
         icon_font(17.0),
         folder_color,
     );
 
-    // The switch and the status pill on the right.
-    let toggle_rect = Rect::from_min_size(
-        pos2(rect.right() - 14.0 - 34.0, cy - 10.0),
-        vec2(34.0, 20.0),
-    );
-    let (label, fg, bg) = match keep {
-        KeepState::Kept => (t("Synced"), tk.success, tk.success_soft),
-        KeepState::Inherited => (t("Included"), tk.text_dim, tk.field),
-        KeepState::Pending { keep: true } => {
-            (t("Downloads at next sync"), tk.warning, tk.warning_soft)
-        }
-        KeepState::Pending { keep: false } => {
-            (t("Removed at next sync"), tk.warning, tk.warning_soft)
-        }
-        KeepState::NotKept => (t("Only online"), tk.text_faint, Color32::TRANSPARENT),
+    // The state of the folder: Off, On demand, or On.
+    let (off, demand, on) = (t("Off"), t("On demand"), t("On"));
+    let inherited = match keep {
+        KeepState::Inherited => Some(t("A parent folder syncs, so this folder syncs too")),
+        KeepState::OnlineOnly { inherited: true } => Some(t(
+            "A parent folder has files on demand, so this folder has them too",
+        )),
+        _ => None,
     };
-    let pill_w = widgets::paint_pill(ui, toggle_rect.left() - 12.0, cy, label, fg, bg);
-
-    let name_rect = Rect::from_min_max(
-        pos2(x0 + 50.0, rect.top()),
-        pos2(toggle_rect.left() - 24.0 - pill_w, rect.bottom()),
+    let demand_hover = if root || s.can_be_online_only(path) || on_demand {
+        t("The files show as placeholders. A file downloads when you open its placeholder.")
+    } else if matches!(keep, KeepState::Pending { .. }) {
+        t("You can select this after the next sync.")
+    } else {
+        t("A folder in this folder syncs. Set that folder to Off first.")
+    };
+    let state_name = |state: &str| tf("{name}: {state}", &[("name", name), ("state", state)]);
+    let off_part = widgets::Segment {
+        label: off,
+        name: state_name(off),
+        enabled: true,
+        hover: inherited.unwrap_or(t("The folder is not on this computer.")),
+    };
+    let demand_part = widgets::Segment {
+        label: demand,
+        name: state_name(demand),
+        enabled: root || s.can_be_online_only(path),
+        hover: inherited.unwrap_or(demand_hover),
+    };
+    let on_part = widgets::Segment {
+        label: on,
+        name: state_name(on),
+        enabled: true,
+        hover: inherited.unwrap_or(if root {
+            t("The files in the root of the account sync to this computer.")
+        } else {
+            t("All files of the folder are on this computer.")
+        }),
+    };
+    let (items, selected) = if root {
+        (vec![demand_part, on_part], usize::from(!on_demand))
+    } else {
+        let selected = if on_demand {
+            1
+        } else if keep.is_on() {
+            2
+        } else {
+            0
+        };
+        (vec![off_part, demand_part, on_part], selected)
+    };
+    let labels: Vec<&str> = items.iter().map(|i| i.label).collect();
+    let control_w = widgets::segmented_width(ui, &labels);
+    let clicked = widgets::segmented_at(
+        ui,
+        e.end(12.0),
+        cy,
+        id.with("state"),
+        &items,
+        selected,
+        inherited.is_none(),
     );
+
+    let name_start = e.start(x0 + 50.0);
+    let name_rect = e.span(name_start, e.end(12.0 + control_w + 16.0));
+    let name_y = if two_lines { cy - 9.0 } else { cy };
     ui.painter().with_clip_rect(name_rect).text(
-        pos2(name_rect.left(), cy),
-        Align2::LEFT_CENTER,
+        pos2(name_start, name_y),
+        e.start_anchor(),
         name,
         medium(13.5),
         tk.text,
     );
+    let mut link_clicked = false;
+    if let Some(status) = &status {
+        ui.painter().with_clip_rect(name_rect).text(
+            pos2(name_start, cy + 10.0),
+            e.start_anchor(),
+            status,
+            medium(11.5),
+            tk.warning,
+        );
+    } else if free_up {
+        let label = t("Keep only online");
+        let galley = ui
+            .painter()
+            .layout_no_wrap(label.to_string(), medium(11.5), tk.accent_text);
+        let link_rect = Rect::from_min_size(
+            pos2(
+                e.left_of(name_start, galley.size().x),
+                cy + 10.0 - galley.size().y / 2.0,
+            ),
+            galley.size(),
+        )
+        .intersect(name_rect);
+        let link = ui.interact(link_rect, id.with("free"), Sense::click());
+        link.widget_info(|| {
+            egui::WidgetInfo::labeled(
+                egui::Role::Link,
+                true,
+                tf("Keep the files of {name} only online", &[("name", name)]),
+            )
+        });
+        let color = if link.hovered() {
+            tk.accent
+        } else {
+            tk.accent_text
+        };
+        ui.painter()
+            .with_clip_rect(name_rect)
+            .galley(link_rect.min, galley, color);
+        link_clicked = link
+            .on_hover_text(t(
+                "After the next sync, the files that are the same as online become placeholders again.",
+            ))
+            .on_hover_cursor(CursorIcon::PointingHand)
+            .clicked();
+    }
 
-    let enabled = keep != KeepState::Inherited;
-    let toggle = widgets::toggle_at(
-        ui,
-        toggle_rect,
-        id.with("keep"),
-        keep.is_on(),
-        enabled,
-        &tf("Sync {name} to this computer", &[("name", name)]),
-    );
-    let toggle = if enabled {
-        toggle.on_hover_text(t("Sync to this computer"))
-    } else {
-        toggle.on_hover_text(t("A parent folder syncs, so this folder syncs too"))
-    };
-    if toggle.clicked() {
-        actions.push(FolderAction::Keep(path.to_string(), !keep.is_on()));
+    if let Some(i) = clicked {
+        actions.push(match (root, i) {
+            (true, 0) => FolderAction::Root(true),
+            (true, _) => FolderAction::Root(false),
+            (false, 0) => FolderAction::Keep(path.to_string(), false),
+            (false, 1) => FolderAction::OnDemand(path.to_string()),
+            (false, _) => FolderAction::Keep(path.to_string(), true),
+        });
+    } else if link_clicked {
+        actions.push(FolderAction::FreeUp(path.to_string()));
     } else if resp.clicked() && !leaf {
         actions.push(if open {
             FolderAction::Collapse(path.into())
@@ -1723,6 +2490,22 @@ fn folder_row(
     }
 }
 
+/// True when the folder `path` (or the root, for "") holds files that
+/// "Free up space" can free. The answer stays for 5 seconds, because the
+/// check reads the local folder.
+fn has_real_files(ui: &Ui, s: &Account, path: &str) -> bool {
+    let id = Id::unique(("real-files", &s.id, path));
+    let now = ui.ctx().input(|i| i.time);
+    if let Some((time, found)) = ui.data(|d| d.get_temp::<(f64, bool)>(id))
+        && now - time < 5.0
+    {
+        return found;
+    }
+    let found = drivecraft_core::ondemand::has_real_files(&s.local_dir, path);
+    ui.data_mut(|d| d.insert_temp(id, (now, found)));
+    found
+}
+
 pub fn welcome(app: &mut App, ui: &mut Ui) {
     let tk = Tokens::of(ui);
     egui::CentralPanel::default()
@@ -1732,11 +2515,12 @@ pub fn welcome(app: &mut App, ui: &mut Ui) {
                 let icon = app.app_icon(ui.ctx());
                 ui.add(egui::Image::new(&icon).fit_to_exact_size(vec2(88.0, 88.0)));
                 ui.add_space(18.0);
-                ui.label(
-                    RichText::new(t("Welcome to DriveCraft"))
-                        .font(semibold(26.0))
-                        .color(tk.text),
-                );
+                ui.label(widgets::wordmark(
+                    t("Welcome to DriveCraft"),
+                    semibold(26.0),
+                    tk.text,
+                    tk.craft,
+                ));
                 ui.add_space(4.0);
                 ui.label(
                     RichText::new(t(
@@ -1747,7 +2531,7 @@ pub fn welcome(app: &mut App, ui: &mut Ui) {
                     .color(tk.text_dim),
                 );
                 ui.add_space(22.0);
-                ui.with_layout(Layout::top_down(Align::Min), |ui| sign_in(app, ui));
+                ui.with_layout(bidi::column_layout(ui), |ui| sign_in(app, ui));
                 ui.add_space(28.0);
                 official_app_steps(ui);
                 ui.add_space(18.0);
@@ -1841,7 +2625,10 @@ fn sign_in(app: &mut App, ui: &mut Ui) {
                 app.keys_form = None;
                 if matches!(
                     p.sign_in,
-                    SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. }
+                    SignIn::Keys
+                        | SignIn::ApiKey { .. }
+                        | SignIn::AppPassword { .. }
+                        | SignIn::OwnClient { .. }
                 ) {
                     app.keys_form = Some(KeysForm::new(p.id, None));
                 } else if matches!(
@@ -1908,7 +2695,12 @@ fn start_sign_in_again(app: &mut App, account: &Account) {
     app.password_form = None;
     app.keys_form = None;
     match provider(&account.provider).map(|p| &p.sign_in) {
-        Some(SignIn::Keys | SignIn::ApiKey { .. } | SignIn::OwnClient { .. }) => {
+        Some(
+            SignIn::Keys
+            | SignIn::ApiKey { .. }
+            | SignIn::AppPassword { .. }
+            | SignIn::OwnClient { .. },
+        ) => {
             app.keys_form = Some(KeysForm::new(&account.provider, Some(account.id.clone())));
         }
         Some(
@@ -1924,6 +2716,39 @@ fn start_sign_in_again(app: &mut App, account: &Account) {
         }
         _ => app.engine.send(Command::SignInAgain(account.id.clone())),
     }
+}
+
+/// Why an account must sign in again, for a provider that signs in with a
+/// key or an app password. None for the other providers: they end the
+/// sign-in themselves.
+fn key_does_not_work(provider_id: &str) -> Option<&'static str> {
+    Some(match provider(provider_id).map(|p| &p.sign_in) {
+        Some(SignIn::Keys) => t(
+            "The access key does not work. The sync of this account waits until \
+             you sign in again with a new key.",
+        ),
+        Some(SignIn::SshKey { .. }) => t(
+            "The server does not accept the key of this computer. The sync of \
+             this account waits until you sign in again.",
+        ),
+        Some(SignIn::ApiKey { .. }) => t(
+            "The API key does not work. The sync of this account waits until \
+             you sign in again with a new key.",
+        ),
+        Some(SignIn::AppPassword { .. }) => t(
+            "The app password does not work. The sync of this account waits \
+             until you sign in again with a new app password.",
+        ),
+        Some(SignIn::Share { .. }) => t(
+            "The NAS does not accept the password. The sync of this account \
+             waits until you sign in again.",
+        ),
+        Some(SignIn::Deskwork { .. }) => t(
+            "The Deskwork server does not accept the app password. The sync of \
+             this account waits until you sign in again.",
+        ),
+        _ => return None,
+    })
 }
 
 /// On the account page: the request to sign in again, and its progress.
@@ -1949,11 +2774,14 @@ fn sign_in_again_card(app: &mut App, ui: &mut Ui, account: &Account) {
     }
     let label = provider_label(&account.provider);
     let subtitle = if account.needs_sign_in {
-        tf(
-            "{provider} ended the sign-in. DriveCraft does not sync this account until you \
-             sign in again.",
-            &[("provider", label)],
-        )
+        match key_does_not_work(&account.provider) {
+            Some(text) => text.to_string(),
+            None => tf(
+                "{provider} ended the sign-in. DriveCraft does not sync this account until you \
+                 sign in again.",
+                &[("provider", label)],
+            ),
+        }
     } else {
         tf("Sign in to {provider} again.", &[("provider", label)])
     };
@@ -2105,7 +2933,7 @@ fn form_note(ui: &mut Ui, icon: &str, title: &str, text: &str) {
     ui.horizontal_top(|ui| {
         ui.label(RichText::new(icon).font(icon_font(16.0)).color(tk.accent));
         ui.add_space(4.0);
-        ui.vertical(|ui| {
+        bidi::column(ui, |ui| {
             ui.spacing_mut().item_spacing.y = 2.0;
             ui.label(RichText::new(title).font(medium(13.0)).color(tk.text));
             ui.add(
@@ -2181,10 +3009,18 @@ fn password_form(app: &mut App, ui: &mut Ui) {
                 ui,
                 icons::LAPTOP,
                 t("This computer has priority"),
-                &tf(
-                    "{provider} keeps no modification times. When a file is different on \
-                     this computer and online, the copy on this computer wins.",
-                    &[("provider", &label)],
+                &format!(
+                    "{} {}",
+                    tf(
+                        "{provider} keeps no modification times. When a file is different on \
+                         this computer and online, the copy on this computer wins.",
+                        &[("provider", &label)],
+                    ),
+                    tf(
+                        "Fewer safety checks work with {provider} than with other clouds. Keep \
+                         a backup of your files.",
+                        &[("provider", &label)],
+                    ),
                 ),
             );
         }
@@ -2417,14 +3253,18 @@ fn keys_field(
 /// The server, the bucket, and the access key of S3 storage
 /// (`SignIn::Keys`). An account that signs in again changes only the keys:
 /// a different server or bucket would make bisync delete the local copies.
-/// A provider with `SignIn::ApiKey` gets `api_key_form`, and a provider
-/// with `SignIn::OwnClient` gets `client_form`.
+/// A provider with `SignIn::ApiKey` gets `api_key_form`, a provider with
+/// `SignIn::AppPassword` gets `app_password_form`, and a provider with
+/// `SignIn::OwnClient` gets `client_form`.
 fn keys_form(app: &mut App, ui: &mut Ui) {
     let Some(form) = app.keys_form.as_ref() else {
         return;
     };
     match provider(&form.provider).map(|p| &p.sign_in) {
         Some(SignIn::ApiKey { hint, page, .. }) => return api_key_form(app, ui, hint, page),
+        Some(SignIn::AppPassword { hint, page, .. }) => {
+            return app_password_form(app, ui, hint, page);
+        }
         Some(SignIn::OwnClient { hint, steps }) => return client_form(app, ui, hint, steps),
         _ => {}
     }
@@ -2586,6 +3426,91 @@ fn api_key_form(app: &mut App, ui: &mut Ui, hint: &str, page: &str) {
     }
 }
 
+/// The email and the app password of a provider with
+/// `SignIn::AppPassword` (Koofr), in `KeysForm::key_id` and
+/// `KeysForm::secret`. An account that signs in again keeps its email.
+fn app_password_form(app: &mut App, ui: &mut Ui, hint: &str, page: &str) {
+    let Some(form) = app.keys_form.as_ref() else {
+        return;
+    };
+    let label = provider_label(&form.provider).to_string();
+    let again = form.account.is_some();
+    // The email of the account that signs in again.
+    let user = form
+        .account
+        .as_ref()
+        .and_then(|id| app.accounts().iter().find(|a| &a.id == id))
+        .map(|a| a.remote_user.clone())
+        .unwrap_or_default();
+    let tk = Tokens::of(ui);
+    let mut send = false;
+    let mut cancel = false;
+    form_frame(ui, |ui| {
+        let Some(form) = app.keys_form.as_mut() else {
+            return;
+        };
+        ui.label(
+            RichText::new(tf("Sign in to {provider}", &[("provider", &label)]))
+                .font(semibold(15.0))
+                .color(tk.text),
+        );
+        let hint = if again {
+            tf("Type a new app password for {user}.", &[("user", &user)])
+        } else {
+            t(hint).to_string()
+        };
+        ui.add(egui::Label::new(RichText::new(hint).font(regular(13.0)).color(tk.text_dim)).wrap());
+        if widgets::link(ui, t("Make an app password")).clicked() {
+            crate::open_url(page);
+        }
+        form_note(
+            ui,
+            icons::LOCK,
+            t("DriveCraft keeps the app password on this computer"),
+            &tf(
+                "{provider} has no sign-in session, so rclone needs the app password for each \
+                 sync. It stays in the rclone file of DriveCraft, and only your user account can read \
+                 it. You can revoke it on the website of {provider} at any time.",
+                &[("provider", &label)],
+            ),
+        );
+        ui.add_space(2.0);
+        let mut enter = false;
+        let mut user_ok = true;
+        if !again {
+            user_ok = drivecraft_core::koofr::email(&form.key_id);
+            enter |= keys_field(ui, t("Email"), &mut form.key_id, "", false, user_ok);
+        }
+        enter |= keys_field(
+            ui,
+            t("App password (not your account password)"),
+            &mut form.secret,
+            "",
+            true,
+            true,
+        );
+        let ready = user_ok && drivecraft_core::koofr::app_password(&form.secret);
+        ui.add_space(2.0);
+        ui.horizontal(|ui| {
+            send = primary(ui, ready, t("Sign in")).clicked() || (enter && ready);
+            cancel = secondary(ui, true, t("Cancel")).clicked();
+        });
+    });
+    if send && let Some(form) = app.keys_form.take() {
+        if form.account.is_none() {
+            start_adding(app);
+        }
+        app.engine.send(Command::SignInWithAppPassword {
+            provider: form.provider,
+            account: form.account,
+            user: form.key_id,
+            password: form.secret,
+        });
+    } else if cancel {
+        app.keys_form = None;
+    }
+}
+
 /// The client ID and the client secret of the OAuth app of the user
 /// (`SignIn::OwnClient`, Google Drive), in `KeysForm::key_id` and
 /// `KeysForm::secret`. Then the sign-in continues in the browser. An account
@@ -2690,7 +3615,7 @@ fn outside_steps(ui: &mut Ui, steps: &[Step]) {
                         .color(tk.text),
                 ),
             );
-            ui.vertical(|ui| {
+            bidi::column(ui, |ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
                 ui.add(
                     egui::Label::new(
@@ -2871,7 +3796,7 @@ fn provider_field(app: &mut App, ui: &mut Ui) {
 fn official_app_steps(ui: &mut Ui) {
     let tk = Tokens::of(ui);
     card(ui, |ui| {
-        ui.with_layout(Layout::top_down(Align::Min), |ui| {
+        ui.with_layout(bidi::column_layout(ui), |ui| {
             ui.spacing_mut().item_spacing.y = 6.0;
             ui.label(
                 RichText::new(t("Do you use the official app of your cloud?"))

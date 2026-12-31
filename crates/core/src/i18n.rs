@@ -29,6 +29,7 @@ pub use craft_i18n::Lang;
 /// The translated languages: (code, shared catalog, catalog). English is
 /// the source text, so it has no catalog. DriveCraft has no shared catalog.
 static CATALOGS: &Embedded = &[
+    ("ar", "", include_str!("../../../i18n/ar.tsv")),
     ("cs", "", include_str!("../../../i18n/cs.tsv")),
     ("da", "", include_str!("../../../i18n/da.tsv")),
     ("de", "", include_str!("../../../i18n/de.tsv")),
@@ -47,8 +48,18 @@ static CATALOGS: &Embedded = &[
     ("vi", "", include_str!("../../../i18n/vi.tsv")),
 ];
 
+/// Catalogs that the app does not offer yet. The tests check them, but the
+/// language list does not show them, and the system language never selects
+/// them. A right-to-left language needs the egui fork of craft-libs (bidi
+/// text) and a font for its script (`theme::install_fonts`).
+const NOT_OFFERED: &[&str] = &[];
+
 static I18N: LazyLock<I18n> = LazyLock::new(|| {
-    let offered: Vec<&str> = CATALOGS.iter().map(|(code, _, _)| *code).collect();
+    let offered: Vec<&str> = CATALOGS
+        .iter()
+        .map(|(code, _, _)| *code)
+        .filter(|code| !NOT_OFFERED.contains(code))
+        .collect();
     let (i18n, problems) = I18n::new(CATALOGS, &offered);
     for problem in problems {
         eprintln!("Translations: {problem}");
@@ -97,6 +108,12 @@ pub fn language() -> Lang {
         return selected.unwrap_or(Lang::EN);
     }
     selected.unwrap_or_else(|| I18N.system_lang())
+}
+
+/// True when the language of the UI runs right to left (Arabic). The UI
+/// then mirrors its layout.
+pub fn is_rtl() -> bool {
+    craft_i18n::direction(I18N.code(language())).is_rtl()
 }
 
 /// The language of the system, for the Settings page.
@@ -159,6 +176,18 @@ pub const fn later(english: &'static str) -> &'static str {
 /// A number, for example "2,294", in the same format as `{n}` of [`tn`].
 pub fn integer(n: u64) -> String {
     I18N.format().integer(n)
+}
+
+/// A number with at most one decimal, for example "1.5" or "2", in the format
+/// of the system region.
+pub fn decimal(n: f64) -> String {
+    let n = (n * 10.0).round() / 10.0;
+    I18N.format().number(n, usize::from(n.fract() != 0.0))
+}
+
+/// The number that the user typed, in the format of the system region.
+pub fn parse_decimal(text: &str) -> Option<f64> {
+    I18N.format().parse(text).ok()
 }
 
 /// A size in bytes, for example "1.5 GB", in steps of 1024, with the decimal
