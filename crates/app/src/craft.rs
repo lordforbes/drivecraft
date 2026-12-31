@@ -84,15 +84,43 @@ pub fn show(file: &Path) {
     let folder = file.parent().unwrap_or(file);
     let shown = if cfg!(target_os = "macos") {
         Command::new("open").arg("-R").arg(file).spawn().is_ok()
-    } else if cfg!(windows) {
-        let mut select = std::ffi::OsString::from("/select,");
-        select.push(file);
-        Command::new("explorer").arg(select).spawn().is_ok()
     } else {
-        false
+        select_in_explorer(file)
     };
     if !shown {
         crate::open_in_file_manager(folder);
+    }
+}
+
+/// `arg` puts the quotation marks around all of "/select,…", and Explorer
+/// does not understand that.
+#[cfg(windows)]
+fn select_in_explorer(file: &Path) -> bool {
+    use std::os::windows::process::CommandExt;
+    let select = explorer_select(&file.to_string_lossy());
+    Command::new("explorer").raw_arg(select).spawn().is_ok()
+}
+
+#[cfg(not(windows))]
+fn select_in_explorer(_file: &Path) -> bool {
+    false
+}
+
+/// The argument of Explorer that shows a file in its folder. A path of the
+/// Files view has both separators.
+#[cfg(any(windows, test))]
+fn explorer_select(file: &str) -> String {
+    format!("/select,\"{}\"", file.replace('/', "\\"))
+}
+
+/// The program that opens a web page in the default browser, and its
+/// arguments before the address. Not Explorer: it opens the Documents folder
+/// for an address with "?" or "=" in it.
+pub fn browser(system: &str) -> (&'static str, &'static [&'static str]) {
+    match system {
+        "macos" => ("open", &[]),
+        "windows" => ("rundll32", &["url.dll,FileProtocolHandler"]),
+        _ => ("xdg-open", &[]),
     }
 }
 
@@ -109,6 +137,28 @@ mod tests {
         for other in ["photo.jpg", "docx", "README", "a.docx.zip"] {
             assert_eq!(editor(other), None, "{other}");
         }
+    }
+
+    /// Explorer opens the Documents folder for a web address with "?" or "="
+    /// in it, so the Share link of Deskwork never came to the browser
+    /// (tested on Windows 11).
+    #[test]
+    fn windows_does_not_open_a_web_page_with_explorer() {
+        let (program, before) = browser("windows");
+        assert_eq!(program, "rundll32");
+        assert_eq!(before, ["url.dll,FileProtocolHandler"]);
+        assert_eq!(browser("macos").0, "open");
+        assert_eq!(browser("linux").0, "xdg-open");
+    }
+
+    /// Only the path has quotation marks, and each separator is a backslash:
+    /// for all other forms, Explorer opens the Documents folder.
+    #[test]
+    fn explorer_gets_a_path_that_it_can_read() {
+        assert_eq!(
+            explorer_select(r"C:\DriveCraft\d@x.test/Matters/M-1 A b/Lease 7.docx"),
+            r#"/select,"C:\DriveCraft\d@x.test\Matters\M-1 A b\Lease 7.docx""#
+        );
     }
 
     #[test]
